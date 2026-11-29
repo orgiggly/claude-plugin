@@ -3,6 +3,10 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.54.0
+
+- **Widgets can start at the right size.** Give a widget's plugin a `frameSize` (an aspect ratio, a fixed extra height, min and max, and extra height for touch-only controls) and a first-time visitor's frame starts at that height instead of 150px, so nothing below it jumps when the widget loads. `og reference widgets` shows how to work out the numbers.
+
 ## 0.53.0
 
 - **The paid plan is $10 a month, with local prices.** It's £8 in the UK, €9 in the euro area and 99 kr in Sweden ($100 / £80 / €90 / 990 kr a year), and Stripe's checkout charges whichever is local. People already paying £10 keep their plan.

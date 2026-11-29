@@ -114,6 +114,32 @@ a value out, and an action.
 - `embedsThirdPartyMedia` and `connections` are first-party only; the validator
   rejects them on a plugin with `widgetOwner`.
 
+**Set `frameSize` whenever the widget's height is predictable.** On someone's first
+visit the frame starts 150px tall and jumps when the page reports its height, which
+pushes everything below it down the screen. `frameSize` tells the app how tall the
+widget will be at a given width, so the first frame is already right:
+
+```json
+"frameSize": { "aspectRatio": 1, "extraHeight": 220, "maxHeight": 720 }
+```
+
+The height is `width / aspectRatio + extraHeight`, kept between `minHeight` and
+`maxHeight`; every part is optional and every number is positive.
+
+- A board that fills the width: `{ "aspectRatio": 0.53, "maxHeight": 900 }`
+  (`aspectRatio` is width ÷ height, so under 1 is taller than wide).
+- A square board under a fixed header or controls: `aspectRatio: 1`, plus the
+  controls' height as `extraHeight`.
+- A fixed-height launcher or card: `{ "minHeight": 120, "maxHeight": 120 }`.
+- Controls shown only on a touch screen (an on-screen d-pad, when the page checks
+  `matchMedia('(pointer: coarse)')`): add their height as `touchExtraHeight`. It's
+  added after `maxHeight`, so the cap stays the board's.
+
+To get the numbers, open the app at a phone width and a desktop width and read the
+frame's height at each in a browser, with touch on and off if the page differs. After one visit the app
+remembers the real height for that browser, so `frameSize` only shapes first visits.
+It needs no `minClientVersion`: an older app ignores it.
+
 Use it like any plugin. Each parameter value is a formula, and `actions` declares
 what `runAction` may call:
 
