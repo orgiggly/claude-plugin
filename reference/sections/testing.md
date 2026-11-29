@@ -144,7 +144,9 @@ const pack = createOrgPackApi(tree, { records: visits, context: { $userKey: "ada
   or the repeating list is empty while `$data.Visit` still sees it, which
   looks like two bugs. Per-user records also need an identity:
   `context: { $userKey: "ada" }`.
-- Soft-deleted records (`isDeleted: true`) are dropped, as on the page.
+- Soft-deleted records (`isDeleted: true`) are dropped from `$data`, as on the
+  page. For a type with `keepDeleted: true` they land in `$deleted.<Type>`
+  instead, so a bin or restore screen can be tested.
 
 `context` is the app context: `$authKind` (`"google"`, `"orgLogin"`, or
 `"anon"` for a visitor), `$userKey` (a username, or `"anon"` — a Google user

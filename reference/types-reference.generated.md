@@ -1767,6 +1767,14 @@ interface ObjectType {
    * Examples: admins
    */
   writeAccess?: "anyone" | "admins";
+  /**
+   * Keep this type's soft-deleted records readable as $deleted.<Type>, so the app can show a bin and restore a record with updateData(..., {patch: {isDeleted: false}}). $data is unchanged either way: a deleted record always leaves it. Storage-sourced types only. Defaults to false.
+   * `true`: The app can list this type's deleted records as $deleted.<Type> (a bin) and restore one with updateData, setting isDeleted to false. $data never holds a deleted record either way.
+   * `false`: Deleted records of this type leave the app entirely; the owner can still bring one back with og data restore by id. This is the default.
+   * Only real deletes reach the bin: records a person deleted with deleteData or a form's delete. Restoring a parent does not restore the children its delete cascaded through; restore each from $deleted.<ChildType>. Works for types whose records live in Storage (global, user or variant scope), not realtime or callable sources.
+   * Examples: true
+   */
+  keepDeleted?: boolean;
 }
 
 /** One field of an object type. `type` is a builtin (text, number, boolean, temporal, variable, parentRef, image, imageUpload), a declared object type name (a foreign key), or a collection of either: `list<T>` / `map<T>`. Every member is optional in the codec so a half-edited field never drops its object type out of the metamodel; a field the site can render needs at least `name` and `type` (the hand-kept `completeField` refinement in metamodel.ts). */

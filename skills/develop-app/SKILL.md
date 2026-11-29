@@ -72,7 +72,7 @@ config**, in the same message where you'd start the build:
 > few options:
 > • change your existing app, or add this as a new screen in it
 > • delete an app you no longer need, which frees its slot
-> • upgrade to the paid plan: £10/month (or £100/year) for up to 5 apps. I can
+> • upgrade to the paid plan: $10/month (or $100/year) for up to 5 apps. I can
 >   give you a checkout link if you'd like one
 
 Let them choose, and mention the upgrade once only. Run `og upgrade` (or
@@ -603,6 +603,25 @@ them, and deletes nothing. Show the user the list, and once they say yes, run th
 same command again with `--yes`. It can't be undone. App admins can delete any
 record; anyone else only records they created. Realtime records (rooms, games) go
 through `og realtime prune` instead.
+
+### Bringing a deleted record back — `data restore`
+
+A record the app deleted (`deleteData`, or a form's delete) is kept, with its
+fields, and leaves `$data` at once. When the user wants one back, restore it by id:
+
+```bash
+og data restore {username}/{appname} Post post-123
+```
+
+Add `--user <username>` for a per-user type. Restoring a record doesn't bring back
+the child records its delete took with it: restore each by id. To find an id,
+`og data fetch … --include-deleted` lists deleted records too.
+
+If the app itself should offer a bin or an undo, set `keepDeleted: true` on the
+object type. Its deleted records are then readable as `$deleted.<Type>`, and the
+app restores one with `updateData({type, id, patch: {isDeleted: false}})`. Types
+without it never show deleted records, and `$data` never holds one either way, so
+don't filter `$data` on `isDeleted`.
 
 ### Tidying unused files — `data prune-orphans`
 

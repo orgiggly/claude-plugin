@@ -243,8 +243,9 @@ Then stop. They have a working app; let them enjoy it.
 
 ### If they ask about plans, more apps, or custom domains
 
-The free plan includes **1 app**. The paid plan is **£10/month (or £100/year)
-for up to 5 apps**. If they want to upgrade, `og upgrade` (or
+The free plan includes **1 app**. The paid plan is **$10/month (or $100/year)
+for up to 5 apps**, and £8 / €9 / 99 kr a month where one of those is the
+user's currency: Stripe's checkout shows them their local price. If they want to upgrade, `og upgrade` (or
 `og upgrade --annual`) prints a Stripe checkout link. Pass it on and say they
 pay on Stripe's page, since nothing is charged until then; never open it
 yourself. When they've paid, Stripe's page tells them to come back to this

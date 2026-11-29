@@ -3,6 +3,11 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.53.0
+
+- **The paid plan is $10 a month, with local prices.** It's £8 in the UK, €9 in the euro area and 99 kr in Sweden ($100 / £80 / €90 / 990 kr a year), and Stripe's checkout charges whichever is local. People already paying £10 keep their plan.
+- **`$country` and `$currency` in formulas.** Show something local, like a price: `$country` is the visitor's two-letter country code (empty when unknown) and `$currency` is `GBP`, `EUR`, `SEK` or `USD`. They're a hint from where the visitor is, so never use them to decide who may see or do something.
+
 ## 0.52.0
 
 - **Tabs between your app's screens.** The type reference now documents `navigation` on the app: `{ "style": "tabs" }` shows a tab strip under the header and `{ "style": "menu" }` opens a screen list from the logo. Without it, the header offers no way between screens, which Claude used to work around by linking every screen by hand.

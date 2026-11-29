@@ -179,7 +179,7 @@ back()
 updateData({type: string, id: string, patch: object}): {id: string, ...}
 ```
 
-Partial-updates an existing record by id. Reads the current record from $data, shallow-merges `patch` over it, and writes back via the same path the Form node's publish button uses — so create/update/edit-by-form/edit-by-script all converge on one backend op. Returns the merged record. Throws if no record of that type+id is currently loaded in $data. Object property shorthand is supported: `{Name, Role}` means `{Name: Name, Role: Role}` (and `id` means `id: id`), so a patch built from same-named scope variables stays concise.
+Partial-updates an existing record by id. Reads the current record from $data, shallow-merges `patch` over it, and writes back via the same path the Form node's publish button uses — so create/update/edit-by-form/edit-by-script all converge on one backend op. Returns the merged record. Throws if no record of that type+id is currently loaded in $data (or, for a type with `keepDeleted`, in `$deleted`: `patch: {isDeleted: false}` restores a deleted record). Object property shorthand is supported: `{Name, Role}` means `{Name: Name, Role: Role}` (and `id` means `id: id`), so a patch built from same-named scope variables stays concise.
 
 **Examples:**
 
@@ -194,7 +194,7 @@ updateData({type: "Traveller", id, patch: {Name, Role, Bio}})
 deleteData({type: string, id: string | string[]}): void
 ```
 
-Soft-deletes one record (when `id` is a string) or N records (when `id` is an array of strings) by setting `isDeleted: true`. Records remain in storage with their fields preserved, but a deleted record leaves `$data` at once, for every visitor: there is no need to filter on `isDeleted`, and an app cannot list or restore its deleted records, so don't build a bin or an undo on it. Cascades through declared parent relations: every loaded record of an object type whose `parent: {type, idField}` points at a deleted record is soft-deleted too, recursively, children before parents — so do NOT filter and delete children by hand when the child type declares `parent`. Only children currently loaded in $data are found, so the child type must be declared as a data source by some node. Restoring a parent does not restore its children. To remove records permanently, use `hardDelete`. Throws if any referenced record is not currently loaded in $data.
+Soft-deletes one record (when `id` is a string) or N records (when `id` is an array of strings) by setting `isDeleted: true`. Records remain in storage with their fields preserved, but a deleted record leaves `$data` at once, for every visitor: there is no need to filter on `isDeleted`. To offer a bin or an undo, set `keepDeleted: true` on the object type: its deleted records are then readable as `$deleted.<Type>`, and `updateData({type, id, patch: {isDeleted: false}})` restores one. Without it the app cannot list or restore its deleted records (the owner still can, with the CLI's data restore). Cascades through declared parent relations: every loaded record of an object type whose `parent: {type, idField}` points at a deleted record is soft-deleted too, recursively, children before parents — so do NOT filter and delete children by hand when the child type declares `parent`. Only children currently loaded in $data are found, so the child type must be declared as a data source by some node. Restoring a parent does not restore its children. To remove records permanently, use `hardDelete`. Throws if any referenced record is not currently loaded in $data.
 
 **Examples:**
 
@@ -686,7 +686,7 @@ back()
 updateData({type: string, id: string, patch: object}): {id: string, ...}
 ```
 
-Partial-updates an existing record by id. Reads the current record from $data, shallow-merges `patch` over it, and writes back via the same path the Form node's publish button uses — so create/update/edit-by-form/edit-by-script all converge on one backend op. Returns the merged record. Throws if no record of that type+id is currently loaded in $data. Object property shorthand is supported: `{Name, Role}` means `{Name: Name, Role: Role}` (and `id` means `id: id`), so a patch built from same-named scope variables stays concise.
+Partial-updates an existing record by id. Reads the current record from $data, shallow-merges `patch` over it, and writes back via the same path the Form node's publish button uses — so create/update/edit-by-form/edit-by-script all converge on one backend op. Returns the merged record. Throws if no record of that type+id is currently loaded in $data (or, for a type with `keepDeleted`, in `$deleted`: `patch: {isDeleted: false}` restores a deleted record). Object property shorthand is supported: `{Name, Role}` means `{Name: Name, Role: Role}` (and `id` means `id: id`), so a patch built from same-named scope variables stays concise.
 
 **Examples:**
 
@@ -701,7 +701,7 @@ updateData({type: "Traveller", id, patch: {Name, Role, Bio}})
 deleteData({type: string, id: string | string[]}): void
 ```
 
-Soft-deletes one record (when `id` is a string) or N records (when `id` is an array of strings) by setting `isDeleted: true`. Records remain in storage with their fields preserved, but a deleted record leaves `$data` at once, for every visitor: there is no need to filter on `isDeleted`, and an app cannot list or restore its deleted records, so don't build a bin or an undo on it. Cascades through declared parent relations: every loaded record of an object type whose `parent: {type, idField}` points at a deleted record is soft-deleted too, recursively, children before parents — so do NOT filter and delete children by hand when the child type declares `parent`. Only children currently loaded in $data are found, so the child type must be declared as a data source by some node. Restoring a parent does not restore its children. To remove records permanently, use `hardDelete`. Throws if any referenced record is not currently loaded in $data.
+Soft-deletes one record (when `id` is a string) or N records (when `id` is an array of strings) by setting `isDeleted: true`. Records remain in storage with their fields preserved, but a deleted record leaves `$data` at once, for every visitor: there is no need to filter on `isDeleted`. To offer a bin or an undo, set `keepDeleted: true` on the object type: its deleted records are then readable as `$deleted.<Type>`, and `updateData({type, id, patch: {isDeleted: false}})` restores one. Without it the app cannot list or restore its deleted records (the owner still can, with the CLI's data restore). Cascades through declared parent relations: every loaded record of an object type whose `parent: {type, idField}` points at a deleted record is soft-deleted too, recursively, children before parents — so do NOT filter and delete children by hand when the child type declares `parent`. Only children currently loaded in $data are found, so the child type must be declared as a data source by some node. Restoring a parent does not restore its children. To remove records permanently, use `hardDelete`. Throws if any referenced record is not currently loaded in $data.
 
 **Examples:**
 
@@ -1089,7 +1089,7 @@ back()
 updateData({type: string, id: string, patch: object}): {id: string, ...}
 ```
 
-Partial-updates an existing record by id. Reads the current record from $data, shallow-merges `patch` over it, and writes back via the same path the Form node's publish button uses — so create/update/edit-by-form/edit-by-script all converge on one backend op. Returns the merged record. Throws if no record of that type+id is currently loaded in $data. Object property shorthand is supported: `{Name, Role}` means `{Name: Name, Role: Role}` (and `id` means `id: id`), so a patch built from same-named scope variables stays concise.
+Partial-updates an existing record by id. Reads the current record from $data, shallow-merges `patch` over it, and writes back via the same path the Form node's publish button uses — so create/update/edit-by-form/edit-by-script all converge on one backend op. Returns the merged record. Throws if no record of that type+id is currently loaded in $data (or, for a type with `keepDeleted`, in `$deleted`: `patch: {isDeleted: false}` restores a deleted record). Object property shorthand is supported: `{Name, Role}` means `{Name: Name, Role: Role}` (and `id` means `id: id`), so a patch built from same-named scope variables stays concise.
 
 **Examples:**
 
@@ -1104,7 +1104,7 @@ updateData({type: "Traveller", id, patch: {Name, Role, Bio}})
 deleteData({type: string, id: string | string[]}): void
 ```
 
-Soft-deletes one record (when `id` is a string) or N records (when `id` is an array of strings) by setting `isDeleted: true`. Records remain in storage with their fields preserved, but a deleted record leaves `$data` at once, for every visitor: there is no need to filter on `isDeleted`, and an app cannot list or restore its deleted records, so don't build a bin or an undo on it. Cascades through declared parent relations: every loaded record of an object type whose `parent: {type, idField}` points at a deleted record is soft-deleted too, recursively, children before parents — so do NOT filter and delete children by hand when the child type declares `parent`. Only children currently loaded in $data are found, so the child type must be declared as a data source by some node. Restoring a parent does not restore its children. To remove records permanently, use `hardDelete`. Throws if any referenced record is not currently loaded in $data.
+Soft-deletes one record (when `id` is a string) or N records (when `id` is an array of strings) by setting `isDeleted: true`. Records remain in storage with their fields preserved, but a deleted record leaves `$data` at once, for every visitor: there is no need to filter on `isDeleted`. To offer a bin or an undo, set `keepDeleted: true` on the object type: its deleted records are then readable as `$deleted.<Type>`, and `updateData({type, id, patch: {isDeleted: false}})` restores one. Without it the app cannot list or restore its deleted records (the owner still can, with the CLI's data restore). Cascades through declared parent relations: every loaded record of an object type whose `parent: {type, idField}` points at a deleted record is soft-deleted too, recursively, children before parents — so do NOT filter and delete children by hand when the child type declares `parent`. Only children currently loaded in $data are found, so the child type must be declared as a data source by some node. Restoring a parent does not restore its children. To remove records permanently, use `hardDelete`. Throws if any referenced record is not currently loaded in $data.
 
 **Examples:**
 
