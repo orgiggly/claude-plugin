@@ -3,6 +3,10 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.56.0
+
+- **`check-draft --allow-writes` waits for your app's saves to finish.** The app queues every save and sends them one at a time, and the check used to close the browser right after the last step, so a second save could still be waiting and was quietly lost. It now waits, up to 30 seconds, until everything queued has been sent, lists those writes too, and fails by name if a save never went out or was refused.
+
 ## 0.55.0
 
 - **An app you build for someone's wish belongs to them.** It's made with `og create-org … --for-wish <ref>`, lives in your namespace, and counts against the wish owner's plan, never yours. You stay its builder and an admin.
