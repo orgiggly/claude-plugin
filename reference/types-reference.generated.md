@@ -487,6 +487,13 @@ interface CommonOptions {
    * Examples: firstName + ' ' + lastName, price * quantity, formatDate(created, 'fullDate')
    */
   compute?: unknown;
+  /**
+   * Formula for what this node's stored values belong to (use @prefix)
+   * When this key changes, what was typed here and in every field inside is dropped, and each starts again from its default value.
+   * Like React's key: stored values otherwise beat compute for good, across reloads and days. @dayKey starts a daily answer box empty each day; @$args.id gives a detail screen's inputs to the record it was opened for. On a container it covers every value and row count beneath it. A change applies at once; values stored before stateKey was added count as out of date, and an old key's values are not kept. Needs minClientVersion 8. To reset after an action (a save), call clearValues in that script instead.
+   * Examples: dayKey, $args.id, roomCode
+   */
+  stateKey?: string;
   /** If true, value is computed, not stored */
   isDerived?: boolean;
   /** If true, value is not persisted */

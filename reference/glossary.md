@@ -583,6 +583,7 @@ The `transitionRulesMirror` CF triggers on a config publish (`latestVersion`), e
 - **Wisher** — the wish owner, in everything people read (UI copy, emails, docs for builders). Code and these docs keep "wish owner". Since #3346 the wisher owns the app built for their wish from day one (`creatorUid`), so it counts against their plan.
 - **Builder (of a wish)** — whoever builds an app for someone else, with Claude and the plugin. The app lives in the builder's namespace for good (`sam/trainset`); the builder is an admin and the app's `builderUid`. See **"builder"** below for the code sense.
 - **Us / our builders** — the team that works the open queue, kept as a list (`wishTeam/{uid}`) that only Orgiggly changes. A wish one of them builds reads "built by us"; anyone else is named.
+- **Named builder** — "someone you know": the one person a wisher picks to build their wish (#3347). The wisher sends them an **invite link**; the first signed-in account to open it sees the wish and says yes or no. On yes the wish record's `builderUid` names them, and that wish reaches their watch only, never the team's. The link's token lives in the locked `wishInvites/{id}`, never on the record.
 - **Wishes org** — the system org `mock/wishes`, aliased to `orgiggly.com/wishes`: the public page (only words the builder wrote), the make-a-wish flow and the wish owner's own list.
 
 *How we say it:* "Jean posted a wish; david accepted it and built it as `david/choir-rota`." • "The wish owner tries the first version before it goes live."

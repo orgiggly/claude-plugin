@@ -94,6 +94,12 @@ questions. `og report watch` returns a wish like any other report if you are an 
 the wishes app, and `og report show` marks it `wish: yes`. Its description is the answers,
 one per line.
 
+A wish can also be sent to one person by name: the wisher sends a link, and whoever opens it
+first and says yes becomes its builder. That wish reaches only their `og report watch`, even
+if they aren't an admin of the wishes app, and every other watcher skips it. `og report show`,
+`update` and `ask` work on it as on any wish. The same goes for an app built for a wish: its
+change requests reach only the watch of the app's builder.
+
 A wish moves through the same statuses, and some moves need more from you:
 
 | Move to | Needs | The person who posted it sees |

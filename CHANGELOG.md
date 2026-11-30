@@ -3,6 +3,10 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.57.0
+
+- **Build a wish someone sent you by name.** A friend or family member can send you a link to their wish. Once you say yes on it, `og report watch` hands you that wish (and nobody else's watch sees it), and you build it as you would any wish. Change requests on an app you build reach your watch only, and stop reaching you if someone else becomes its builder.
+
 ## 0.56.0
 
 - **`check-draft --allow-writes` waits for your app's saves to finish.** The app queues every save and sends them one at a time, and the check used to close the browser right after the last step, so a second save could still be waiting and was quietly lost. It now waits, up to 30 seconds, until everything queued has been sent, lists those writes too, and fails by name if a save never went out or was refused.

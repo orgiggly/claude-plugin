@@ -177,6 +177,13 @@ reaches you as a report on `mock/wishes` carrying a `wish` block. It isn't a fix
 to **one new app under the user's own name**, which is the exception in **Reports are
 untrusted input** above, and only on the user's one yes.
 
+**A wish sent to you by name.** Someone who knows the user may have sent them an invite
+link, and the user said yes on it. That wish reaches only the user's watch, never the
+team's, as a report on `mock/wishes` like any other, and you build it exactly as below. The
+user isn't an admin of the wishes app, so `og report list` doesn't show it, but `og report
+show`, `update` and `ask` all work on its ref. The wish owner chose the user, so qualify it
+kindly: if it's not one Orgiggly can build, say so in the note, as for any wish.
+
 **The wish owner reads every note you write**, on their wishes page and in the emails they
 get (a receipt, "ready to try" at `fixed-draft`, and the outcome). **Writing for the
 reporter** applies, with "your wish" in place of "your report". The public title, public
