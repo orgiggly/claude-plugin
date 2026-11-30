@@ -1,38 +1,39 @@
 import { createRequire as __ogCreateRequire } from "node:module";
 const require = __ogCreateRequire(import.meta.url);
 var QT=Object.create;var gh=Object.defineProperty;var ek=Object.getOwnPropertyDescriptor;var tk=Object.getOwnPropertyNames;var rk=Object.getPrototypeOf,nk=Object.prototype.hasOwnProperty;var qe=(e,t)=>()=>(t||e((t={exports:{}}).exports,t),t.exports);var ak=(e,t,r,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let a of tk(t))!nk.call(e,a)&&a!==r&&gh(e,a,{get:()=>t[a],
-enumerable:!(n=ek(t,a))||n.enumerable});return e};var ae=(e,t,r)=>(r=e!=null?QT(rk(e)):{},ak(t||!e||!e.__esModule?gh(r,"default",{value:e,enumerable:!0}):r,e));var qn=qe(Q=>{"use strict";var ik=Q&&Q.__spreadArray||function(e,t,r){if(r||arguments.length===2)for(var n=0,a=t.length,
+enumerable:!(n=ek(t,a))||n.enumerable});return e};var ae=(e,t,r)=>(r=e!=null?QT(rk(e)):{},ak(t||!e||!e.__esModule?gh(r,"default",{value:e,enumerable:!0}):r,e));var qn=qe(ee=>{"use strict";var ik=ee&&ee.__spreadArray||function(e,t,r){if(r||arguments.length===2)for(var n=0,a=t.length,
 i;n<a;n++)(i||!(n in t))&&(i||(i=Array.prototype.slice.call(t,0,n)),i[n]=t[n]);return e.concat(i||Array.prototype.slice.
-call(t))};Object.defineProperty(Q,"__esModule",{value:!0});Q.dual=Q.getEndomorphismMonoid=Q.SK=Q.hole=Q.constVoid=Q.constUndefined=
-Q.constNull=Q.constFalse=Q.constTrue=Q.unsafeCoerce=Q.apply=Q.getRing=Q.getSemiring=Q.getMonoid=Q.getSemigroup=Q.getBooleanAlgebra=
-void 0;Q.identity=tu;Q.constant=Vi;Q.flip=pk;Q.flow=yh;Q.tuple=fk;Q.increment=hk;Q.decrement=mk;Q.absurd=vh;Q.tupled=gk;
-Q.untupled=yk;Q.pipe=vk;Q.not=wk;var ok=function(e){return function(){return{meet:function(t,r){return function(n){return e.
-meet(t(n),r(n))}},join:function(t,r){return function(n){return e.join(t(n),r(n))}},zero:function(){return e.zero},one:function(){
-return e.one},implies:function(t,r){return function(n){return e.implies(t(n),r(n))}},not:function(t){return function(r){
-return e.not(t(r))}}}}};Q.getBooleanAlgebra=ok;var sk=function(e){return function(){return{concat:function(t,r){return function(n){
-return e.concat(t(n),r(n))}}}}};Q.getSemigroup=sk;var lk=function(e){var t=(0,Q.getSemigroup)(e);return function(){return{
-concat:t().concat,empty:function(){return e.empty}}}};Q.getMonoid=lk;var ck=function(e){return{add:function(t,r){return function(n){
-return e.add(t(n),r(n))}},zero:function(){return e.zero},mul:function(t,r){return function(n){return e.mul(t(n),r(n))}},
-one:function(){return e.one}}};Q.getSemiring=ck;var uk=function(e){var t=(0,Q.getSemiring)(e);return{add:t.add,mul:t.mul,
-one:t.one,zero:t.zero,sub:function(r,n){return function(a){return e.sub(r(a),n(a))}}}};Q.getRing=uk;var dk=function(e){return function(t){
-return t(e)}};Q.apply=dk;function tu(e){return e}Q.unsafeCoerce=tu;function Vi(e){return function(){return e}}Q.constTrue=
-Vi(!0);Q.constFalse=Vi(!1);Q.constNull=Vi(null);Q.constUndefined=Vi(void 0);Q.constVoid=Q.constUndefined;function pk(e){
-return function(){for(var t=[],r=0;r<arguments.length;r++)t[r]=arguments[r];return t.length>1?e(t[1],t[0]):function(n){return e(
-n)(t[0])}}}function yh(e,t,r,n,a,i,o,s,l){switch(arguments.length){case 1:return e;case 2:return function(){return t(e.apply(
-this,arguments))};case 3:return function(){return r(t(e.apply(this,arguments)))};case 4:return function(){return n(r(t(e.
-apply(this,arguments))))};case 5:return function(){return a(n(r(t(e.apply(this,arguments)))))};case 6:return function(){
-return i(a(n(r(t(e.apply(this,arguments))))))};case 7:return function(){return o(i(a(n(r(t(e.apply(this,arguments)))))))};case 8:
-return function(){return s(o(i(a(n(r(t(e.apply(this,arguments))))))))};case 9:return function(){return l(s(o(i(a(n(r(t(e.
-apply(this,arguments)))))))))}}}function fk(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t];return e}function hk(e){
-return e+1}function mk(e){return e-1}function vh(e){throw new Error("Called `absurd` function which should be uncallable")}
-function gk(e){return function(t){return e.apply(void 0,t)}}function yk(e){return function(){for(var t=[],r=0;r<arguments.
-length;r++)t[r]=arguments[r];return e(t)}}function vk(e,t,r,n,a,i,o,s,l){switch(arguments.length){case 1:return e;case 2:
-return t(e);case 3:return r(t(e));case 4:return n(r(t(e)));case 5:return a(n(r(t(e))));case 6:return i(a(n(r(t(e)))));case 7:
-return o(i(a(n(r(t(e))))));case 8:return s(o(i(a(n(r(t(e)))))));case 9:return l(s(o(i(a(n(r(t(e))))))));default:{for(var c=arguments[0],
-u=1;u<arguments.length;u++)c=arguments[u](c);return c}}}Q.hole=vh;var bk=function(e,t){return t};Q.SK=bk;function wk(e){
-return function(t){return!e(t)}}var Tk=function(){return{concat:function(e,t){return yh(e,t)},empty:tu}};Q.getEndomorphismMonoid=
-Tk;var kk=function(e,t){var r=typeof e=="number"?function(n){return n.length>=e}:e;return function(){var n=Array.from(arguments);
-return r(arguments)?t.apply(this,n):function(a){return t.apply(void 0,ik([a],n,!1))}}};Q.dual=kk});var zi=qe(Y=>{"use strict";var Sk=Y&&Y.__spreadArray||function(e,t,r){if(r||arguments.length===2)for(var n=0,a=t.length,
+call(t))};Object.defineProperty(ee,"__esModule",{value:!0});ee.dual=ee.getEndomorphismMonoid=ee.SK=ee.hole=ee.constVoid=
+ee.constUndefined=ee.constNull=ee.constFalse=ee.constTrue=ee.unsafeCoerce=ee.apply=ee.getRing=ee.getSemiring=ee.getMonoid=
+ee.getSemigroup=ee.getBooleanAlgebra=void 0;ee.identity=tu;ee.constant=Vi;ee.flip=pk;ee.flow=yh;ee.tuple=fk;ee.increment=
+hk;ee.decrement=mk;ee.absurd=vh;ee.tupled=gk;ee.untupled=yk;ee.pipe=vk;ee.not=wk;var ok=function(e){return function(){return{
+meet:function(t,r){return function(n){return e.meet(t(n),r(n))}},join:function(t,r){return function(n){return e.join(t(n),
+r(n))}},zero:function(){return e.zero},one:function(){return e.one},implies:function(t,r){return function(n){return e.implies(
+t(n),r(n))}},not:function(t){return function(r){return e.not(t(r))}}}}};ee.getBooleanAlgebra=ok;var sk=function(e){return function(){
+return{concat:function(t,r){return function(n){return e.concat(t(n),r(n))}}}}};ee.getSemigroup=sk;var lk=function(e){var t=(0,ee.
+getSemigroup)(e);return function(){return{concat:t().concat,empty:function(){return e.empty}}}};ee.getMonoid=lk;var ck=function(e){
+return{add:function(t,r){return function(n){return e.add(t(n),r(n))}},zero:function(){return e.zero},mul:function(t,r){return function(n){
+return e.mul(t(n),r(n))}},one:function(){return e.one}}};ee.getSemiring=ck;var uk=function(e){var t=(0,ee.getSemiring)(e);
+return{add:t.add,mul:t.mul,one:t.one,zero:t.zero,sub:function(r,n){return function(a){return e.sub(r(a),n(a))}}}};ee.getRing=
+uk;var dk=function(e){return function(t){return t(e)}};ee.apply=dk;function tu(e){return e}ee.unsafeCoerce=tu;function Vi(e){
+return function(){return e}}ee.constTrue=Vi(!0);ee.constFalse=Vi(!1);ee.constNull=Vi(null);ee.constUndefined=Vi(void 0);
+ee.constVoid=ee.constUndefined;function pk(e){return function(){for(var t=[],r=0;r<arguments.length;r++)t[r]=arguments[r];
+return t.length>1?e(t[1],t[0]):function(n){return e(n)(t[0])}}}function yh(e,t,r,n,a,i,o,s,l){switch(arguments.length){case 1:
+return e;case 2:return function(){return t(e.apply(this,arguments))};case 3:return function(){return r(t(e.apply(this,arguments)))};case 4:
+return function(){return n(r(t(e.apply(this,arguments))))};case 5:return function(){return a(n(r(t(e.apply(this,arguments)))))};case 6:
+return function(){return i(a(n(r(t(e.apply(this,arguments))))))};case 7:return function(){return o(i(a(n(r(t(e.apply(this,
+arguments)))))))};case 8:return function(){return s(o(i(a(n(r(t(e.apply(this,arguments))))))))};case 9:return function(){
+return l(s(o(i(a(n(r(t(e.apply(this,arguments)))))))))}}}function fk(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t];
+return e}function hk(e){return e+1}function mk(e){return e-1}function vh(e){throw new Error("Called `absurd` function wh\
+ich should be uncallable")}function gk(e){return function(t){return e.apply(void 0,t)}}function yk(e){return function(){
+for(var t=[],r=0;r<arguments.length;r++)t[r]=arguments[r];return e(t)}}function vk(e,t,r,n,a,i,o,s,l){switch(arguments.length){case 1:
+return e;case 2:return t(e);case 3:return r(t(e));case 4:return n(r(t(e)));case 5:return a(n(r(t(e))));case 6:return i(a(
+n(r(t(e)))));case 7:return o(i(a(n(r(t(e))))));case 8:return s(o(i(a(n(r(t(e)))))));case 9:return l(s(o(i(a(n(r(t(e))))))));default:{
+for(var c=arguments[0],u=1;u<arguments.length;u++)c=arguments[u](c);return c}}}ee.hole=vh;var bk=function(e,t){return t};
+ee.SK=bk;function wk(e){return function(t){return!e(t)}}var Tk=function(){return{concat:function(e,t){return yh(e,t)},empty:tu}};
+ee.getEndomorphismMonoid=Tk;var kk=function(e,t){var r=typeof e=="number"?function(n){return n.length>=e}:e;return function(){
+var n=Array.from(arguments);return r(arguments)?t.apply(this,n):function(a){return t.apply(void 0,ik([a],n,!1))}}};ee.dual=
+kk});var zi=qe(Y=>{"use strict";var Sk=Y&&Y.__spreadArray||function(e,t,r){if(r||arguments.length===2)for(var n=0,a=t.length,
 i;n<a;n++)(i||!(n in t))&&(i||(i=Array.prototype.slice.call(t,0,n)),i[n]=t[n]);return e.concat(i||Array.prototype.slice.
 call(t))};Object.defineProperty(Y,"__esModule",{value:!0});Y.flatMapReader=Y.flatMapTask=Y.flatMapIO=Y.flatMapEither=Y.flatMapOption=
 Y.flatMapNullable=Y.liftOption=Y.liftNullable=Y.fromReadonlyNonEmptyArray=Y.has=Y.emptyRecord=Y.emptyReadonlyArray=Y.tail=
@@ -50,15 +51,15 @@ return e.fromEither((0,Y.isNone)(i)?(0,Y.left)(r.apply(void 0,n)):(0,Y.right)(i.
 return(0,za.dual)(3,function(r,n,a){return t.flatMap(r,(0,Y.liftNullable)(e)(n,a))})};Y.flatMapNullable=Lk;var Uk=function(e,t){
 return(0,za.dual)(3,function(r,n,a){return t.flatMap(r,(0,Y.liftOption)(e)(n,a))})};Y.flatMapOption=Uk;var Fk=function(e,t){
 return(0,za.dual)(2,function(r,n){return t.flatMap(r,function(a){return e.fromEither(n(a))})})};Y.flatMapEither=Fk;var Bk=function(e,t){
-return(0,za.dual)(2,function(r,n){return t.flatMap(r,function(a){return e.fromIO(n(a))})})};Y.flatMapIO=Bk;var Hk=function(e,t){
-return(0,za.dual)(2,function(r,n){return t.flatMap(r,function(a){return e.fromTask(n(a))})})};Y.flatMapTask=Hk;var Wk=function(e,t){
-return(0,za.dual)(2,function(r,n){return t.flatMap(r,function(a){return e.fromReader(n(a))})})};Y.flatMapReader=Wk});var au=qe(Ht=>{"use strict";var qk=Ht&&Ht.__createBinding||(Object.create?function(e,t,r,n){n===void 0&&(n=r);var a=Object.
+return(0,za.dual)(2,function(r,n){return t.flatMap(r,function(a){return e.fromIO(n(a))})})};Y.flatMapIO=Bk;var Wk=function(e,t){
+return(0,za.dual)(2,function(r,n){return t.flatMap(r,function(a){return e.fromTask(n(a))})})};Y.flatMapTask=Wk;var Hk=function(e,t){
+return(0,za.dual)(2,function(r,n){return t.flatMap(r,function(a){return e.fromReader(n(a))})})};Y.flatMapReader=Hk});var au=qe(Wt=>{"use strict";var qk=Wt&&Wt.__createBinding||(Object.create?function(e,t,r,n){n===void 0&&(n=r);var a=Object.
 getOwnPropertyDescriptor(t,r);(!a||("get"in a?!t.__esModule:a.writable||a.configurable))&&(a={enumerable:!0,get:function(){
-return t[r]}}),Object.defineProperty(e,n,a)}:function(e,t,r,n){n===void 0&&(n=r),e[n]=t[r]}),Vk=Ht&&Ht.__setModuleDefault||
-(Object.create?function(e,t){Object.defineProperty(e,"default",{enumerable:!0,value:t})}:function(e,t){e.default=t}),zk=Ht&&
-Ht.__importStar||function(e){if(e&&e.__esModule)return e;var t={};if(e!=null)for(var r in e)r!=="default"&&Object.prototype.
-hasOwnProperty.call(e,r)&&qk(t,e,r);return Vk(t,e),t};Object.defineProperty(Ht,"__esModule",{value:!0});Ht.ap=Gk;Ht.apFirst=
-Jk;Ht.apSecond=Zk;Ht.apS=Xk;Ht.getApplySemigroup=Qk;Ht.sequenceT=tS;Ht.sequenceS=nS;var Yk=qn(),Kk=zk(zi());function Gk(e,t){
+return t[r]}}),Object.defineProperty(e,n,a)}:function(e,t,r,n){n===void 0&&(n=r),e[n]=t[r]}),Vk=Wt&&Wt.__setModuleDefault||
+(Object.create?function(e,t){Object.defineProperty(e,"default",{enumerable:!0,value:t})}:function(e,t){e.default=t}),zk=Wt&&
+Wt.__importStar||function(e){if(e&&e.__esModule)return e;var t={};if(e!=null)for(var r in e)r!=="default"&&Object.prototype.
+hasOwnProperty.call(e,r)&&qk(t,e,r);return Vk(t,e),t};Object.defineProperty(Wt,"__esModule",{value:!0});Wt.ap=Gk;Wt.apFirst=
+Jk;Wt.apSecond=Zk;Wt.apS=Xk;Wt.getApplySemigroup=Qk;Wt.sequenceT=tS;Wt.sequenceS=nS;var Yk=qn(),Kk=zk(zi());function Gk(e,t){
 return function(r){return function(n){return e.ap(e.map(n,function(a){return function(i){return t.ap(a,i)}}),r)}}}function Jk(e){
 return function(t){return function(r){return e.ap(e.map(r,function(n){return function(){return n}}),t)}}}function Zk(e){
 return function(t){return function(r){return e.ap(e.map(r,function(){return function(n){return n}}),t)}}}function Xk(e){
@@ -120,12 +121,12 @@ hasOwnProperty.call(e,r)&&MS(t,e,r);return jS(t,e),t};Object.defineProperty(zr,"
 zr.witherDefault=FS;zr.filterE=BS;var Oh=LS(zi());function US(e,t){return function(r){var n=e.traverse(r);return function(a,i){
 return r.map(n(a,i),t.separate)}}}function FS(e,t){return function(r){var n=e.traverse(r);return function(a,i){return r.
 map(n(a,i),t.compact)}}}function BS(e){return function(t){var r=e.wither(t);return function(n){return function(a){return r(
-a,function(i){return t.map(n(i),function(o){return o?Oh.some(i):Oh.none})})}}}}});var Fh=qe(m=>{"use strict";var HS=m&&m.__createBinding||(Object.create?function(e,t,r,n){n===void 0&&(n=r);var a=Object.
+a,function(i){return t.map(n(i),function(o){return o?Oh.some(i):Oh.none})})}}}}});var Fh=qe(m=>{"use strict";var WS=m&&m.__createBinding||(Object.create?function(e,t,r,n){n===void 0&&(n=r);var a=Object.
 getOwnPropertyDescriptor(t,r);(!a||("get"in a?!t.__esModule:a.writable||a.configurable))&&(a={enumerable:!0,get:function(){
-return t[r]}}),Object.defineProperty(e,n,a)}:function(e,t,r,n){n===void 0&&(n=r),e[n]=t[r]}),WS=m&&m.__setModuleDefault||
+return t[r]}}),Object.defineProperty(e,n,a)}:function(e,t,r,n){n===void 0&&(n=r),e[n]=t[r]}),HS=m&&m.__setModuleDefault||
 (Object.create?function(e,t){Object.defineProperty(e,"default",{enumerable:!0,value:t})}:function(e,t){e.default=t}),Ph=m&&
 m.__importStar||function(e){if(e&&e.__esModule)return e;var t={};if(e!=null)for(var r in e)r!=="default"&&Object.prototype.
-hasOwnProperty.call(e,r)&&HS(t,e,r);return WS(t,e),t};Object.defineProperty(m,"__esModule",{value:!0});m.match=m.foldW=m.
+hasOwnProperty.call(e,r)&&WS(t,e,r);return HS(t,e),t};Object.defineProperty(m,"__esModule",{value:!0});m.match=m.foldW=m.
 matchW=m.isRight=m.isLeft=m.fromOption=m.fromPredicate=m.FromEither=m.MonadThrow=m.throwError=m.ChainRec=m.Extend=m.extend=
 m.Alt=m.alt=m.altW=m.Bifunctor=m.mapLeft=m.bimap=m.Traversable=m.sequence=m.traverse=m.Foldable=m.reduceRight=m.foldMap=
 m.reduce=m.Monad=m.Chain=m.Applicative=m.Apply=m.ap=m.apW=m.Pointed=m.of=m.asUnit=m.as=m.Functor=m.map=m.getAltValidation=
@@ -249,30 +250,30 @@ string.is(r))return t={},t[r]=null,t}else{if(FE(e))return e.keys;if(Zh(e)){var n
 return n.some(il.is)?void 0:Object.assign.apply(Object,IE([{}],n,!1))}}}w.getDomainKeys=gu;function Bh(e,t){for(var r=Object.
 keys(e),n=r.length,a=!1,i={},o=0;o<n;o++){var s=r[o];t.is(s)?i[s]=e[s]:a=!0}return a?i:e}function DE(e,t,r){return r===void 0&&
 (r="{ [K in ".concat(e.name,"]: ").concat(t.name," }")),new bu(r,function(n){return w.UnknownRecord.is(n)?Object.keys(n).
-every(function(a){return!e.is(a)||t.is(n[a])}):Wh(t)&&Array.isArray(n)},function(n,a){if(w.UnknownRecord.is(n)){for(var i={},
+every(function(a){return!e.is(a)||t.is(n[a])}):Hh(t)&&Array.isArray(n)},function(n,a){if(w.UnknownRecord.is(n)){for(var i={},
 o=[],s=Object.keys(n),l=s.length,c=!1,u=0;u<l;u++){var d=s[u],f=n[d],h=e.validate(d,Qr(a,d,e,d));if((0,pt.isLeft)(h))c=!0;else{
 var v=h.right;c=c||v!==d,d=v;var b=t.validate(f,Qr(a,d,t,f));if((0,pt.isLeft)(b))ga(o,b.left);else{var T=b.right;c=c||T!==
-f,i[d]=T}}}return o.length>0?(0,w.failures)(o):(0,w.success)(c?i:n)}return Wh(t)&&Array.isArray(n)?(0,w.success)(n):(0,w.
+f,i[d]=T}}}return o.length>0?(0,w.failures)(o):(0,w.success)(c?i:n)}return Hh(t)&&Array.isArray(n)?(0,w.success)(n):(0,w.
 failure)(n,a)},e.encode===w.identity&&t.encode===w.identity?function(n){return Bh(n,e)}:function(n){for(var a={},i=Object.
 keys(Bh(n,e)),o=i.length,s=0;s<o;s++){var l=i[s];a[String(e.encode(l))]=t.encode(n[l])}return a},e,t)}function Yh(e){return"\
 ("+e.map(function(t){return t.name}).join(" | ")+")"}function hu(e,t){for(var r=!0,n=!0,a=!w.UnknownRecord.is(e),i=0,o=t;i<
 o.length;i++){var s=o[i];s!==e&&(r=!1),w.UnknownRecord.is(s)&&(n=!1)}if(r)return e;if(n)return t[t.length-1];for(var l={},
 c=0,u=t;c<u.length;c++){var s=u[c];for(var d in s)(!ma.call(l,d)||a||s[d]!==e[d])&&(l[d]=s[d])}return l}w.mergeAll=hu;function mu(e){
 switch(e._tag){case"RefinementType":case"ReadonlyType":return mu(e.type);case"InterfaceType":case"StrictType":case"Parti\
-alType":return e.props;case"IntersectionType":return e.types.reduce(function(t,r){return Object.assign(t,mu(r))},{})}}function Hh(e,t){
+alType":return e.props;case"IntersectionType":return e.types.reduce(function(t,r){return Object.assign(t,mu(r))},{})}}function Wh(e,t){
 for(var r=Object.getOwnPropertyNames(e),n=!1,a={},i=0;i<r.length;i++){var o=r[i];ma.call(t,o)?a[o]=e[o]:n=!0}return n?a:
 e}function ME(e){return Jh(e)?"{| ".concat(fu(e.props)," |}"):BE(e)?zh("{| ".concat(fu(e.props)," |}")):"Exact<".concat(
 e.name,">")}function jE(e){return e.length>0}w.emptyTags={};function Kh(e,t){for(var r=[],n=0,a=e;n<a.length;n++){var i=a[n];
 t.indexOf(i)!==-1&&r.push(i)}return r}function LE(e,t){if(e===w.emptyTags)return t;if(t===w.emptyTags)return e;var r=Object.
 assign({},e);for(var n in t)if(ma.call(e,n)){var a=Kh(e[n],t[n]);if(jE(a))r[n]=a;else{r=w.emptyTags;break}}else r[n]=t[n];
 return r}function UE(e,t){if(e===w.emptyTags||t===w.emptyTags)return w.emptyTags;var r=w.emptyTags;for(var n in e)if(ma.
-call(t,n)){var a=Kh(e[n],t[n]);a.length===0&&(r===w.emptyTags&&(r={}),r[n]=e[n].concat(t[n]))}return r}function Wh(e){return e.
+call(t,n)){var a=Kh(e[n],t[n]);a.length===0&&(r===w.emptyTags&&(r={}),r[n]=e[n].concat(t[n]))}return r}function Hh(e){return e.
 _tag==="AnyType"}function Gh(e){return e._tag==="LiteralType"}function FE(e){return e._tag==="KeyofType"}function Jh(e){
-return e._tag==="InterfaceType"}function BE(e){return e._tag==="PartialType"}function HE(e){return e._tag==="StrictType"}
-function WE(e){return e._tag==="ExactType"}function qE(e){return e._tag==="RefinementType"}function VE(e){return e._tag===
+return e._tag==="InterfaceType"}function BE(e){return e._tag==="PartialType"}function WE(e){return e._tag==="StrictType"}
+function HE(e){return e._tag==="ExactType"}function qE(e){return e._tag==="RefinementType"}function VE(e){return e._tag===
 "IntersectionType"}function Zh(e){return e._tag==="UnionType"}function zE(e){return e._tag==="RecursiveType"}function YE(e){
-return e._tag==="ReadonlyType"}var pu=[];function Vn(e){if(pu.indexOf(e)!==-1)return w.emptyTags;if(Jh(e)||HE(e)){var t=w.
-emptyTags;for(var r in e.props){var n=e.props[r];Gh(n)&&(t===w.emptyTags&&(t={}),t[r]=[n.value])}return t}else{if(WE(e)||
+return e._tag==="ReadonlyType"}var pu=[];function Vn(e){if(pu.indexOf(e)!==-1)return w.emptyTags;if(Jh(e)||WE(e)){var t=w.
+emptyTags;for(var r in e.props){var n=e.props[r];Gh(n)&&(t===w.emptyTags&&(t={}),t[r]=[n.value])}return t}else{if(HE(e)||
 qE(e)||YE(e))return Vn(e.type);if(VE(e))return e.types.reduce(function(i,o){return LE(i,Vn(o))},w.emptyTags);if(Zh(e))return e.
 types.slice(1).reduce(function(i,o){return UE(i,Vn(o))},Vn(e.types[0]));if(zE(e)){pu.push(e);var a=Vn(e.type);return pu.
 pop(),a}}return w.emptyTags}w.getTags=Vn;function Xh(e){var t=Vn(e[0]),r=Object.keys(t),n=e.length,a=function(c){for(var u=t[c].
@@ -364,8 +365,8 @@ w.ReadonlyArrayType=km;function t1(e,t){t===void 0&&(t="ReadonlyArray<".concat(e
 r.is,r.validate,r.encode,e)}w.readonlyArray=t1;var r1=function(e,t){return Em(vu(e),t)};w.strict=r1;var Sm=function(e){De(
 t,e);function t(r,n,a,i,o){var s=e.call(this,r,n,a,i)||this;return s.type=o,s._tag="ExactType",s}return t}(Me);w.ExactType=
 Sm;function Em(e,t){t===void 0&&(t=ME(e));var r=mu(e);return new Sm(t,e.is,function(n,a){var i=w.UnknownRecord.validate(
-n,a);if((0,pt.isLeft)(i))return i;var o=e.validate(n,a);return(0,pt.isLeft)(o)?o:(0,pt.right)(Hh(o.right,r))},function(n){
-return e.encode(Hh(n,r))},e)}w.exact=Em;var xm=function(e){De(t,e);function t(){var r=e.call(this,"Function",function(n){
+n,a);if((0,pt.isLeft)(i))return i;var o=e.validate(n,a);return(0,pt.isLeft)(o)?o:(0,pt.right)(Wh(o.right,r))},function(n){
+return e.encode(Wh(n,r))},e)}w.exact=Em;var xm=function(e){De(t,e);function t(){var r=e.call(this,"Function",function(n){
 return typeof n=="function"},function(n,a){return r.is(n)?(0,w.success)(n):(0,w.failure)(n,a)},w.identity)||this;return r.
 _tag="FunctionType",r}return t}(Me);w.FunctionType=xm;w.Function=new xm;var Am=function(e){De(t,e);function t(){var r=e.
 call(this,"never",function(n){return!1},function(n,a){return(0,w.failure)(n,a)},function(){throw new Error("cannot encod\
@@ -382,7 +383,7 @@ w.UnknownRecord;var $m=function(e){De(t,e);function t(){var r=e.call(this,"objec
 "object"},function(n,a){return r.is(n)?(0,w.success)(n):(0,w.failure)(n,a)},w.identity)||this;return r._tag="ObjectType",
 r}return t}(Me);w.ObjectType=$m;w.object=new $m;w.dictionary=ym;var o1=function(e){De(t,e);function t(r,n,a,i,o){var s=e.
 call(this,r,n,a,i)||this;return s.props=o,s._tag="StrictType",s}return t}(Me);w.StrictType=o1;function s1(e){return e}w.
-clean=s1;function l1(e){return function(){return e}}w.alias=l1});var Nm=qe((o6,Cm)=>{"use strict";var lt=class e extends Array{constructor(t,r){if(super(t),this.sign=r,Object.setPrototypeOf(
+clean=s1;function l1(e){return function(){return e}}w.alias=l1});var Nm=qe((s6,Cm)=>{"use strict";var lt=class e extends Array{constructor(t,r){if(super(t),this.sign=r,Object.setPrototypeOf(
 this,e.prototype),t>e.__kMaxLength)throw new RangeError("Maximum BigInt size exceeded")}static BigInt(t){var r=Math.floor,
 n=Number.isFinite;if(typeof t=="number"){if(t===0)return e.__zero();if(e.__isOneDigitInt(t))return 0>t?e.__oneDigit(-t,!0):
 e.__oneDigit(t,!1);if(!n(t)||r(t)!==t)throw new RangeError("The number "+t+" cannot be converted to BigInt because it is\
@@ -604,27 +605,27 @@ return(1073741823&t)===t}};lt.__kMaxLength=33554432,lt.__kMaxLengthBits=lt.__kMa
 "u","v","w","x","y","z"],lt.__kBitConversionBuffer=new ArrayBuffer(8),lt.__kBitConversionDouble=new Float64Array(lt.__kBitConversionBuffer),
 lt.__kBitConversionInts=new Int32Array(lt.__kBitConversionBuffer),lt.__kBitConversionIntHigh=lt.__detectBigEndian()?0:1,
 lt.__kBitConversionIntLow=lt.__detectBigEndian()?1:0,lt.__clz30=Math.clz32?function(e){return Math.clz32(e)-2}:function(e){
-return e===0?30:0|29-(0|Math.log(e>>>0)/Math.LN2)},lt.__imul=Math.imul||function(e,t){return 0|e*t},Cm.exports=lt});var gy=qe((d6,my)=>{"use strict";var hy="ArrowFunctionExpression",cx={name:"arrow",init(e){e.addBinaryOp("=>",.1,!0),e.hooks.
+return e===0?30:0|29-(0|Math.log(e>>>0)/Math.LN2)},lt.__imul=Math.imul||function(e,t){return 0|e*t},Cm.exports=lt});var gy=qe((p6,my)=>{"use strict";var hy="ArrowFunctionExpression",cx={name:"arrow",init(e){e.addBinaryOp("=>",.1,!0),e.hooks.
 add("gobble-expression",function(n){if(this.gobbleSpaces(),this.code===e.OPAREN_CODE){let a=this.index;if(this.index++,this.
 gobbleSpaces(),this.code===e.CPAREN_CODE){this.index++;let i=this.gobbleBinaryOp();if(i==="=>"){let o=this.gobbleBinaryExpression();
 o||this.throwError("Expected expression after "+i),n.node={type:hy,params:null,body:o};return}}this.index=a}}),e.hooks.add(
 "after-expression",function(n){t(n.node)});function t(r){r&&(Object.values(r).forEach(n=>{n&&typeof n=="object"&&t(n)}),
 r.operator==="=>"&&(r.type=hy,r.params=r.left?[r.left]:null,r.body=r.right,r.params&&r.params[0].type===e.SEQUENCE_EXP&&
-(r.params=r.params[0].expressions),delete r.left,delete r.right,delete r.operator))}}};my.exports=cx});var by=qe((p6,vy)=>{"use strict";var ux="ObjectExpression",yy="Property",dx={name:"object",init(e){function t(r){if(this.
+(r.params=r.params[0].expressions),delete r.left,delete r.right,delete r.operator))}}};my.exports=cx});var by=qe((f6,vy)=>{"use strict";var ux="ObjectExpression",yy="Property",dx={name:"object",init(e){function t(r){if(this.
 code===123){this.index++;let n=[];for(;!isNaN(this.code);){if(this.gobbleSpaces(),this.code===125){this.index++,r.node=this.
 gobbleTokenProperty({type:ux,properties:n});return}let a=this.gobbleExpression();if(!a)break;if(this.gobbleSpaces(),a.type===
 e.IDENTIFIER&&(this.code===e.COMMA_CODE||this.code===125))n.push({type:yy,computed:!1,key:a,value:a,shorthand:!0});else if(this.
 code===e.COLON_CODE){this.index++;let i=this.gobbleExpression();i||this.throwError("unexpected object property");let o=a.
 type===e.ARRAY_EXP;n.push({type:yy,computed:o,key:o?a.elements[0]:a,value:i,shorthand:!1}),this.gobbleSpaces()}else a&&n.
 push(a);this.code===e.COMMA_CODE&&this.index++}this.throwError("missing }")}}e.hooks.add("gobble-token",t)}};vy.exports=
-dx});var Ty=qe((f6,wy)=>{"use strict";var px={name:"regex",init(e){e.hooks.add("gobble-token",function(r){if(this.code===47){
+dx});var Ty=qe((h6,wy)=>{"use strict";var px={name:"regex",init(e){e.hooks.add("gobble-token",function(r){if(this.code===47){
 let n=++this.index,a=!1;for(;this.index<this.expr.length;){if(this.code===47&&!a){let i=this.expr.slice(n,this.index),o="";
 for(;++this.index<this.expr.length;){let l=this.code;if(l>=97&&l<=122||l>=65&&l<=90||l>=48&&l<=57)o+=this.char;else break}
 let s;try{s=new RegExp(i,o)}catch(l){this.throwError(l.message)}return r.node={type:e.LITERAL,value:s,raw:this.expr.slice(
 n-1,this.index)},r.node=this.gobbleTokenProperty(r.node),r.node}this.code===e.OBRACK_CODE?a=!0:a&&this.code===e.CBRACK_CODE&&
-(a=!1),this.index+=this.code===92?2:1}this.throwError("Unclosed Regex")}})}};wy.exports=px});var Sy=qe((h6,ky)=>{"use strict";var fx={name:"jsepSpread",init(e){e.hooks.add("gobble-token",function(r){[0,1,2].every(
+(a=!1),this.index+=this.code===92?2:1}this.throwError("Unclosed Regex")}})}};wy.exports=px});var Sy=qe((m6,ky)=>{"use strict";var fx={name:"jsepSpread",init(e){e.hooks.add("gobble-token",function(r){[0,1,2].every(
 n=>this.expr.charCodeAt(this.index+n)===e.PERIOD_CODE)&&(this.index+=3,r.node={type:"SpreadElement",argument:this.gobbleExpression()})})}};
-ky.exports=fx});var xy=qe((m6,Ey)=>{"use strict";var hx="TaggedTemplateExpression",mx="TemplateLiteral",gx="TemplateElement",yx={name:"j\
+ky.exports=fx});var xy=qe((g6,Ey)=>{"use strict";var hx="TaggedTemplateExpression",mx="TemplateLiteral",gx="TemplateElement",yx={name:"j\
 sepTemplateLiteral",init(e){function t(r,n=!0){if(this.code===96){let a={type:mx,quasis:[],expressions:[]},i="",o="",s=!1,
 l=this.expr.length,c=()=>a.quasis.push({type:gx,value:{raw:o,cooked:i},tail:s});for(;this.index<l;){let u=this.expr.charAt(
 ++this.index);if(u==="`")return this.index+=1,s=!0,c(),r.node=a,n&&(r.node=this.gobbleTokenProperty(r.node)),r.node;if(u===
@@ -636,15 +637,15 @@ i+=u}else i+=u,o+=u}this.throwError("Unclosed `")}}e.hooks.add("gobble-token",t)
 node.type===e.IDENTIFIER||n.node.type===e.MEMBER_EXP)&&this.code===96)return n.node={type:hx,tag:n.node,quasi:t.bind(this)(
 n,!1)},n.node=this.gobbleTokenProperty(n.node),n.node})}};Ey.exports=yx});var Fy=qe(ge=>{"use strict";var Bd=Symbol.for("react.transitional.element"),Px=Symbol.for("react.portal"),Dx=Symbol.for(
 "react.fragment"),Mx=Symbol.for("react.strict_mode"),jx=Symbol.for("react.profiler"),Lx=Symbol.for("react.consumer"),Ux=Symbol.
-for("react.context"),Fx=Symbol.for("react.forward_ref"),Bx=Symbol.for("react.suspense"),Hx=Symbol.for("react.memo"),Py=Symbol.
-for("react.lazy"),Ry=Symbol.iterator;function Wx(e){return e===null||typeof e!="object"?null:(e=Ry&&e[Ry]||e["@@iterator"],
+for("react.context"),Fx=Symbol.for("react.forward_ref"),Bx=Symbol.for("react.suspense"),Wx=Symbol.for("react.memo"),Py=Symbol.
+for("react.lazy"),Ry=Symbol.iterator;function Hx(e){return e===null||typeof e!="object"?null:(e=Ry&&e[Ry]||e["@@iterator"],
 typeof e=="function"?e:null)}var Dy={isMounted:function(){return!1},enqueueForceUpdate:function(){},enqueueReplaceState:function(){},
 enqueueSetState:function(){}},My=Object.assign,jy={};function gi(e,t,r){this.props=e,this.context=t,this.refs=jy,this.updater=
 r||Dy}gi.prototype.isReactComponent={};gi.prototype.setState=function(e,t){if(typeof e!="object"&&typeof e!="function"&&
 e!=null)throw Error("takes an object of state variables to update or a function which returns an object of state variabl\
 es.");this.updater.enqueueSetState(this,e,t,"setState")};gi.prototype.forceUpdate=function(e){this.updater.enqueueForceUpdate(
-this,e,"forceUpdate")};function Ly(){}Ly.prototype=gi.prototype;function Hd(e,t,r){this.props=e,this.context=t,this.refs=
-jy,this.updater=r||Dy}var Wd=Hd.prototype=new Ly;Wd.constructor=Hd;My(Wd,gi.prototype);Wd.isPureReactComponent=!0;var Iy=Array.
+this,e,"forceUpdate")};function Ly(){}Ly.prototype=gi.prototype;function Wd(e,t,r){this.props=e,this.context=t,this.refs=
+jy,this.updater=r||Dy}var Hd=Wd.prototype=new Ly;Hd.constructor=Wd;My(Hd,gi.prototype);Hd.isPureReactComponent=!0;var Iy=Array.
 isArray,Xe={H:null,A:null,T:null,S:null,V:null},Uy=Object.prototype.hasOwnProperty;function qd(e,t,r,n,a,i){return r=i.ref,
 {$$typeof:Bd,type:e,key:t,ref:r!==void 0?r:null,props:i}}function qx(e,t){return qd(e.type,t,void 0,void 0,void 0,e.props)}
 function Vd(e){return typeof e=="object"&&e!==null&&e.$$typeof===Bd}function Vx(e){var t={"=":"=0",":":"=2"};return"$"+e.
@@ -657,21 +658,21 @@ i==="boolean")&&(e=null);var o=!1;if(e===null)o=!0;else switch(i){case"bigint":c
 object":switch(e.$$typeof){case Bd:case Px:o=!0;break;case Py:return o=e._init,mi(o(e._payload),t,r,n,a)}}if(o)return a=
 a(e),o=n===""?"."+Fd(e,0):n,Iy(a)?(r="",o!=null&&(r=o.replace(Oy,"$&/")+"/"),mi(a,t,r,"",function(c){return c})):a!=null&&
 (Vd(a)&&(a=qx(a,r+(a.key==null||e&&e.key===a.key?"":(""+a.key).replace(Oy,"$&/")+"/")+o)),t.push(a)),1;o=0;var s=n===""?
-".":n+":";if(Iy(e))for(var l=0;l<e.length;l++)n=e[l],i=s+Fd(n,l),o+=mi(n,t,r,i,a);else if(l=Wx(e),typeof l=="function")for(e=
+".":n+":";if(Iy(e))for(var l=0;l<e.length;l++)n=e[l],i=s+Fd(n,l),o+=mi(n,t,r,i,a);else if(l=Hx(e),typeof l=="function")for(e=
 l.call(e),l=0;!(n=e.next()).done;)n=n.value,i=s+Fd(n,l++),o+=mi(n,t,r,i,a);else if(i==="object"){if(typeof e.then=="func\
 tion")return mi(zx(e),t,r,n,a);throw t=String(e),Error("Objects are not valid as a React child (found: "+(t==="[object O\
 bject]"?"object with keys {"+Object.keys(e).join(", ")+"}":t)+"). If you meant to render a collection of children, use a\
-n array instead.")}return o}function Wl(e,t,r){if(e==null)return e;var n=[],a=0;return mi(e,n,"","",function(i){return t.
+n array instead.")}return o}function Hl(e,t,r){if(e==null)return e;var n=[],a=0;return mi(e,n,"","",function(i){return t.
 call(r,i,a++)}),n}function Yx(e){if(e._status===-1){var t=e._result;t=t(),t.then(function(r){(e._status===0||e._status===
 -1)&&(e._status=1,e._result=r)},function(r){(e._status===0||e._status===-1)&&(e._status=2,e._result=r)}),e._status===-1&&
 (e._status=0,e._result=t)}if(e._status===1)return e._result.default;throw e._result}var Ny=typeof reportError=="function"?
 reportError:function(e){if(typeof window=="object"&&typeof window.ErrorEvent=="function"){var t=new window.ErrorEvent("e\
 rror",{bubbles:!0,cancelable:!0,message:typeof e=="object"&&e!==null&&typeof e.message=="string"?String(e.message):String(
 e),error:e});if(!window.dispatchEvent(t))return}else if(typeof process=="object"&&typeof process.emit=="function"){process.
-emit("uncaughtException",e);return}console.error(e)};function Kx(){}ge.Children={map:Wl,forEach:function(e,t,r){Wl(e,function(){
-t.apply(this,arguments)},r)},count:function(e){var t=0;return Wl(e,function(){t++}),t},toArray:function(e){return Wl(e,function(t){
+emit("uncaughtException",e);return}console.error(e)};function Kx(){}ge.Children={map:Hl,forEach:function(e,t,r){Hl(e,function(){
+t.apply(this,arguments)},r)},count:function(e){var t=0;return Hl(e,function(){t++}),t},toArray:function(e){return Hl(e,function(t){
 return t})||[]},only:function(e){if(!Vd(e))throw Error("React.Children.only expected to receive a single React element c\
-hild.");return e}};ge.Component=gi;ge.Fragment=Dx;ge.Profiler=jx;ge.PureComponent=Hd;ge.StrictMode=Mx;ge.Suspense=Bx;ge.
+hild.");return e}};ge.Component=gi;ge.Fragment=Dx;ge.Profiler=jx;ge.PureComponent=Wd;ge.StrictMode=Mx;ge.Suspense=Bx;ge.
 __CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE=Xe;ge.__COMPILER_RUNTIME={__proto__:null,c:function(e){return Xe.
 H.useMemoCache(e)}};ge.cache=function(e){return function(){return e.apply(null,arguments)}};ge.cloneElement=function(e,t,r){
 if(e==null)throw Error("The argument must be a React element, but you passed "+e+".");var n=My({},e.props),a=e.key,i=void 0;
@@ -684,7 +685,7 @@ call(t,n)&&n!=="key"&&n!=="__self"&&n!=="__source"&&(a[n]=t[n]);var o=arguments.
 o){for(var s=Array(o),l=0;l<o;l++)s[l]=arguments[l+2];a.children=s}if(e&&e.defaultProps)for(n in o=e.defaultProps,o)a[n]===
 void 0&&(a[n]=o[n]);return qd(e,i,void 0,void 0,null,a)};ge.createRef=function(){return{current:null}};ge.forwardRef=function(e){
 return{$$typeof:Fx,render:e}};ge.isValidElement=Vd;ge.lazy=function(e){return{$$typeof:Py,_payload:{_status:-1,_result:e},
-_init:Yx}};ge.memo=function(e,t){return{$$typeof:Hx,type:e,compare:t===void 0?null:t}};ge.startTransition=function(e){var t=Xe.
+_init:Yx}};ge.memo=function(e,t){return{$$typeof:Wx,type:e,compare:t===void 0?null:t}};ge.startTransition=function(e){var t=Xe.
 T,r={};Xe.T=r;try{var n=e(),a=Xe.S;a!==null&&a(r,n),typeof n=="object"&&n!==null&&typeof n.then=="function"&&n.then(Kx,Ny)}catch(i){
 Ny(i)}finally{Xe.T=t}};ge.unstable_useCacheRefresh=function(){return Xe.H.useCacheRefresh()};ge.use=function(e){return Xe.
 H.use(e)};ge.useActionState=function(e,t,r){return Xe.H.useActionState(e,t,r)};ge.useCallback=function(e,t){return Xe.H.
@@ -704,24 +705,24 @@ that is not yet mounted. This is a no-op, but it might indicate a bug in your ap
 e` directly or define a `state = {};` class property with the desired state in the %s component.",A,y),qa[U]=!0)}function n(y,A,U){
 this.props=y,this.context=A,this.refs=Qc,this.updater=U||Ks}function a(){}function i(y,A,U){this.props=y,this.context=A,
 this.refs=Qc,this.updater=U||Ks}function o(y){return""+y}function s(y){try{o(y);var A=!1}catch{A=!0}if(A){A=console;var U=A.
-error,W=typeof Symbol=="function"&&Symbol.toStringTag&&y[Symbol.toStringTag]||y.constructor.name||"Object";return U.call(
-A,"The provided key is an unsupported type %s. This value must be coerced to a string before using it here.",W),o(y)}}function l(y){
+error,H=typeof Symbol=="function"&&Symbol.toStringTag&&y[Symbol.toStringTag]||y.constructor.name||"Object";return U.call(
+A,"The provided key is an unsupported type %s. This value must be coerced to a string before using it here.",H),o(y)}}function l(y){
 if(y==null)return null;if(typeof y=="function")return y.$$typeof===KT?null:y.displayName||y.name||null;if(typeof y=="str\
 ing")return y;switch(y){case Bt:return"Fragment";case M:return"Profiler";case da:return"StrictMode";case Vr:return"Suspe\
 nse";case Or:return"SuspenseList";case St:return"Activity"}if(typeof y=="object")switch(typeof y.tag=="number"&&console.
 error("Received an unexpected object in getComponentNameFromType(). This is likely a bug in React. Please file an issue."),
-y.$$typeof){case tt:return"Portal";case We:return(y.displayName||"Context")+".Provider";case pe:return(y._context.displayName||
+y.$$typeof){case tt:return"Portal";case He:return(y.displayName||"Context")+".Provider";case pe:return(y._context.displayName||
 "Context")+".Consumer";case gt:var A=y.render;return y=y.displayName,y||(y=A.displayName||A.name||"",y=y!==""?"ForwardRe\
-f("+y+")":"ForwardRef"),y;case pa:return A=y.displayName||null,A!==null?A:l(y.type)||"Memo";case Hn:A=y._payload,y=y._init;
+f("+y+")":"ForwardRef"),y;case pa:return A=y.displayName||null,A!==null?A:l(y.type)||"Memo";case Wn:A=y._payload,y=y._init;
 try{return l(y(A))}catch{}}return null}function c(y){if(y===Bt)return"<>";if(typeof y=="object"&&y!==null&&y.$$typeof===
-Hn)return"<...>";try{var A=l(y);return A?"<"+A+">":"<...>"}catch{return"<...>"}}function u(){var y=xe.A;return y===null?
+Wn)return"<...>";try{var A=l(y);return A?"<"+A+">":"<...>"}catch{return"<...>"}}function u(){var y=xe.A;return y===null?
 null:y.getOwner()}function d(){return Error("react-stack-top-frame")}function f(y){if(Js.call(y,"key")){var A=Object.getOwnPropertyDescriptor(
 y,"key").get;if(A&&A.isReactWarning)return!1}return y.key!==void 0}function h(y,A){function U(){lh||(lh=!0,console.error(
 "%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same \
 value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)",A))}U.
 isReactWarning=!0,Object.defineProperty(y,"key",{get:U,configurable:!0})}function v(){var y=l(this.type);return uh[y]||(uh[y]=
 !0,console.error("Accessing element.ref was removed in React 19. ref is now a regular prop. It will be removed from the \
-JSX Element type in a future release.")),y=this.props.ref,y!==void 0?y:null}function b(y,A,U,W,X,Ae,ve,Fe){return U=Ae.ref,
+JSX Element type in a future release.")),y=this.props.ref,y!==void 0?y:null}function b(y,A,U,H,X,Ae,ve,Fe){return U=Ae.ref,
 y={$$typeof:Ze,type:y,key:A,props:Ae,_owner:X},(U!==void 0?U:null)!==null?Object.defineProperty(y,"ref",{enumerable:!1,get:v}):
 Object.defineProperty(y,"ref",{enumerable:!1,value:null}),y._store={},Object.defineProperty(y._store,"validated",{configurable:!1,
 enumerable:!1,writable:!0,value:0}),Object.defineProperty(y,"_debugInfo",{configurable:!1,enumerable:!1,writable:!0,value:null}),
@@ -733,19 +734,19 @@ y._store.validated),A}function k(y){return typeof y=="object"&&y!==null&&y.$$typ
 null?(s(y.key),S(""+y.key)):A.toString(36)}function N(){}function _(y){switch(y.status){case"fulfilled":return y.value;case"\
 rejected":throw y.reason;default:switch(typeof y.status=="string"?y.then(N,N):(y.status="pending",y.then(function(A){y.status===
 "pending"&&(y.status="fulfilled",y.value=A)},function(A){y.status==="pending"&&(y.status="rejected",y.reason=A)})),y.status){case"\
-fulfilled":return y.value;case"rejected":throw y.reason}}throw y}function L(y,A,U,W,X){var Ae=typeof y;(Ae==="undefined"||
+fulfilled":return y.value;case"rejected":throw y.reason}}throw y}function L(y,A,U,H,X){var Ae=typeof y;(Ae==="undefined"||
 Ae==="boolean")&&(y=null);var ve=!1;if(y===null)ve=!0;else switch(Ae){case"bigint":case"string":case"number":ve=!0;break;case"\
-object":switch(y.$$typeof){case Ze:case tt:ve=!0;break;case Hn:return ve=y._init,L(ve(y._payload),A,U,W,X)}}if(ve){ve=y,
-X=X(ve);var Fe=W===""?"."+$(ve,0):W;return oh(X)?(U="",Fe!=null&&(U=Fe.replace(ph,"$&/")+"/"),L(X,A,U,"",function(Wn){return Wn})):
+object":switch(y.$$typeof){case Ze:case tt:ve=!0;break;case Wn:return ve=y._init,L(ve(y._payload),A,U,H,X)}}if(ve){ve=y,
+X=X(ve);var Fe=H===""?"."+$(ve,0):H;return oh(X)?(U="",Fe!=null&&(U=Fe.replace(ph,"$&/")+"/"),L(X,A,U,"",function(Hn){return Hn})):
 X!=null&&(k(X)&&(X.key!=null&&(ve&&ve.key===X.key||s(X.key)),U=T(X,U+(X.key==null||ve&&ve.key===X.key?"":(""+X.key).replace(
-ph,"$&/")+"/")+Fe),W!==""&&ve!=null&&k(ve)&&ve.key==null&&ve._store&&!ve._store.validated&&(U._store.validated=2),X=U),A.
-push(X)),1}if(ve=0,Fe=W===""?".":W+":",oh(y))for(var ke=0;ke<y.length;ke++)W=y[ke],Ae=Fe+$(W,ke),ve+=L(W,A,U,Ae,X);else if(ke=
+ph,"$&/")+"/")+Fe),H!==""&&ve!=null&&k(ve)&&ve.key==null&&ve._store&&!ve._store.validated&&(U._store.validated=2),X=U),A.
+push(X)),1}if(ve=0,Fe=H===""?".":H+":",oh(y))for(var ke=0;ke<y.length;ke++)H=y[ke],Ae=Fe+$(H,ke),ve+=L(H,A,U,Ae,X);else if(ke=
 t(y),typeof ke=="function")for(ke===y.entries&&(dh||console.warn("Using Maps as children is not supported. Use an array \
-of keyed ReactElements instead."),dh=!0),y=ke.call(y),ke=0;!(W=y.next()).done;)W=W.value,Ae=Fe+$(W,ke++),ve+=L(W,A,U,Ae,
-X);else if(Ae==="object"){if(typeof y.then=="function")return L(_(y),A,U,W,X);throw A=String(y),Error("Objects are not v\
+of keyed ReactElements instead."),dh=!0),y=ke.call(y),ke=0;!(H=y.next()).done;)H=H.value,Ae=Fe+$(H,ke++),ve+=L(H,A,U,Ae,
+X);else if(Ae==="object"){if(typeof y.then=="function")return L(_(y),A,U,H,X);throw A=String(y),Error("Objects are not v\
 alid as a React child (found: "+(A==="[object Object]"?"object with keys {"+Object.keys(y).join(", ")+"}":A)+"). If you \
-meant to render a collection of children, use an array instead.")}return ve}function B(y,A,U){if(y==null)return y;var W=[],
-X=0;return L(y,W,"","",function(Ae){return A.call(U,Ae,X++)}),W}function G(y){if(y._status===-1){var A=y._result;A=A(),A.
+meant to render a collection of children, use an array instead.")}return ve}function B(y,A,U){if(y==null)return y;var H=[],
+X=0;return L(y,H,"","",function(Ae){return A.call(U,Ae,X++)}),H}function G(y){if(y._status===-1){var A=y._result;A=A(),A.
 then(function(U){(y._status===0||y._status===-1)&&(y._status=1,y._result=U)},function(U){(y._status===0||y._status===-1)&&
 (y._status=2,y._result=U)}),y._status===-1&&(y._status=0,y._result=A)}if(y._status===1)return A=y._result,A===void 0&&console.
 error(`lazy: Expected the result of a dynamic import() call. Instead received: %s
@@ -757,29 +758,29 @@ Did you accidentally put curly braces around the import?`,A),"default"in A||cons
 a dynamic import() call. Instead received: %s
 
 Your code should look like: 
-  const MyComponent = lazy(() => import('./MyComponent'))`,A),A.default;throw y._result}function H(){var y=xe.H;return y===
+  const MyComponent = lazy(() => import('./MyComponent'))`,A),A.default;throw y._result}function W(){var y=xe.H;return y===
 null&&console.error(`Invalid hook call. Hooks can only be called inside of the body of a function component. This could \
 happen for one of the following reasons:
 1. You might have mismatching versions of React and the renderer (such as React DOM)
 2. You might be breaking the Rules of Hooks
 3. You might have more than one copy of React in the same app
 See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.`),y}function he(){}function ne(y){
-if(Zs===null)try{var A=("require"+Math.random()).slice(0,7);Zs=(ql&&ql[A]).call(ql,"timers").setImmediate}catch{Zs=function(W){
+if(Zs===null)try{var A=("require"+Math.random()).slice(0,7);Zs=(ql&&ql[A]).call(ql,"timers").setImmediate}catch{Zs=function(H){
 hh===!1&&(hh=!0,typeof MessageChannel>"u"&&console.error("This browser does not have a MessageChannel implementation, so\
  enqueuing tasks via await act(async () => ...) will fail. Please file an issue at https://github.com/facebook/react/iss\
-ues if you encounter this warning."));var X=new MessageChannel;X.port1.onmessage=W,X.port2.postMessage(void 0)}}return Zs(
+ues if you encounter this warning."));var X=new MessageChannel;X.port1.onmessage=H,X.port2.postMessage(void 0)}}return Zs(
 y)}function Z(y){return 1<y.length&&typeof AggregateError=="function"?new AggregateError(y):y[0]}function Ie(y,A){A!==Xs-
 1&&console.error("You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls\
- before making a new one. "),Xs=A}function Te(y,A,U){var W=xe.actQueue;if(W!==null)if(W.length!==0)try{Je(W),ne(function(){
-return Te(y,A,U)});return}catch(X){xe.thrownErrors.push(X)}else xe.actQueue=null;0<xe.thrownErrors.length?(W=Z(xe.thrownErrors),
-xe.thrownErrors.length=0,U(W)):A(y)}function Je(y){if(!eu){eu=!0;var A=0;try{for(;A<y.length;A++){var U=y[A];do{xe.didUsePromise=
-!1;var W=U(!1);if(W!==null){if(xe.didUsePromise){y[A]=U,y.splice(0,A);return}U=W}else break}while(!0)}y.length=0}catch(X){
+ before making a new one. "),Xs=A}function Te(y,A,U){var H=xe.actQueue;if(H!==null)if(H.length!==0)try{Je(H),ne(function(){
+return Te(y,A,U)});return}catch(X){xe.thrownErrors.push(X)}else xe.actQueue=null;0<xe.thrownErrors.length?(H=Z(xe.thrownErrors),
+xe.thrownErrors.length=0,U(H)):A(y)}function Je(y){if(!eu){eu=!0;var A=0;try{for(;A<y.length;A++){var U=y[A];do{xe.didUsePromise=
+!1;var H=U(!1);if(H!==null){if(xe.didUsePromise){y[A]=U,y.splice(0,A);return}U=H}else break}while(!0)}y.length=0}catch(X){
 y.splice(0,A+1),xe.thrownErrors.push(X)}finally{eu=!1}}}typeof __REACT_DEVTOOLS_GLOBAL_HOOK__<"u"&&typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.
 registerInternalModuleStart=="function"&&__REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());var Ze=Symbol.
 for("react.transitional.element"),tt=Symbol.for("react.portal"),Bt=Symbol.for("react.fragment"),da=Symbol.for("react.str\
-ict_mode"),M=Symbol.for("react.profiler");Symbol.for("react.provider");var pe=Symbol.for("react.consumer"),We=Symbol.for(
+ict_mode"),M=Symbol.for("react.profiler");Symbol.for("react.provider");var pe=Symbol.for("react.consumer"),He=Symbol.for(
 "react.context"),gt=Symbol.for("react.forward_ref"),Vr=Symbol.for("react.suspense"),Or=Symbol.for("react.suspense_list"),
-pa=Symbol.for("react.memo"),Hn=Symbol.for("react.lazy"),St=Symbol.for("react.activity"),yn=Symbol.iterator,qa={},Ks={isMounted:function(){
+pa=Symbol.for("react.memo"),Wn=Symbol.for("react.lazy"),St=Symbol.for("react.activity"),yn=Symbol.iterator,qa={},Ks={isMounted:function(){
 return!1},enqueueForceUpdate:function(y){r(y,"forceUpdate")},enqueueReplaceState:function(y){r(y,"replaceState")},enqueueSetState:function(y){
 r(y,"setState")}},ih=Object.assign,Qc={};Object.freeze(Qc),n.prototype.isReactComponent={},n.prototype.setState=function(y,A){
 if(typeof y!="object"&&typeof y!="function"&&y!=null)throw Error("takes an object of state variables to update or a func\
@@ -797,38 +798,38 @@ n"){var A=new window.ErrorEvent("error",{bubbles:!0,cancelable:!0,message:typeof
 "string"?String(y.message):String(y),error:y});if(!window.dispatchEvent(A))return}else if(typeof process=="object"&&typeof process.
 emit=="function"){process.emit("uncaughtException",y);return}console.error(y)},hh=!1,Zs=null,Xs=0,Qs=!1,eu=!1,mh=typeof queueMicrotask==
 "function"?function(y){queueMicrotask(function(){return queueMicrotask(y)})}:ne;Cr=Object.freeze({__proto__:null,c:function(y){
-return H().useMemoCache(y)}}),fe.Children={map:B,forEach:function(y,A,U){B(y,function(){A.apply(this,arguments)},U)},count:function(y){
+return W().useMemoCache(y)}}),fe.Children={map:B,forEach:function(y,A,U){B(y,function(){A.apply(this,arguments)},U)},count:function(y){
 var A=0;return B(y,function(){A++}),A},toArray:function(y){return B(y,function(A){return A})||[]},only:function(y){if(!k(
 y))throw Error("React.Children.only expected to receive a single React element child.");return y}},fe.Component=n,fe.Fragment=
 Bt,fe.Profiler=M,fe.PureComponent=i,fe.StrictMode=da,fe.Suspense=Vr,fe.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE=
-xe,fe.__COMPILER_RUNTIME=Cr,fe.act=function(y){var A=xe.actQueue,U=Xs;Xs++;var W=xe.actQueue=A!==null?A:[],X=!1;try{var Ae=y()}catch(ke){
+xe,fe.__COMPILER_RUNTIME=Cr,fe.act=function(y){var A=xe.actQueue,U=Xs;Xs++;var H=xe.actQueue=A!==null?A:[],X=!1;try{var Ae=y()}catch(ke){
 xe.thrownErrors.push(ke)}if(0<xe.thrownErrors.length)throw Ie(A,U),y=Z(xe.thrownErrors),xe.thrownErrors.length=0,y;if(Ae!==
 null&&typeof Ae=="object"&&typeof Ae.then=="function"){var ve=Ae;return mh(function(){X||Qs||(Qs=!0,console.error("You c\
 alled act(async () => ...) without await. This could lead to unexpected testing behaviour, interleaving multiple act cal\
-ls and mixing their scopes. You should - await act(async () => ...);"))}),{then:function(ke,Wn){X=!0,ve.then(function(Va){
-if(Ie(A,U),U===0){try{Je(W),ne(function(){return Te(Va,ke,Wn)})}catch(XT){xe.thrownErrors.push(XT)}if(0<xe.thrownErrors.
-length){var ZT=Z(xe.thrownErrors);xe.thrownErrors.length=0,Wn(ZT)}}else ke(Va)},function(Va){Ie(A,U),0<xe.thrownErrors.length&&
-(Va=Z(xe.thrownErrors),xe.thrownErrors.length=0),Wn(Va)})}}}var Fe=Ae;if(Ie(A,U),U===0&&(Je(W),W.length!==0&&mh(function(){
+ls and mixing their scopes. You should - await act(async () => ...);"))}),{then:function(ke,Hn){X=!0,ve.then(function(Va){
+if(Ie(A,U),U===0){try{Je(H),ne(function(){return Te(Va,ke,Hn)})}catch(XT){xe.thrownErrors.push(XT)}if(0<xe.thrownErrors.
+length){var ZT=Z(xe.thrownErrors);xe.thrownErrors.length=0,Hn(ZT)}}else ke(Va)},function(Va){Ie(A,U),0<xe.thrownErrors.length&&
+(Va=Z(xe.thrownErrors),xe.thrownErrors.length=0),Hn(Va)})}}}var Fe=Ae;if(Ie(A,U),U===0&&(Je(H),H.length!==0&&mh(function(){
 X||Qs||(Qs=!0,console.error("A component suspended inside an `act` scope, but the `act` call was not awaited. When testi\
 ng React components that depend on asynchronous data, you must await the result:\n\nawait act(() => ...)"))}),xe.actQueue=
-null),0<xe.thrownErrors.length)throw y=Z(xe.thrownErrors),xe.thrownErrors.length=0,y;return{then:function(ke,Wn){X=!0,U===
-0?(xe.actQueue=W,ne(function(){return Te(Fe,ke,Wn)})):ke(Fe)}}},fe.cache=function(y){return function(){return y.apply(null,
+null),0<xe.thrownErrors.length)throw y=Z(xe.thrownErrors),xe.thrownErrors.length=0,y;return{then:function(ke,Hn){X=!0,U===
+0?(xe.actQueue=H,ne(function(){return Te(Fe,ke,Hn)})):ke(Fe)}}},fe.cache=function(y){return function(){return y.apply(null,
 arguments)}},fe.captureOwnerStack=function(){var y=xe.getCurrentStack;return y===null?null:y()},fe.cloneElement=function(y,A,U){
-if(y==null)throw Error("The argument must be a React element, but you passed "+y+".");var W=ih({},y.props),X=y.key,Ae=y.
+if(y==null)throw Error("The argument must be a React element, but you passed "+y+".");var H=ih({},y.props),X=y.key,Ae=y.
 _owner;if(A!=null){var ve;e:{if(Js.call(A,"ref")&&(ve=Object.getOwnPropertyDescriptor(A,"ref").get)&&ve.isReactWarning){
 ve=!1;break e}ve=A.ref!==void 0}ve&&(Ae=u()),f(A)&&(s(A.key),X=""+A.key);for(Fe in A)!Js.call(A,Fe)||Fe==="key"||Fe==="_\
-_self"||Fe==="__source"||Fe==="ref"&&A.ref===void 0||(W[Fe]=A[Fe])}var Fe=arguments.length-2;if(Fe===1)W.children=U;else if(1<
-Fe){ve=Array(Fe);for(var ke=0;ke<Fe;ke++)ve[ke]=arguments[ke+2];W.children=ve}for(W=b(y.type,X,void 0,void 0,Ae,W,y._debugStack,
-y._debugTask),X=2;X<arguments.length;X++)Ae=arguments[X],k(Ae)&&Ae._store&&(Ae._store.validated=1);return W},fe.createContext=
-function(y){return y={$$typeof:We,_currentValue:y,_currentValue2:y,_threadCount:0,Provider:null,Consumer:null},y.Provider=
+_self"||Fe==="__source"||Fe==="ref"&&A.ref===void 0||(H[Fe]=A[Fe])}var Fe=arguments.length-2;if(Fe===1)H.children=U;else if(1<
+Fe){ve=Array(Fe);for(var ke=0;ke<Fe;ke++)ve[ke]=arguments[ke+2];H.children=ve}for(H=b(y.type,X,void 0,void 0,Ae,H,y._debugStack,
+y._debugTask),X=2;X<arguments.length;X++)Ae=arguments[X],k(Ae)&&Ae._store&&(Ae._store.validated=1);return H},fe.createContext=
+function(y){return y={$$typeof:He,_currentValue:y,_currentValue2:y,_threadCount:0,Provider:null,Consumer:null},y.Provider=
 y,y.Consumer={$$typeof:pe,_context:y},y._currentRenderer=null,y._currentRenderer2=null,y},fe.createElement=function(y,A,U){
-for(var W=2;W<arguments.length;W++){var X=arguments[W];k(X)&&X._store&&(X._store.validated=1)}if(W={},X=null,A!=null)for(ke in ch||
+for(var H=2;H<arguments.length;H++){var X=arguments[H];k(X)&&X._store&&(X._store.validated=1)}if(H={},X=null,A!=null)for(ke in ch||
 !("__self"in A)||"key"in A||(ch=!0,console.warn("Your app (or one of its dependencies) is using an outdated JSX transfor\
 m. Update to the modern JSX transform for faster performance: https://react.dev/link/new-jsx-transform")),f(A)&&(s(A.key),
-X=""+A.key),A)Js.call(A,ke)&&ke!=="key"&&ke!=="__self"&&ke!=="__source"&&(W[ke]=A[ke]);var Ae=arguments.length-2;if(Ae===
-1)W.children=U;else if(1<Ae){for(var ve=Array(Ae),Fe=0;Fe<Ae;Fe++)ve[Fe]=arguments[Fe+2];Object.freeze&&Object.freeze(ve),
-W.children=ve}if(y&&y.defaultProps)for(ke in Ae=y.defaultProps,Ae)W[ke]===void 0&&(W[ke]=Ae[ke]);X&&h(W,typeof y=="funct\
-ion"?y.displayName||y.name||"Unknown":y);var ke=1e4>xe.recentlyCreatedOwnerStacks++;return b(y,X,void 0,void 0,u(),W,ke?
+X=""+A.key),A)Js.call(A,ke)&&ke!=="key"&&ke!=="__self"&&ke!=="__source"&&(H[ke]=A[ke]);var Ae=arguments.length-2;if(Ae===
+1)H.children=U;else if(1<Ae){for(var ve=Array(Ae),Fe=0;Fe<Ae;Fe++)ve[Fe]=arguments[Fe+2];Object.freeze&&Object.freeze(ve),
+H.children=ve}if(y&&y.defaultProps)for(ke in Ae=y.defaultProps,Ae)H[ke]===void 0&&(H[ke]=Ae[ke]);X&&h(H,typeof y=="funct\
+ion"?y.displayName||y.name||"Unknown":y);var ke=1e4>xe.recentlyCreatedOwnerStacks++;return b(y,X,void 0,void 0,u(),H,ke?
 Error("react-stack-top-frame"):GT,ke?sh(c(y)):JT)},fe.createRef=function(){var y={current:null};return Object.seal(y),y},
 fe.forwardRef=function(y){y!=null&&y.$$typeof===pa?console.error("forwardRef requires a render function but received a `\
 memo` component. Instead of forwardRef(memo(...)), use memo(forwardRef(...))."):typeof y!="function"?console.error("forw\
@@ -836,58 +837,58 @@ ardRef requires a render function but was given %s.",y===null?"null":typeof y):y
 "forwardRef render functions accept exactly two parameters: props and ref. %s",y.length===1?"Did you forget to use the r\
 ef parameter?":"Any additional parameter will be undefined."),y!=null&&y.defaultProps!=null&&console.error("forwardRef r\
 ender functions do not support defaultProps. Did you accidentally pass a React component?");var A={$$typeof:gt,render:y},
-U;return Object.defineProperty(A,"displayName",{enumerable:!1,configurable:!0,get:function(){return U},set:function(W){U=
-W,y.name||y.displayName||(Object.defineProperty(y,"name",{value:W}),y.displayName=W)}}),A},fe.isValidElement=k,fe.lazy=function(y){
-return{$$typeof:Hn,_payload:{_status:-1,_result:y},_init:G}},fe.memo=function(y,A){y==null&&console.error("memo: The fir\
+U;return Object.defineProperty(A,"displayName",{enumerable:!1,configurable:!0,get:function(){return U},set:function(H){U=
+H,y.name||y.displayName||(Object.defineProperty(y,"name",{value:H}),y.displayName=H)}}),A},fe.isValidElement=k,fe.lazy=function(y){
+return{$$typeof:Wn,_payload:{_status:-1,_result:y},_init:G}},fe.memo=function(y,A){y==null&&console.error("memo: The fir\
 st argument must be a component. Instead received: %s",y===null?"null":typeof y),A={$$typeof:pa,type:y,compare:A===void 0?
-null:A};var U;return Object.defineProperty(A,"displayName",{enumerable:!1,configurable:!0,get:function(){return U},set:function(W){
-U=W,y.name||y.displayName||(Object.defineProperty(y,"name",{value:W}),y.displayName=W)}}),A},fe.startTransition=function(y){
-var A=xe.T,U={};xe.T=U,U._updatedFibers=new Set;try{var W=y(),X=xe.S;X!==null&&X(U,W),typeof W=="object"&&W!==null&&typeof W.
-then=="function"&&W.then(he,fh)}catch(Ae){fh(Ae)}finally{A===null&&U._updatedFibers&&(y=U._updatedFibers.size,U._updatedFibers.
+null:A};var U;return Object.defineProperty(A,"displayName",{enumerable:!1,configurable:!0,get:function(){return U},set:function(H){
+U=H,y.name||y.displayName||(Object.defineProperty(y,"name",{value:H}),y.displayName=H)}}),A},fe.startTransition=function(y){
+var A=xe.T,U={};xe.T=U,U._updatedFibers=new Set;try{var H=y(),X=xe.S;X!==null&&X(U,H),typeof H=="object"&&H!==null&&typeof H.
+then=="function"&&H.then(he,fh)}catch(Ae){fh(Ae)}finally{A===null&&U._updatedFibers&&(y=U._updatedFibers.size,U._updatedFibers.
 clear(),10<y&&console.warn("Detected a large number of updates inside startTransition. If this is due to a subscription \
 please re-write it to use React provided hooks. Otherwise concurrent mode guarantees are off the table.")),xe.T=A}},fe.unstable_useCacheRefresh=
-function(){return H().useCacheRefresh()},fe.use=function(y){return H().use(y)},fe.useActionState=function(y,A,U){return H().
-useActionState(y,A,U)},fe.useCallback=function(y,A){return H().useCallback(y,A)},fe.useContext=function(y){var A=H();return y.
+function(){return W().useCacheRefresh()},fe.use=function(y){return W().use(y)},fe.useActionState=function(y,A,U){return W().
+useActionState(y,A,U)},fe.useCallback=function(y,A){return W().useCallback(y,A)},fe.useContext=function(y){var A=W();return y.
 $$typeof===pe&&console.error("Calling useContext(Context.Consumer) is not supported and will cause bugs. Did you mean to\
- call useContext(Context) instead?"),A.useContext(y)},fe.useDebugValue=function(y,A){return H().useDebugValue(y,A)},fe.useDeferredValue=
-function(y,A){return H().useDeferredValue(y,A)},fe.useEffect=function(y,A,U){y==null&&console.warn("React Hook useEffect\
- requires an effect callback. Did you forget to pass a callback to the hook?");var W=H();if(typeof U=="function")throw Error(
-"useEffect CRUD overload is not enabled in this build of React.");return W.useEffect(y,A)},fe.useId=function(){return H().
-useId()},fe.useImperativeHandle=function(y,A,U){return H().useImperativeHandle(y,A,U)},fe.useInsertionEffect=function(y,A){
+ call useContext(Context) instead?"),A.useContext(y)},fe.useDebugValue=function(y,A){return W().useDebugValue(y,A)},fe.useDeferredValue=
+function(y,A){return W().useDeferredValue(y,A)},fe.useEffect=function(y,A,U){y==null&&console.warn("React Hook useEffect\
+ requires an effect callback. Did you forget to pass a callback to the hook?");var H=W();if(typeof U=="function")throw Error(
+"useEffect CRUD overload is not enabled in this build of React.");return H.useEffect(y,A)},fe.useId=function(){return W().
+useId()},fe.useImperativeHandle=function(y,A,U){return W().useImperativeHandle(y,A,U)},fe.useInsertionEffect=function(y,A){
 return y==null&&console.warn("React Hook useInsertionEffect requires an effect callback. Did you forget to pass a callba\
-ck to the hook?"),H().useInsertionEffect(y,A)},fe.useLayoutEffect=function(y,A){return y==null&&console.warn("React Hook\
- useLayoutEffect requires an effect callback. Did you forget to pass a callback to the hook?"),H().useLayoutEffect(y,A)},
-fe.useMemo=function(y,A){return H().useMemo(y,A)},fe.useOptimistic=function(y,A){return H().useOptimistic(y,A)},fe.useReducer=
-function(y,A,U){return H().useReducer(y,A,U)},fe.useRef=function(y){return H().useRef(y)},fe.useState=function(y){return H().
-useState(y)},fe.useSyncExternalStore=function(y,A,U){return H().useSyncExternalStore(y,A,U)},fe.useTransition=function(){
-return H().useTransition()},fe.version="19.1.0",typeof __REACT_DEVTOOLS_GLOBAL_HOOK__<"u"&&typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.
-registerInternalModuleStop=="function"&&__REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error())}()});var Ln=qe((S6,zd)=>{"use strict";process.env.NODE_ENV==="production"?zd.exports=Fy():zd.exports=By()});var Wy=qe(Vl=>{"use strict";var Gx=Symbol.for("react.transitional.element"),Jx=Symbol.for("react.fragment");function Hy(e,t,r){
+ck to the hook?"),W().useInsertionEffect(y,A)},fe.useLayoutEffect=function(y,A){return y==null&&console.warn("React Hook\
+ useLayoutEffect requires an effect callback. Did you forget to pass a callback to the hook?"),W().useLayoutEffect(y,A)},
+fe.useMemo=function(y,A){return W().useMemo(y,A)},fe.useOptimistic=function(y,A){return W().useOptimistic(y,A)},fe.useReducer=
+function(y,A,U){return W().useReducer(y,A,U)},fe.useRef=function(y){return W().useRef(y)},fe.useState=function(y){return W().
+useState(y)},fe.useSyncExternalStore=function(y,A,U){return W().useSyncExternalStore(y,A,U)},fe.useTransition=function(){
+return W().useTransition()},fe.version="19.1.0",typeof __REACT_DEVTOOLS_GLOBAL_HOOK__<"u"&&typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.
+registerInternalModuleStop=="function"&&__REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error())}()});var Ln=qe((E6,zd)=>{"use strict";process.env.NODE_ENV==="production"?zd.exports=Fy():zd.exports=By()});var Hy=qe(Vl=>{"use strict";var Gx=Symbol.for("react.transitional.element"),Jx=Symbol.for("react.fragment");function Wy(e,t,r){
 var n=null;if(r!==void 0&&(n=""+r),t.key!==void 0&&(n=""+t.key),"key"in t){r={};for(var a in t)a!=="key"&&(r[a]=t[a])}else
-r=t;return t=r.ref,{$$typeof:Gx,type:e,key:n,ref:t!==void 0?t:null,props:r}}Vl.Fragment=Jx;Vl.jsx=Hy;Vl.jsxs=Hy});var qy=qe(zl=>{"use strict";process.env.NODE_ENV!=="production"&&function(){function e(M){if(M==null)return null;if(typeof M==
+r=t;return t=r.ref,{$$typeof:Gx,type:e,key:n,ref:t!==void 0?t:null,props:r}}Vl.Fragment=Jx;Vl.jsx=Wy;Vl.jsxs=Wy});var qy=qe(zl=>{"use strict";process.env.NODE_ENV!=="production"&&function(){function e(M){if(M==null)return null;if(typeof M==
 "function")return M.$$typeof===he?null:M.displayName||M.name||null;if(typeof M=="string")return M;switch(M){case b:return"\
-Fragment";case k:return"Profiler";case T:return"StrictMode";case _:return"Suspense";case L:return"SuspenseList";case H:return"\
+Fragment";case k:return"Profiler";case T:return"StrictMode";case _:return"Suspense";case L:return"SuspenseList";case W:return"\
 Activity"}if(typeof M=="object")switch(typeof M.tag=="number"&&console.error("Received an unexpected object in getCompon\
 entNameFromType(). This is likely a bug in React. Please file an issue."),M.$$typeof){case v:return"Portal";case $:return(M.
 displayName||"Context")+".Provider";case S:return(M._context.displayName||"Context")+".Consumer";case N:var pe=M.render;
 return M=M.displayName,M||(M=pe.displayName||pe.name||"",M=M!==""?"ForwardRef("+M+")":"ForwardRef"),M;case B:return pe=M.
 displayName||null,pe!==null?pe:e(M.type)||"Memo";case G:pe=M._payload,M=M._init;try{return e(M(pe))}catch{}}return null}
-function t(M){return""+M}function r(M){try{t(M);var pe=!1}catch{pe=!0}if(pe){pe=console;var We=pe.error,gt=typeof Symbol==
-"function"&&Symbol.toStringTag&&M[Symbol.toStringTag]||M.constructor.name||"Object";return We.call(pe,"The provided key \
+function t(M){return""+M}function r(M){try{t(M);var pe=!1}catch{pe=!0}if(pe){pe=console;var He=pe.error,gt=typeof Symbol==
+"function"&&Symbol.toStringTag&&M[Symbol.toStringTag]||M.constructor.name||"Object";return He.call(pe,"The provided key \
 is an unsupported type %s. This value must be coerced to a string before using it here.",gt),t(M)}}function n(M){if(M===
 b)return"<>";if(typeof M=="object"&&M!==null&&M.$$typeof===G)return"<...>";try{var pe=e(M);return pe?"<"+pe+">":"<...>"}catch{
 return"<...>"}}function a(){var M=ne.A;return M===null?null:M.getOwner()}function i(){return Error("react-stack-top-fram\
 e")}function o(M){if(Z.call(M,"key")){var pe=Object.getOwnPropertyDescriptor(M,"key").get;if(pe&&pe.isReactWarning)return!1}
-return M.key!==void 0}function s(M,pe){function We(){Je||(Je=!0,console.error("%s: `key` is not a prop. Trying to access\
+return M.key!==void 0}function s(M,pe){function He(){Je||(Je=!0,console.error("%s: `key` is not a prop. Trying to access\
  it will result in `undefined` being returned. If you need to access the same value within the child component, you shou\
-ld pass it as a different prop. (https://react.dev/link/special-props)",pe))}We.isReactWarning=!0,Object.defineProperty(
-M,"key",{get:We,configurable:!0})}function l(){var M=e(this.type);return Ze[M]||(Ze[M]=!0,console.error("Accessing eleme\
+ld pass it as a different prop. (https://react.dev/link/special-props)",pe))}He.isReactWarning=!0,Object.defineProperty(
+M,"key",{get:He,configurable:!0})}function l(){var M=e(this.type);return Ze[M]||(Ze[M]=!0,console.error("Accessing eleme\
 nt.ref was removed in React 19. ref is now a regular prop. It will be removed from the JSX Element type in a future rele\
-ase.")),M=this.props.ref,M!==void 0?M:null}function c(M,pe,We,gt,Vr,Or,pa,Hn){return We=Or.ref,M={$$typeof:h,type:M,key:pe,
-props:Or,_owner:Vr},(We!==void 0?We:null)!==null?Object.defineProperty(M,"ref",{enumerable:!1,get:l}):Object.defineProperty(
+ase.")),M=this.props.ref,M!==void 0?M:null}function c(M,pe,He,gt,Vr,Or,pa,Wn){return He=Or.ref,M={$$typeof:h,type:M,key:pe,
+props:Or,_owner:Vr},(He!==void 0?He:null)!==null?Object.defineProperty(M,"ref",{enumerable:!1,get:l}):Object.defineProperty(
 M,"ref",{enumerable:!1,value:null}),M._store={},Object.defineProperty(M._store,"validated",{configurable:!1,enumerable:!1,
 writable:!0,value:0}),Object.defineProperty(M,"_debugInfo",{configurable:!1,enumerable:!1,writable:!0,value:null}),Object.
 defineProperty(M,"_debugStack",{configurable:!1,enumerable:!1,writable:!0,value:pa}),Object.defineProperty(M,"_debugTask",
-{configurable:!1,enumerable:!1,writable:!0,value:Hn}),Object.freeze&&(Object.freeze(M.props),Object.freeze(M)),M}function u(M,pe,We,gt,Vr,Or,pa,Hn){
+{configurable:!1,enumerable:!1,writable:!0,value:Wn}),Object.freeze&&(Object.freeze(M.props),Object.freeze(M)),M}function u(M,pe,He,gt,Vr,Or,pa,Wn){
 var St=pe.children;if(St!==void 0)if(gt)if(Ie(St)){for(gt=0;gt<St.length;gt++)d(St[gt]);Object.freeze&&Object.freeze(St)}else
 console.error("React.jsx: Static children should always be an array. You are likely explicitly calling React.jsxs or Rea\
 ct.jsxDEV. Use the Babel transform instead.");else d(St);if(Z.call(pe,"key")){St=e(M);var yn=Object.keys(pe).filter(function(Ks){
@@ -897,19 +898,19 @@ return Ks!=="key"});gt=0<yn.length?"{key: someKey, "+yn.join(": ..., ")+": ...}"
   <%s {...props} />
 React keys must be passed directly to JSX without using spread:
   let props = %s;
-  <%s key={someKey} {...props} />`,gt,St,yn,St),da[St+gt]=!0)}if(St=null,We!==void 0&&(r(We),St=""+We),o(pe)&&(r(pe.key),
-St=""+pe.key),"key"in pe){We={};for(var qa in pe)qa!=="key"&&(We[qa]=pe[qa])}else We=pe;return St&&s(We,typeof M=="funct\
-ion"?M.displayName||M.name||"Unknown":M),c(M,St,Or,Vr,a(),We,pa,Hn)}function d(M){typeof M=="object"&&M!==null&&M.$$typeof===
+  <%s key={someKey} {...props} />`,gt,St,yn,St),da[St+gt]=!0)}if(St=null,He!==void 0&&(r(He),St=""+He),o(pe)&&(r(pe.key),
+St=""+pe.key),"key"in pe){He={};for(var qa in pe)qa!=="key"&&(He[qa]=pe[qa])}else He=pe;return St&&s(He,typeof M=="funct\
+ion"?M.displayName||M.name||"Unknown":M),c(M,St,Or,Vr,a(),He,pa,Wn)}function d(M){typeof M=="object"&&M!==null&&M.$$typeof===
 h&&M._store&&(M._store.validated=1)}var f=Ln(),h=Symbol.for("react.transitional.element"),v=Symbol.for("react.portal"),b=Symbol.
 for("react.fragment"),T=Symbol.for("react.strict_mode"),k=Symbol.for("react.profiler");Symbol.for("react.provider");var S=Symbol.
 for("react.consumer"),$=Symbol.for("react.context"),N=Symbol.for("react.forward_ref"),_=Symbol.for("react.suspense"),L=Symbol.
-for("react.suspense_list"),B=Symbol.for("react.memo"),G=Symbol.for("react.lazy"),H=Symbol.for("react.activity"),he=Symbol.
+for("react.suspense_list"),B=Symbol.for("react.memo"),G=Symbol.for("react.lazy"),W=Symbol.for("react.activity"),he=Symbol.
 for("react.client.reference"),ne=f.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE,Z=Object.prototype.hasOwnProperty,
 Ie=Array.isArray,Te=console.createTask?console.createTask:function(){return null};f={"react-stack-bottom-frame":function(M){
-return M()}};var Je,Ze={},tt=f["react-stack-bottom-frame"].bind(f,i)(),Bt=Te(n(i)),da={};zl.Fragment=b,zl.jsx=function(M,pe,We,gt,Vr){
-var Or=1e4>ne.recentlyCreatedOwnerStacks++;return u(M,pe,We,!1,gt,Vr,Or?Error("react-stack-top-frame"):tt,Or?Te(n(M)):Bt)},
-zl.jsxs=function(M,pe,We,gt,Vr){var Or=1e4>ne.recentlyCreatedOwnerStacks++;return u(M,pe,We,!0,gt,Vr,Or?Error("react-sta\
-ck-top-frame"):tt,Or?Te(n(M)):Bt)}}()});var Yl=qe((A6,Yd)=>{"use strict";process.env.NODE_ENV==="production"?Yd.exports=Wy():Yd.exports=qy()});var Kd=qe(z=>{"use strict";Object.defineProperty(z,"__esModule",{value:!0});z.Allow=z.ALL=z.COLLECTION=z.ATOM=z.SPECIAL=
+return M()}};var Je,Ze={},tt=f["react-stack-bottom-frame"].bind(f,i)(),Bt=Te(n(i)),da={};zl.Fragment=b,zl.jsx=function(M,pe,He,gt,Vr){
+var Or=1e4>ne.recentlyCreatedOwnerStacks++;return u(M,pe,He,!1,gt,Vr,Or?Error("react-stack-top-frame"):tt,Or?Te(n(M)):Bt)},
+zl.jsxs=function(M,pe,He,gt,Vr){var Or=1e4>ne.recentlyCreatedOwnerStacks++;return u(M,pe,He,!0,gt,Vr,Or?Error("react-sta\
+ck-top-frame"):tt,Or?Te(n(M)):Bt)}}()});var Yl=qe((_6,Yd)=>{"use strict";process.env.NODE_ENV==="production"?Yd.exports=Hy():Yd.exports=qy()});var Kd=qe(z=>{"use strict";Object.defineProperty(z,"__esModule",{value:!0});z.Allow=z.ALL=z.COLLECTION=z.ATOM=z.SPECIAL=
 z.INF=z._INFINITY=z.INFINITY=z.NAN=z.BOOL=z.NULL=z.OBJ=z.ARR=z.NUM=z.STR=void 0;z.STR=1;z.NUM=2;z.ARR=4;z.OBJ=8;z.NULL=16;
 z.BOOL=32;z.NAN=64;z.INFINITY=128;z._INFINITY=256;z.INF=z.INFINITY|z._INFINITY;z.SPECIAL=z.NULL|z.BOOL|z.INF|z.NAN;z.ATOM=
 z.STR|z.NUM|z.SPECIAL;z.COLLECTION=z.ARR|z.OBJ;z.ALL=z.ATOM|z.COLLECTION;z.Allow={STR:z.STR,NUM:z.NUM,ARR:z.ARR,OBJ:z.OBJ,
@@ -958,7 +959,7 @@ if(e instanceof RegExp)return e.toString()===t.toString();if(Object.keys(e).leng
 r,n]of Object.entries(e))if(!(r in t)||!no(n,t[r]))return!1;return!0}function y1(e,t){if(e.length!==t.length)return!1;for(let[
 r,n]of e.entries())if(!no(n,t[r]))return!1;return!0}function v1(e,t){if(e.size!==t.size)return!1;for(let[r,n]of e.entries())
 if(!t.has(r)||!no(n,t.get(r)))return!1;return!0}function b1(e,t){if(e.size!==t.size)return!1;let r=[...t];for(let n of e){
-let a=!1;for(let[i,o]of r.entries())if(no(n,o)){a=!0,r.splice(i,1);break}if(!a)return!1}return!0}function Ou(){return w1}var w1=e=>e;function Wt(...e){return Pt(T1,e)}function T1(e,t){let r={};for(let[n,a]of e.entries()){let i=t(a,n,e);r[i]=a}return r}function Cu(...e){return Pt(k1,e)}var k1=e=>`${e[0]?.toUpperCase()??""}${e.slice(1)}`;var I=ae(Nm(),1),Sr=I.default.BigInt(0),ko=I.default.BigInt(1),Ed=I.default.BigInt(2),S1=I.default.BigInt(10),E1=I.default.
+let a=!1;for(let[i,o]of r.entries())if(no(n,o)){a=!0,r.splice(i,1);break}if(!a)return!1}return!0}function Ou(){return w1}var w1=e=>e;function Ht(...e){return Pt(T1,e)}function T1(e,t){let r={};for(let[n,a]of e.entries()){let i=t(a,n,e);r[i]=a}return r}function Cu(...e){return Pt(k1,e)}var k1=e=>`${e[0]?.toUpperCase()??""}${e.slice(1)}`;var I=ae(Nm(),1),Sr=I.default.BigInt(0),ko=I.default.BigInt(1),Ed=I.default.BigInt(2),S1=I.default.BigInt(10),E1=I.default.
 BigInt(24),x1=I.default.BigInt(60),A1=I.default.BigInt(1e3),Fo=I.default.BigInt(1e6),go=I.default.BigInt(1e9),hg=I.default.
 multiply(I.default.BigInt(3600),go),_1=I.default.multiply(x1,go),Zn=I.default.multiply(hg,E1);function xn(e){return typeof e==
 "bigint"?I.default.BigInt(e.toString(10)):e}function mg(e){return I.default.equal(I.default.remainder(e,Ed),Sr)}function va(e){
@@ -973,13 +974,13 @@ zone-original",lo="calendar-id",xg="locale",Uu="options",Ag=new WeakMap,Fu=Symbo
 (Dm[Bu]=function(e){Ag.set(e,Object.create(null))});var Mn=globalThis[Bu];function ir(e,...t){if(!e||typeof e!="object")
 return!1;let r=_l(e);return!!r&&t.every(n=>n in r)}function g(e,t){let r=_l(e)?.[t];if(r===void 0)throw new TypeError(`M\
 issing internal slot ${t}`);return r}function me(e,t,r){let n=_l(e);if(n===void 0)throw new TypeError("Missing slots for\
- the given container");if(n[t])throw new TypeError(`${t} already has set`);n[t]=r}var Hu={};function jn(e,t){Object.defineProperty(
+ the given container");if(n[t])throw new TypeError(`${t} already has set`);n[t]=r}var Wu={};function jn(e,t){Object.defineProperty(
 e.prototype,Symbol.toStringTag,{value:t,writable:!1,enumerable:!1,configurable:!0});let r=Object.getOwnPropertyNames(e);
 for(let a=0;a<r.length;a++){let i=r[a],o=Object.getOwnPropertyDescriptor(e,i);o.configurable&&o.enumerable&&(o.enumerable=
 !1,Object.defineProperty(e,i,o))}let n=Object.getOwnPropertyNames(e.prototype);for(let a=0;a<n.length;a++){let i=n[a],o=Object.
 getOwnPropertyDescriptor(e.prototype,i);o.configurable&&o.enumerable&&(o.enumerable=!1,Object.defineProperty(e.prototype,
-i,o))}Wu(t,e),Wu(`${t}.prototype`,e.prototype)}function Wu(e,t){let r=`%${e}%`;if(Hu[r]!==void 0)throw new Error(`intrin\
-sic ${e} already exists`);Hu[r]=t}function It(e){return Hu[e]}function Qa(e,t){let r=e;if(r===0)return{div:r,mod:r};let n=Math.
+i,o))}Hu(t,e),Hu(`${t}.prototype`,e.prototype)}function Hu(e,t){let r=`%${e}%`;if(Wu[r]!==void 0)throw new Error(`intrin\
+sic ${e} already exists`);Wu[r]=t}function It(e){return Wu[e]}function Qa(e,t){let r=e;if(r===0)return{div:r,mod:r};let n=Math.
 sign(r);r=Math.abs(r);let a=Math.trunc(1+Math.log10(r));if(t>=a)return{div:0*n,mod:n*r};if(t===0)return{div:n*r,mod:0*n};
 let i=r.toPrecision(a);return{div:n*Number.parseInt(i.slice(0,a-t),10),mod:n*Number.parseInt(i.slice(a-t),10)}}function Nu(e,t,r){
 let n=e,a=r;if(n===0)return a;let i=Math.sign(n)||Math.sign(a);n=Math.abs(n),a=Math.abs(a);let o=n.toPrecision(Math.trunc(
@@ -1038,10 +1039,10 @@ te","second","millisecond","microsecond","nanosecond","offset","timeZone"],B1={e
 let t=yt(Vu(e));if(t.length<3||t.length>4||t[0]!=="M"||"0123456789".indexOf(t[1])===-1||"0123456789".indexOf(t[2])===-1||
 t[1]+t[2]==="00"&&t[3]!=="L"||t[3]!=="L"&&t[3]!==void 0)throw new RangeError(`bad month code ${t}; must match M01-M99 or\
  M00L-M99L`);return t},day:Um,hour:ce,minute:ce,second:ce,millisecond:ce,microsecond:ce,nanosecond:ce,offset:function(e){
-let t=yt(Vu(e));return fi(t),t},timeZone:nr},H1={hour:0,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0},ii=[
+let t=yt(Vu(e));return fi(t),t},timeZone:nr},W1={hour:0,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0},ii=[
 ["years","year","date"],["months","month","date"],["weeks","week","date"],["days","day","date"],["hours","hour","time"],
 ["minutes","minute","time"],["seconds","second","time"],["milliseconds","millisecond","time"],["microseconds","microseco\
-nd","time"],["nanoseconds","nanosecond","time"]],Fm=Object.fromEntries(ii.map(e=>[e[0],e[1]])),W1=Object.fromEntries(ii.
+nd","time"],["nanoseconds","nanosecond","time"]],Fm=Object.fromEntries(ii.map(e=>[e[0],e[1]])),H1=Object.fromEntries(ii.
 map(([e,t])=>[t,e])),vo=ii.map(([,e])=>e),oi={day:fl,hour:36e11,minute:6e10,second:1e9,millisecond:1e6,microsecond:1e3,nanosecond:1},
 hl=["days","hours","microseconds","milliseconds","minutes","months","nanoseconds","seconds","weeks","years"],q1=Intl.DateTimeFormat,
 Bm=new Map;function Cg(e){let t=Ro(e),r=Bm.get(t);return r===void 0&&(r=new q1("en-us",{timeZone:t,hour12:!1,era:"short",
@@ -1052,7 +1053,7 @@ return ir(e,ie,Ne,j)}function O(e,t){if(!t(e))throw new TypeError("invalid recei
 f this-object")}function ui(e){if(ir(e,j)||ir(e,Ne))throw new TypeError("with() does not support a calendar or timeZone \
 property");if(ct(e))throw new TypeError("with() does not accept Temporal.PlainTime, use withPlainTime() instead");if(e.calendar!==
 void 0)throw new TypeError("with() does not support a calendar property");if(e.timeZone!==void 0)throw new TypeError("wi\
-th() does not support a timeZone property")}function Ho(e,t){return t==="never"||t==="auto"&&e==="iso8601"?"":`[${t==="c\
+th() does not support a timeZone property")}function Wo(e,t){return t==="never"||t==="auto"&&e==="iso8601"?"":`[${t==="c\
 ritical"?"!":""}u-ca=${e}]`}function Cl(e){let t,r,n=!1;for(ni.lastIndex=0;r=ni.exec(e);){let{1:a,2:i,3:o}=r;if(i==="u-c\
 a"){if(t===void 0)t=o,n=a==="!";else if(a==="!"||n)throw new RangeError(`Invalid annotations in ${e}: more than one u-ca\
  present with critical flag`)}else if(a==="!")throw new RangeError(`Unrecognized annotation: !${i}=${o}`)}return t}function cn(e){
@@ -1088,7 +1089,7 @@ function jt({years:e,months:t,weeks:r,days:n},a,i,o){return{years:e,months:o??t,
 isoDate:e,time:t}}function Re(e){return Cn(e,"overflow",["constrain","reject"],"constrain")}function wo(e){return Cn(e,"\
 disambiguation",["compatible","earlier","later","reject"],"compatible")}function Jr(e,t){return Cn(e,"roundingMode",["ce\
 il","floor","expand","trunc","halfCeil","halfFloor","halfExpand","halfTrunc","halfEven"],t)}function ul(e,t){return Cn(e,
-"offset",["prefer","use","ignore","reject"],t)}function Wo(e){return Cn(e,"calendarName",["auto","always","never","criti\
+"offset",["prefer","use","ignore","reject"],t)}function Ho(e){return Cn(e,"calendarName",["auto","always","never","criti\
 cal"],"auto")}function di(e){let t=e.roundingIncrement;if(t===void 0)return 1;let r=ce(t);if(r<1||r>1e9)throw new RangeError(
 `roundingIncrement must be at least 1 and at most 1e9, not ${t}`);return r}function pi(e,t,r){let n=r?t:t-1;if(e>n)throw new RangeError(
 `roundingIncrement must be at least 1 and less than ${n}, not ${e}`);if(t%e!=0)throw new RangeError(`Rounding increment \
@@ -1103,7 +1104,7 @@ return{precision:t,unit:"millisecond",increment:10**(3-t)};case 4:case 5:case 6:
 (6-t)};case 7:case 8:case 9:return{precision:t,unit:"nanosecond",increment:10**(9-t)};default:throw new RangeError(`frac\
 tionalSecondDigits must be 'auto' or 0 through 9, not ${t}`)}}var Pn=Symbol("~required~");function fr(e,t,r,n,a=[]){let i=[];
 for(let c=0;c<ii.length;c++){let u=ii[c],d=u[1],f=u[2];r!=="datetime"&&r!==f||i.push(d)}i=i.concat(a);let o=n;o===Pn?o=void 0:
-o!==void 0&&i.push(o);let s=[];s=s.concat(i);for(let c=0;c<i.length;c++){let u=i[c],d=W1[u];d!==void 0&&s.push(d)}let l=Cn(
+o!==void 0&&i.push(o);let s=[];s=s.concat(i);for(let c=0;c<i.length;c++){let u=i[c],d=H1[u];d!==void 0&&s.push(d)}let l=Cn(
 e,t,s,o);if(l===void 0&&n===Pn)throw new RangeError(`${t} is required`);return l&&l in Fm?Fm[l]:l}function Du(e){let t=e.
 relativeTo;if(t===void 0)return{};let r,n,a,i,o,s="option",l=!1;if(it(t)){if(be(t))return{zonedRelativeTo:t};if(nt(t))return{
 plainRelativeTo:t};if(Ve(t))return{plainRelativeTo:rr(g(t,Ye).isoDate,g(t,j))};a=Jo(t);let c=_r(a,t,["year","month","mon\
@@ -1120,7 +1121,7 @@ return It("%calendarImpl%")(g(e,j))}function ar(e,t,r="date"){let n=Object.creat
 day:!0});return n.monthCode=a.monthCode,r!=="month-day"&&r!=="date"||(n.day=a.day),r!=="year-month"&&r!=="date"||(n.year=
 a.year),n}function _r(e,t,r,n,a){let i=ta(e).extraFields(r),o=r.concat(n,i),s=Object.create(null),l=!1;o.sort();for(let c=0;c<
 o.length;c++){let u=o[c],d=t[u];if(d!==void 0)l=!0,s[u]=(0,B1[u])(d);else if(a!=="partial"){if(a.includes(u))throw new TypeError(
-`required property '${u}' missing or undefined`);s[u]=H1[u]}}if(a==="partial"&&!l)throw new TypeError("no supported prop\
+`required property '${u}' missing or undefined`);s[u]=W1[u]}}if(a==="partial"&&!l)throw new TypeError("no supported prop\
 erties found");return s}function Yu(e,t="complete"){let r=["hour","microsecond","millisecond","minute","nanosecond","sec\
 ond"],n=!1,a=Object.create(null);for(let i=0;i<r.length;i++){let o=r[i],s=e[o];s!==void 0?(a[o]=ce(s),n=!0):t==="complet\
 e"&&(a[o]=0)}if(!n)throw new TypeError("invalid time-like");return a}function co(e,t){if(it(e)){if(nt(e))return Re(J(t)),
@@ -1140,10 +1141,10 @@ e,Yt),g(e,Kt),g(e,ur),g(e,Gt),g(e,Jt),g(e,Zt),g(e,Xt),g(e,Qt),g(e,er),g(e,dr));i
 months:o,weeks:s,days:l,hours:c,minutes:u,seconds:d,milliseconds:f,microseconds:h,nanoseconds:v}=function(b){let T=P1.exec(
 b);if(!T)throw new RangeError(`invalid duration: ${b}`);if(T.every((Bt,da)=>da<2||Bt===void 0))throw new RangeError(`inv\
 alid duration: ${b}`);let k=T[1]==="-"?-1:1,S=T[2]===void 0?0:ce(T[2])*k,$=T[3]===void 0?0:ce(T[3])*k,N=T[4]===void 0?0:
-ce(T[4])*k,_=T[5]===void 0?0:ce(T[5])*k,L=T[6]===void 0?0:ce(T[6])*k,B=T[7],G=T[8],H=T[9],he=T[10],ne=T[11],Z=0,Ie=0,Te=0;
-if(B!==void 0){if(G??H??he??ne)throw new RangeError("only the smallest unit can be fractional");Te=3600*ce((B+"000000000").
-slice(0,9))*k}else if(Z=G===void 0?0:ce(G)*k,H!==void 0){if(he??ne)throw new RangeError("only the smallest unit can be f\
-ractional");Te=60*ce((H+"000000000").slice(0,9))*k}else Ie=he===void 0?0:ce(he)*k,ne!==void 0&&(Te=ce((ne+"000000000").slice(
+ce(T[4])*k,_=T[5]===void 0?0:ce(T[5])*k,L=T[6]===void 0?0:ce(T[6])*k,B=T[7],G=T[8],W=T[9],he=T[10],ne=T[11],Z=0,Ie=0,Te=0;
+if(B!==void 0){if(G??W??he??ne)throw new RangeError("only the smallest unit can be fractional");Te=3600*ce((B+"000000000").
+slice(0,9))*k}else if(Z=G===void 0?0:ce(G)*k,W!==void 0){if(he??ne)throw new RangeError("only the smallest unit can be f\
+ractional");Te=60*ce((W+"000000000").slice(0,9))*k}else Ie=he===void 0?0:ce(he)*k,ne!==void 0&&(Te=ce((ne+"000000000").slice(
 0,9))*k);let Je=Te%1e3,Ze=Math.trunc(Te/1e3)%1e3,tt=Math.trunc(Te/1e6)%1e3;return Ie+=Math.trunc(Te/1e9)%60,Z+=Math.trunc(
 Te/6e10),jl(S,$,N,_,L,Z,Ie,tt,Ze,Je),{years:S,months:$,weeks:N,days:_,hours:L,minutes:Z,seconds:Ie,milliseconds:tt,microseconds:Ze,
 nanoseconds:Je}}(a);return new(It("%Temporal.Duration%"))(i,o,s,l,c,u,d,f,h,v)}(yt(e));let r={years:0,months:0,weeks:0,days:0,
@@ -1152,7 +1153,7 @@ o=n[i];o!==void 0&&(r[i]=o)}return new t(r.years,r.months,r.weeks,r.days,r.hours
 r.nanoseconds)}function po(e){let t;if(it(e)){if(_t(e)||be(e))return Kr(g(e,ie));t=Vu(e)}else t=e;let{year:r,month:n,day:a,
 time:i,offset:o,z:s}=function(b){let T=cn(b);if(!T.z&&!T.offset)throw new RangeError("Temporal.Instant requires a time z\
 one offset");return T}(yt(t)),{hour:l=0,minute:c=0,second:u=0,millisecond:d=0,microsecond:f=0,nanosecond:h=0}=i==="start\
--of-day"?{}:i,v=$o(r,n,a,l,c,u,d,f,h-(s?0:fi(o)));return ri(v.isoDate),Kr(Rt(v))}function Hm(e,t){if(it(e)){if(kr(e))return Re(
+-of-day"?{}:i,v=$o(r,n,a,l,c,u,d,f,h-(s?0:fi(o)));return ri(v.isoDate),Kr(Rt(v))}function Wm(e,t){if(it(e)){if(kr(e))return Re(
 J(t)),ei(g(e,oe),g(e,j));let s;return ir(e,j)?s=g(e,j):(s=e.calendar,s===void 0&&(s="iso8601"),s=Go(s)),ei(gl(s,_r(s,e,[
 "year","month","monthCode","day"],[],[]),Re(J(t))),s)}let{month:r,day:n,referenceISOYear:a,calendar:i}=Ad(yt(e));if(i===
 void 0&&(i="iso8601"),i=or(i),Re(J(t)),i==="iso8601")return ei({year:1972,month:r,day:n},i);let o={year:a,month:r,day:n};
@@ -1178,13 +1179,13 @@ day:T}}let d=0;return u==="option"&&(d=fi(i)),Mt(ml(r,n,u,d,a,s,l,c),a,o)}functi
 j,r),me(e,gg,!0)}function rr(e,t){let r=It("%Temporal.PlainDate%"),n=Object.create(r.prototype);return Ug(n,e,t),n}function Fg(e,t,r){
 Ea(t),Mn(e),me(e,Ye,t),me(e,j,r)}function Pr(e,t){let r=It("%Temporal.PlainDateTime%"),n=Object.create(r.prototype);return Fg(
 n,e,t),n}function Bg(e,t,r){Ia(t),Mn(e),me(e,oe,t),me(e,j,r),me(e,vg,!0)}function ei(e,t){let r=It("%Temporal.PlainMonth\
-Day%"),n=Object.create(r.prototype);return Bg(n,e,t),n}function Hg(e,t){Mn(e),me(e,at,t)}function $n(e){let t=It("%Tempo\
-ral.PlainTime%"),r=Object.create(t.prototype);return Hg(r,e),r}function Wg(e,t,r){Od(t),Mn(e),me(e,oe,t),me(e,j,r),me(e,
-yg,!0)}function ti(e,t){let r=It("%Temporal.PlainYearMonth%"),n=Object.create(r.prototype);return Wg(n,e,t),n}function qg(e,t){
+Day%"),n=Object.create(r.prototype);return Bg(n,e,t),n}function Wg(e,t){Mn(e),me(e,at,t)}function $n(e){let t=It("%Tempo\
+ral.PlainTime%"),r=Object.create(t.prototype);return Wg(r,e),r}function Hg(e,t,r){Od(t),Mn(e),me(e,oe,t),me(e,j,r),me(e,
+yg,!0)}function ti(e,t){let r=It("%Temporal.PlainYearMonth%"),n=Object.create(r.prototype);return Hg(n,e,t),n}function qg(e,t){
 sn(t),Mn(e),me(e,ie,t)}function Kr(e){let t=It("%Temporal.Instant%"),r=Object.create(t.prototype);return qg(r,e),r}function Vg(e,t,r,n){
 sn(t),Mn(e),me(e,ie,t),me(e,Ne,r),me(e,j,n)}function Mt(e,t,r="iso8601"){let n=It("%Temporal.ZonedDateTime%"),a=Object.create(
-n.prototype);return Vg(a,e,t,r),a}function Wm(e){return zu.filter(t=>e[t]!==void 0)}function ka(e,t,r){let n=Wm(r),a=ta(
-e).fieldKeysToIgnore(n),i=Object.create(null),o=Wm(t);for(let s=0;s<zu.length;s++){let l,c=zu[s];o.includes(c)&&!a.includes(
+n.prototype);return Vg(a,e,t,r),a}function Hm(e){return zu.filter(t=>e[t]!==void 0)}function ka(e,t,r){let n=Hm(r),a=ta(
+e).fieldKeysToIgnore(n),i=Object.create(null),o=Hm(t);for(let s=0;s<zu.length;s++){let l,c=zu[s];o.includes(c)&&!a.includes(
 c)&&(l=t[c]),n.includes(c)&&(l=r[c]),l!==void 0&&(i[c]=l)}return i}function xr(e,t,r,n){let a=ta(e).dateAdd(t,r,n);return Ia(
 a),a}function Ko(e,t,r,n){return ta(e).dateUntil(t,r,n)}function Go(e){if(it(e)&&ir(e,j))return g(e,j);let t=yt(e);try{return or(
 t)}catch{}let r;try{({calendar:r}=cn(t))}catch{try{({calendar:r}=Ng(t))}catch{try{({calendar:r}=xd(t))}catch{({calendar:r}=
@@ -1212,8 +1213,8 @@ if(r!==void 0){let n=$o(t.isoDate.year,t.isoDate.month,t.isoDate.day,t.time.hour
 t.time.microsecond,t.time.nanosecond);ri(n.isoDate);let a=Rt(n);return sn(a),[a]}return ri(t.isoDate),function(n,a){let i=Rt(
 a),o=I.default.subtract(i,Zn);I.default.lessThan(o,So)&&(o=i);let s=I.default.add(i,Zn);I.default.greaterThan(s,ai)&&(s=
 i);let l=Gu(n,o),c=Gu(n,s);return(l===c?[l]:[l,c]).map(d=>{let f=I.default.subtract(i,I.default.BigInt(d)),h=function(v,b){
-let{epochMilliseconds:T,time:{millisecond:k,microsecond:S,nanosecond:$}}=Jg(b),{year:N,month:_,day:L,hour:B,minute:G,second:H}=Zg(
-v,T);return $o(N,_,L,B,G,H,k,S,$)}(n,f);if(li(a,h)===0)return sn(f),f}).filter(d=>d!==void 0)}(e,t)}function zn(e,t){let r=Oe(
+let{epochMilliseconds:T,time:{millisecond:k,microsecond:S,nanosecond:$}}=Jg(b),{year:N,month:_,day:L,hour:B,minute:G,second:W}=Zg(
+v,T);return $o(N,_,L,B,G,W,k,S,$)}(n,f);if(li(a,h)===0)return sn(f),f}).filter(d=>d!==void 0)}(e,t)}function zn(e,t){let r=Oe(
 t,{deltaDays:0,hour:0,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0}),n=Ao(e,r);if(n.length)return n[0];let a=Rt(
 r),i=I.default.subtract(a,Zn);return sn(i),Rd(e,i)}function Zo(e){let t;return t=e<0||e>9999?(e<0?"-":"+")+Eo(Math.abs(e),
 6):Eo(e,4),t}function Ar(e){return Eo(e,2)}function Kg(e,t){let r;if(t==="auto"){if(e===0)return"";r=Eo(e,9).replace(/0+$/,
@@ -1224,15 +1225,15 @@ i=g(e,Gt),o=g(e,Jt),s=g(e,Zt),l=bl(e),c="";r!==0&&(c+=`${Math.abs(r)}Y`),n!==0&&
 abs(a)}W`),i!==0&&(c+=`${Math.abs(i)}D`);let u="";o!==0&&(u+=`${Math.abs(o)}H`),s!==0&&(u+=`${Math.abs(s)}M`);let d=Be.fromComponents(
 0,0,g(e,Xt),g(e,Qt),g(e,er),g(e,dr));d.isZero()&&!["second","millisecond","microsecond","nanosecond"].includes(An(e))&&t===
 "auto"||(u+=`${Math.abs(d.sec)}${Kg(Math.abs(d.subsec),t)}S`);let f=`${l<0?"-":""}P${c}`;return u&&(f=`${f}T${u}`),f}function Vm(e,t="\
-auto"){let{year:r,month:n,day:a}=g(e,oe);return`${Zo(r)}-${Ar(n)}-${Ar(a)}${Ho(g(e,j),t)}`}function zm({hour:e,minute:t,
+auto"){let{year:r,month:n,day:a}=g(e,oe);return`${Zo(r)}-${Ar(n)}-${Ar(a)}${Wo(g(e,j),t)}`}function zm({hour:e,minute:t,
 second:r,millisecond:n,microsecond:a,nanosecond:i},o){return Pl(e,t,r,1e6*n+1e3*a+i,o)}function _o(e,t,r,n="auto"){let{isoDate:{
 year:a,month:i,day:o},time:{hour:s,minute:l,second:c,millisecond:u,microsecond:d,nanosecond:f}}=e;return`${Zo(a)}-${Ar(i)}\
--${Ar(o)}T${Pl(s,l,c,1e6*u+1e3*d+f,r)}${Ho(t,n)}`}function Ym(e,t="auto"){let{year:r,month:n,day:a}=g(e,oe),i=`${Ar(n)}-${Ar(
-a)}`,o=g(e,j);t!=="always"&&t!=="critical"&&o==="iso8601"||(i=`${Zo(r)}-${i}`);let s=Ho(o,t);return s&&(i+=s),i}function Km(e,t="\
+-${Ar(o)}T${Pl(s,l,c,1e6*u+1e3*d+f,r)}${Wo(t,n)}`}function Ym(e,t="auto"){let{year:r,month:n,day:a}=g(e,oe),i=`${Ar(n)}-${Ar(
+a)}`,o=g(e,j);t!=="always"&&t!=="critical"&&o==="iso8601"||(i=`${Zo(r)}-${i}`);let s=Wo(o,t);return s&&(i+=s),i}function Km(e,t="\
 auto"){let{year:r,month:n,day:a}=g(e,oe),i=`${Zo(r)}-${Ar(n)}`,o=g(e,j);t!=="always"&&t!=="critical"&&o==="iso8601"||(i+=
-`-${Ar(a)}`);let s=Ho(o,t);return s&&(i+=s),i}function Gm(e,t,r="auto",n="auto",a="auto",i=void 0){let o=g(e,ie);if(i){let{
+`-${Ar(a)}`);let s=Wo(o,t);return s&&(i+=s),i}function Gm(e,t,r="auto",n="auto",a="auto",i=void 0){let o=g(e,ie);if(i){let{
 unit:u,increment:d,roundingMode:f}=i;o=Qu(o,d,u,f)}let s=g(e,Ne),l=Rn(s,o),c=_o(jr(s,o),"iso8601",t,"never");return a!==
-"never"&&(c+=Gg(l)),n!=="never"&&(c+=`[${n==="critical"?"!":""}${s}]`),c+=Ho(g(e,j),r),c}function Jm(e){return Dg.test(e)}
+"never"&&(c+=Gg(l)),n!=="never"&&(c+=`[${n==="critical"?"!":""}${s}]`),c+=Wo(g(e,j),r),c}function Jm(e){return Dg.test(e)}
 function fi(e){let t=Y1.exec(e);if(!t)throw new RangeError(`invalid time zone offset: ${e}; must match \xB1HH:MM[:SS.SSSSSS\
 SSS]`);return(t[1]==="-"?-1:1)*(1e9*(60*(60*+t[2]+ +(t[3]||0))+ +(t[4]||0))+ +((t[5]||0)+"000000000").slice(0,9))}var ao,
 V1=Object.assign(Object.create(null),{"/":!0,"-":!0,_:!0});function yl(e){if(ao===void 0){let i=Intl.supportedValuesOf?.(
@@ -1325,23 +1326,23 @@ Z,"constrain"),Te=Ko(i,Ie,hr(Ie.year,Ie.month,Ie.day+h.date.days),"week"),Je=Gn(
 Je+o*e,d=jt(h.date,0,c),f=jt(h.date,0,u);break}case"day":{let Z=Gn(h.date.days,o,"trunc");c=Z,u=Z+o*e,d=jt(h.date,c),f=jt(
 h.date,u);break}}let v=xr(i,n.isoDate,d,"constrain"),b=xr(i,n.isoDate,f,"constrain"),T,k,S=Oe(v,n.time),$=Oe(b,n.time);a?
 (T=Lt(a,S,"compatible"),k=Lt(a,$,"compatible")):(T=Rt(S),k=Rt($));let N=Be.fromEpochNsDiff(r,T),_=Be.fromEpochNsDiff(k,T),
-L=$l(l,e<0?"negative":"positive"),B=N.add(N).abs().subtract(_.abs()).sign(),G=Math.abs(c)/o%2==0,H=N.isZero()?Math.abs(c):
+L=$l(l,e<0?"negative":"positive"),B=N.add(N).abs().subtract(_.abs()).sign(),G=Math.abs(c)/o%2==0,W=N.isZero()?Math.abs(c):
 N.cmp(_)?Rl(Math.abs(c),Math.abs(u),B,G,L):Math.abs(u),he=new Be(I.default.add(I.default.multiply(_.totalNs,I.default.BigInt(
-c)),I.default.multiply(N.totalNs,I.default.BigInt(o*e)))).fdiv(_.totalNs),ne=H===Math.abs(u);return h={date:ne?f:d,time:Be.
+c)),I.default.multiply(N.totalNs,I.default.BigInt(o*e)))).fdiv(_.totalNs),ne=W===Math.abs(u);return h={date:ne?f:d,time:Be.
 ZERO},{nudgeResult:{duration:h,nudgedEpochNs:ne?k:T,didExpandCalendarUnit:ne},total:he}}function Ll(e,t,r,n,a,i,o,s,l){let c=e,
 u=tn(s)||n&&s==="day",d=Xg(c)<0?-1:1,f;return u?{nudgeResult:f}=ny(d,c,t,r,n,a,o,s,l):f=n?function(h,v,b,T,k,S,$,N){let _=v,
-L=xr(k,b.isoDate,_.date,"constrain"),B=Oe(L,b.time),G=Oe(hr(L.year,L.month,L.day+h),b.time),H=Lt(T,B,"compatible"),he=Lt(
-T,G,"compatible"),ne=Be.fromEpochNsDiff(he,H);if(ne.sign()!==h)throw new RangeError("time zone returned inconsistent Ins\
+L=xr(k,b.isoDate,_.date,"constrain"),B=Oe(L,b.time),G=Oe(hr(L.year,L.month,L.day+h),b.time),W=Lt(T,B,"compatible"),he=Lt(
+T,G,"compatible"),ne=Be.fromEpochNsDiff(he,W);if(ne.sign()!==h)throw new RangeError("time zone returned inconsistent Ins\
 tants");let Z=I.default.BigInt(oi[$]*S),Ie=_.time.round(Z,N),Te=Ie.subtract(ne),Je=Te.sign()!==-h,Ze,tt;return Je?(Ze=h,
-Ie=Te.round(Z,N),tt=Ie.addToEpochNs(he)):(Ze=0,tt=Ie.addToEpochNs(H)),{duration:On(jt(_.date,_.date.days+Ze),Ie),nudgedEpochNs:tt,
+Ie=Te.round(Z,N),tt=Ie.addToEpochNs(he)):(Ze=0,tt=Ie.addToEpochNs(W)),{duration:On(jt(_.date,_.date.days+Ze),Ie),nudgedEpochNs:tt,
 didExpandCalendarUnit:Je}}(d,c,r,n,a,o,s,l):function(h,v,b,T,k,S){let $=h,N=$.time.add24HourDays($.date.days),_=N.round(
-I.default.BigInt(T*oi[k]),S),L=_.subtract(N),{quotient:B}=N.divmod(fl),{quotient:G}=_.divmod(fl),H=Math.sign(G-B)===N.sign(),
+I.default.BigInt(T*oi[k]),S),L=_.subtract(N),{quotient:B}=N.divmod(fl),{quotient:G}=_.divmod(fl),W=Math.sign(G-B)===N.sign(),
 he=L.addToEpochNs(v),ne=0,Z=_;return _n(b)==="date"&&(ne=G,Z=_.add(Be.fromComponents(24*-G,0,0,0,0,0))),{duration:{date:jt(
-$.date,ne),time:Z},nudgedEpochNs:he,didExpandCalendarUnit:H}}(c,t,i,o,s,l),c=f.duration,f.didExpandCalendarUnit&&s!=="we\
+$.date,ne),time:Z},nudgedEpochNs:he,didExpandCalendarUnit:W}}(c,t,i,o,s,l),c=f.duration,f.didExpandCalendarUnit&&s!=="we\
 ek"&&(c=function(h,v,b,T,k,S,$,N){let _=v;if(N===$)return _;let L=vo.indexOf($);for(let B=vo.indexOf(N)-1;B>=L;B--){let G=vo[B];
-if(G==="week"&&$!=="week")continue;let H;switch(G){case"year":H={years:_.date.years+h,months:0,weeks:0,days:0};break;case"\
-month":{let Z=_.date.months+h;H=jt(_.date,0,0,Z);break}case"week":{let Z=_.date.weeks+h;H=jt(_.date,0,Z);break}}let he=Oe(
-xr(S,T.isoDate,H,"constrain"),T.time),ne;if(ne=k?Lt(k,he,"compatible"):Rt(he),dl(b,ne)===-h)break;_={date:H,time:Be.ZERO}}
+if(G==="week"&&$!=="week")continue;let W;switch(G){case"year":W={years:_.date.years+h,months:0,weeks:0,days:0};break;case"\
+month":{let Z=_.date.months+h;W=jt(_.date,0,0,Z);break}case"week":{let Z=_.date.weeks+h;W=jt(_.date,0,Z);break}}let he=Oe(
+xr(S,T.isoDate,W,"constrain"),T.time),ne;if(ne=k?Lt(k,he,"compatible"):Rt(he),dl(b,ne)===-h)break;_={date:W,time:Be.ZERO}}
 return _}(d,c,f.nudgedEpochNs,r,n,a,i,In(s,"day"))),c}function Xm(e,t,r,n,a,i){return tn(i)||n&&i==="day"?ny(Xg(e)<0?-1:
 1,e,t,r,n,a,1,i,"trunc").total:To(e.time.add24HourDays(e.date.days),i)}function ay(e,t,r,n,a,i,o){if(li(e,t)==0)return{date:{
 years:0,months:0,weeks:0,days:0},time:Be.ZERO};Ea(e),Ea(t);let s=ty(e,t,r,n);return i==="nanosecond"&&a===1?s:Ll(s,Rt(t),
@@ -1653,8 +1654,8 @@ t)?29:30}monthDaySearchStartYear(t,r){let n={M01L:[1651,1651],M02L:[1947,1765],M
 1952],M06L:[1960,1941],M07L:[1968,1938],M08L:[1957,1718],M09L:[1832,1832],M10L:[1870,1870],M11L:[1814,1814],M12L:[1890,1890]}[t]??
 [1972,1972];return r<30?n[0]:n[1]}getMonthList(t,r){if(t===void 0)throw new TypeError("Missing year");let n=JSON.stringify(
 {func:"getMonthList",calendarYear:t,id:this.id}),a=r.get(n);if(a)return a;let i=this.getFormatter(),o=(T,k)=>{let S=uy({
-isoYear:T,isoMonth:2,isoDay:1}),$=new Date(S);$.setUTCDate(k+1);let N=i.formatToParts($),_=N.find(H=>H.type==="month").value,
-L=+N.find(H=>H.type==="day").value,B=N.find(H=>H.type==="relatedYear"),G;if(B===void 0)throw new RangeError(`Intl.DateTi\
+isoYear:T,isoMonth:2,isoDay:1}),$=new Date(S);$.setUTCDate(k+1);let N=i.formatToParts($),_=N.find(W=>W.type==="month").value,
+L=+N.find(W=>W.type==="day").value,B=N.find(W=>W.type==="relatedYear"),G;if(B===void 0)throw new RangeError(`Intl.DateTi\
 meFormat.formatToParts lacks relatedYear in ${this.id} calendar. Try Node 14+ or modern browsers.`);return G=+B.value,{calendarMonthString:_,
 calendarDay:L,calendarYearToVerify:G}},s=17,{calendarMonthString:l,calendarDay:c,calendarYearToVerify:u}=o(t,s);l!=="1"&&
 (s+=29,{calendarMonthString:l,calendarDay:c}=o(t,s)),s-=c-5;let d={},f,h,v=1,b=!1;do({calendarMonthString:l,calendarDay:c,
@@ -1692,7 +1693,7 @@ this.helper.daysInMonth(a,n)),r.daysInYear){let i=this.helper.startOfCalendarYea
 "constrain",n);a.daysInYear=this.helper.calendarDaysUntil(i,o,n)}return r.monthsInYear&&(a.monthsInYear=this.helper.monthsInYear(
 a,n)),r.inLeapYear&&(a.inLeapYear=this.helper.inLeapYear(a,n)),a}getFirstDayOfWeek(){return this.helper.getFirstDayOfWeek()}getMinimalDaysInFirstWeek(){
 return this.helper.getMinimalDaysInFirstWeek()}};for(let e of[ad,dd,gd,hd,md,Td,kd,yd,pd,vd,bd,wd,id,od,sd,ld,cd,ud]){let t=new e;
-Xo[t.id]=new Sd(t)}Wu("calendarImpl",function(e){return Xo[e]});var Oo=Intl.DateTimeFormat;function Ka(e,t){let r=g(e,t);
+Xo[t.id]=new Sd(t)}Hu("calendarImpl",function(e){return Xo[e]});var Oo=Intl.DateTimeFormat;function Ka(e,t){let r=g(e,t);
 return typeof r=="function"&&(r=new Oo(g(e,xg),r(g(e,Uu))),function(n,a,i){let o=_l(n);if(o===void 0)throw new TypeError(
 "Missing slots for the given container");if(o[a]===void 0)throw new TypeError(`tried to reset ${a} which was not set`);o[a]=
 i}(e,t,r)),r}function oo(e){return ir(e,Ra)}var $a=class{constructor(t=void 0,r=void 0){(function(n,a,i){let o=i!==void 0,
@@ -1768,7 +1769,7 @@ configurable:!1}),Er.supportedLocalesOf=Oo.supportedLocalesOf,jn(Er,"Intl.DateTi
 DurationFormat?.prototype??Object.create(null);function Md(e){Intl.DurationFormat.prototype.resolvedOptions.call(this);let t=py(
 Mr(e));return ix.call(this,t)}Intl.DurationFormat?.prototype&&(Intl.DurationFormat.prototype.format=Md,Intl.DurationFormat.
 prototype.formatToParts=function(e){Intl.DurationFormat.prototype.resolvedOptions.call(this);let t=py(Mr(e));return ox.call(
-this,t)});var s6=Object.freeze({__proto__:null,DateTimeFormat:Er,ModifiedIntlDurationFormatPrototypeFormat:Md}),Co=class{constructor(t){
+this,t)});var l6=Object.freeze({__proto__:null,DateTimeFormat:Er,ModifiedIntlDurationFormatPrototypeFormat:Md}),Co=class{constructor(t){
 if(arguments.length<1)throw new TypeError("missing argument: epochNanoseconds is required");qg(this,Tl(t))}get epochMilliseconds(){
 return O(this,_t),Lr(g(this,ie),"floor")}get epochNanoseconds(){return O(this,_t),oy(I.default.BigInt(g(this,ie)))}add(t){
 return O(this,_t),og("add",this,t)}subtract(t){return O(this,_t),og("subtract",this,t)}until(t,r=void 0){return O(this,_t),
@@ -1794,7 +1795,7 @@ rgument");ui(t);let n=g(this,j),a=ar(n,g(this,oe));return a=ka(n,a,_r(n,t,["year
 rr(Qn(n,a,Re(J(r))),n)}withCalendar(t){O(this,nt);let r=Go(t);return rr(g(this,oe),r)}add(t,r=void 0){return O(this,nt),
 sg("add",this,t,r)}subtract(t,r=void 0){return O(this,nt),sg("subtract",this,t,r)}until(t,r=void 0){return O(this,nt),eg(
 "until",this,t,r)}since(t,r=void 0){return O(this,nt),eg("since",this,t,r)}equals(t){O(this,nt);let r=co(t);return ln(g(
-this,oe),g(r,oe))===0&&on(g(this,j),g(r,j))}toString(t=void 0){return O(this,nt),Vm(this,Wo(J(t)))}toJSON(){return O(this,
+this,oe),g(r,oe))===0&&on(g(this,j),g(r,j))}toString(t=void 0){return O(this,nt),Vm(this,Ho(J(t)))}toJSON(){return O(this,
 nt),Vm(this)}toLocaleString(t=void 0,r=void 0){return O(this,nt),new Er(t,r).format(this)}valueOf(){ra("PlainDate")}toPlainDateTime(t=void 0){
 O(this,nt);let r=Lg(t);return Pr(Oe(g(this,oe),r),g(this,j))}toZonedDateTime(t){let r,n;if(O(this,nt),it(t)){let o=t.timeZone;
 o===void 0?r=nr(t):(r=nr(o),n=t.plainTime)}else r=nr(t);let a=g(this,oe),i;return n===void 0?i=zn(r,a):(n=Kn(n),i=Lt(r,Oe(
@@ -1822,7 +1823,7 @@ if(O(this,Ve),t===void 0)throw new TypeError("options parameter is required");le
 t):J(t),n=di(r),a=Jr(r,"halfExpand"),i=fr(r,"smallestUnit","time",Pn,["day"]),o={day:1,hour:24,minute:60,second:60,millisecond:1e3,
 microsecond:1e3,nanosecond:1e3}[i];pi(n,o,o===1);let s=g(this,Ye);return Pr(n===1&&i==="nanosecond"?s:ed(s,n,i,a),g(this,
 j))}equals(t){O(this,Ve);let r=uo(t);return li(g(this,Ye),g(r,Ye))===0&&on(g(this,j),g(r,j))}toString(t=void 0){O(this,Ve);
-let r=J(t),n=Wo(r),a=qo(r),i=Jr(r,"trunc"),o=fr(r,"smallestUnit","time",void 0);if(o==="hour")throw new RangeError('smal\
+let r=J(t),n=Ho(r),a=qo(r),i=Jr(r,"trunc"),o=fr(r,"smallestUnit","time",void 0);if(o==="hour")throw new RangeError('smal\
 lestUnit must be a time unit other than "hour"');let{precision:s,unit:l,increment:c}=Vo(o,a),u=ed(g(this,Ye),c,l,i);return Ea(
 u),_o(u,g(this,j),s,n)}toJSON(){return O(this,Ve),_o(g(this,Ye),g(this,j),"auto")}toLocaleString(t=void 0,r=void 0){return O(
 this,Ve),new Er(t,r).format(this)}valueOf(){ra("PlainDateTime")}toZonedDateTime(t,r=void 0){O(this,Ve);let n=nr(t),a=wo(
@@ -1881,17 +1882,17 @@ ion");var Mo=class{constructor(t,r,n="iso8601",a=1972){let i=ce(t),o=ce(r),s=or(
 i,o),Bg(this,{year:l,month:i,day:o},s)}get monthCode(){return fg(this,"monthCode")}get day(){return fg(this,"day")}get calendarId(){
 return O(this,kr),g(this,j)}with(t,r=void 0){if(O(this,kr),!it(t))throw new TypeError("invalid argument");ui(t);let n=g(
 this,j),a=ar(n,g(this,oe),"month-day");return a=ka(n,a,_r(n,t,["year","month","monthCode","day"],[],"partial")),ei(gl(n,
-a,Re(J(r))),n)}equals(t){O(this,kr);let r=Hm(t);return ln(g(this,oe),g(r,oe))===0&&on(g(this,j),g(r,j))}toString(t=void 0){
-return O(this,kr),Ym(this,Wo(J(t)))}toJSON(){return O(this,kr),Ym(this)}toLocaleString(t=void 0,r=void 0){return O(this,
+a,Re(J(r))),n)}equals(t){O(this,kr);let r=Wm(t);return ln(g(this,oe),g(r,oe))===0&&on(g(this,j),g(r,j))}toString(t=void 0){
+return O(this,kr),Ym(this,Ho(J(t)))}toJSON(){return O(this,kr),Ym(this)}toLocaleString(t=void 0,r=void 0){return O(this,
 kr),new Er(t,r).format(this)}valueOf(){ra("PlainMonthDay")}toPlainDate(t){if(O(this,kr),!it(t))throw new TypeError("argu\
 ment should be an object");let r=g(this,j);return rr(Qn(r,ka(r,ar(r,g(this,oe),"month-day"),_r(r,t,["year"],[],[])),"con\
-strain"),r)}static from(t,r=void 0){return Hm(t,r)}};function fg(e,t){O(e,kr);let r=g(e,oe);return zo(e).isoToDate(r,{[t]:!0})[t]}
+strain"),r)}static from(t,r=void 0){return Wm(t,r)}};function fg(e,t){O(e,kr);let r=g(e,oe);return zo(e).isoToDate(r,{[t]:!0})[t]}
 function ju(e){return jr(e,nd())}jn(Mo,"Temporal.PlainMonthDay");var fy={instant:()=>Kr(nd()),plainDateTimeISO:(e=io())=>Pr(
 ju(nr(e)),"iso8601"),plainDateISO:(e=io())=>rr(ju(nr(e)).isoDate,"iso8601"),plainTimeISO:(e=io())=>$n(ju(nr(e)).time),timeZoneId:()=>io(),
 zonedDateTimeISO:(e=io())=>{let t=nr(e);return Mt(nd(),t,"iso8601")},[Symbol.toStringTag]:"Temporal.Now"};Object.defineProperty(
 fy,Symbol.toStringTag,{value:"Temporal.Now",writable:!1,enumerable:!1,configurable:!0});var jo=class e{constructor(t=0,r=0,n=0,a=0,i=0,o=0){
 let s=t===void 0?0:ce(t),l=r===void 0?0:ce(r),c=n===void 0?0:ce(n),u=a===void 0?0:ce(a),d=i===void 0?0:ce(i),f=o===void 0?
-0:ce(o);Ml(s,l,c,u,d,f),Hg(this,{hour:s,minute:l,second:c,millisecond:u,microsecond:d,nanosecond:f})}get hour(){return O(
+0:ce(o);Ml(s,l,c,u,d,f),Wg(this,{hour:s,minute:l,second:c,millisecond:u,microsecond:d,nanosecond:f})}get hour(){return O(
 this,ct),g(this,at).hour}get minute(){return O(this,ct),g(this,at).minute}get second(){return O(this,ct),g(this,at).second}get millisecond(){
 return O(this,ct),g(this,at).millisecond}get microsecond(){return O(this,ct),g(this,at).microsecond}get nanosecond(){return O(
 this,ct),g(this,at).nanosecond}with(t,r=void 0){if(O(this,ct),!it(t))throw new TypeError("invalid argument");ui(t);let n=Yu(
@@ -1907,7 +1908,7 @@ let r=J(t),n=qo(r),a=Jr(r,"trunc"),i=fr(r,"smallestUnit","time",void 0);if(i==="
 return O(this,ct),zm(g(this,at),"auto")}toLocaleString(t=void 0,r=void 0){return O(this,ct),new Er(t,r).format(this)}valueOf(){
 ra("PlainTime")}static from(t,r=void 0){return Kn(t,r)}static compare(t,r){let n=Kn(t),a=Kn(r);return rd(g(n,at),g(a,at))}};
 jn(jo,"Temporal.PlainTime");var Lo=class{constructor(t,r,n="iso8601",a=1){let i=ce(t),o=ce(r),s=or(n===void 0?"iso8601":
-yt(n)),l=ce(a);Sa(i,o,l),Wg(this,{year:i,month:o,day:l},s)}get year(){return En(this,"year")}get month(){return En(this,
+yt(n)),l=ce(a);Sa(i,o,l),Hg(this,{year:i,month:o,day:l},s)}get year(){return En(this,"year")}get month(){return En(this,
 "month")}get monthCode(){return En(this,"monthCode")}get calendarId(){return O(this,$t),g(this,j)}get era(){return En(this,
 "era")}get eraYear(){return En(this,"eraYear")}get daysInMonth(){return En(this,"daysInMonth")}get daysInYear(){return En(
 this,"daysInYear")}get monthsInYear(){return En(this,"monthsInYear")}get inLeapYear(){return En(this,"inLeapYear")}with(t,r=void 0){
@@ -1915,7 +1916,7 @@ if(O(this,$t),!it(t))throw new TypeError("invalid argument");ui(t);let n=g(this,
 ka(n,a,_r(n,t,["year","month","monthCode"],[],"partial")),ti(xo(n,a,Re(J(r))),n)}add(t,r=void 0){return O(this,$t),ug("a\
 dd",this,t,r)}subtract(t,r=void 0){return O(this,$t),ug("subtract",this,t,r)}until(t,r=void 0){return O(this,$t),ng("unt\
 il",this,t,r)}since(t,r=void 0){return O(this,$t),ng("since",this,t,r)}equals(t){O(this,$t);let r=fo(t);return ln(g(this,
-oe),g(r,oe))===0&&on(g(this,j),g(r,j))}toString(t=void 0){return O(this,$t),Km(this,Wo(J(t)))}toJSON(){return O(this,$t),
+oe),g(r,oe))===0&&on(g(this,j),g(r,j))}toString(t=void 0){return O(this,$t),Km(this,Ho(J(t)))}toJSON(){return O(this,$t),
 Km(this)}toLocaleString(t=void 0,r=void 0){return O(this,$t),new Er(t,r).format(this)}valueOf(){ra("PlainYearMonth")}toPlainDate(t){
 if(O(this,$t),!it(t))throw new TypeError("argument should be an object");let r=g(this,j);return rr(Qn(r,ka(r,ar(r,g(this,
 oe),"year-month"),_r(r,t,["day"],[],[])),"constrain"),r)}static from(t,r=void 0){return fo(t,r)}static compare(t,r){let n=fo(
@@ -1949,7 +1950,7 @@ if(pi(n,o,o===1),i==="nanosecond"&&n===1)return Mt(g(this,ie),g(this,Ne),g(this,
 u;if(i==="day"){let d=c.isoDate,f=hr(d.year,d.month,d.day+1),h=zn(s,d),v=zn(s,f),b=I.default.subtract(v,h);u=Be.fromEpochNsDiff(
 l,h).round(b,a).addToEpochNs(h)}else{let d=ed(c,n,i,a),f=Rn(s,l);u=ml(d.isoDate,d.time,"option",f,s,"compatible","prefer",
 !1)}return Mt(u,s,g(this,j))}equals(t){O(this,be);let r=ho(t),n=g(this,ie),a=g(r,ie);return!!I.default.equal(I.default.BigInt(
-n),I.default.BigInt(a))&&!!zg(g(this,Ne),g(r,Ne))&&on(g(this,j),g(r,j))}toString(t=void 0){O(this,be);let r=J(t),n=Wo(r),
+n),I.default.BigInt(a))&&!!zg(g(this,Ne),g(r,Ne))&&on(g(this,j),g(r,j))}toString(t=void 0){O(this,be);let r=J(t),n=Ho(r),
 a=qo(r),i=function(f){return Cn(f,"offset",["auto","never"],"auto")}(r),o=Jr(r,"trunc"),s=fr(r,"smallestUnit","time",void 0);
 if(s==="hour")throw new RangeError('smallestUnit must be a time unit other than "hour"');let l=function(f){return Cn(f,"\
 timeZoneName",["auto","never","critical"],"auto")}(r),{precision:c,unit:u,increment:d}=Vo(s,a);return Gm(this,c,n,l,i,{unit:u,
@@ -1972,7 +1973,7 @@ return ho(t,r)}static compare(t,r){let n=ho(t),a=ho(r),i=g(n,ie),o=g(a,ie);retur
 I.default.BigInt(o))?-1:I.default.greaterThan(I.default.BigInt(i),I.default.BigInt(o))?1:0}};function en(e){return jr(g(
 e,Ne),g(e,ie))}function zt(e,t){O(e,be);let r=en(e).isoDate;return zo(e).isoToDate(r,{[t]:!0})[t]}function Ja(e,t){return O(
 e,be),en(e).time[t]}jn(Uo,"Temporal.ZonedDateTime");var ze=Object.freeze({__proto__:null,Duration:Do,Instant:Co,Now:fy,PlainDate:No,
-PlainDateTime:Po,PlainMonthDay:Mo,PlainTime:jo,PlainYearMonth:Lo,ZonedDateTime:Uo}),l6=class{toTemporalInstant(){return Kr(
+PlainDateTime:Po,PlainMonthDay:Mo,PlainTime:jo,PlainYearMonth:Lo,ZonedDateTime:Uo}),c6=class{toTemporalInstant(){return Kr(
 Gr(Date.prototype.valueOf.call(this)))}}.prototype.toTemporalInstant,lx=[Co,No,Po,Do,Mo,jo,Lo,Uo];for(let e of lx){let t=Object.
 getOwnPropertyDescriptor(e,"prototype");(t.configurable||t.enumerable||t.writable)&&(t.configurable=!1,t.enumerable=!1,t.
 writable=!1,Object.defineProperty(e,"prototype",t))}var Ur=ae(je(),1);var Le=ae(je(),1),p=ae(je(),1),Ft=ae(je(),1),ht=ae(je(),1);var Sb=ae(gy(),1),Eb=ae(by(),1),xb=ae(Ty(),1),Ab=ae(Sy(),1),_b=ae(xy(),1);var jd=class{add(t,r,n){if(typeof arguments[0]!="string")for(let a in arguments[0])this.add(a,arguments[0][a],arguments[1]);else
@@ -2079,8 +2080,8 @@ n=>typeof n=="function"?`function ${n.name||"unnamed"}()`:typeof n).join(", ");t
 isArray(e)?e:[e];function $x(e){let t=Array.isArray(e[0])?e[0]:e;return _x(t,"createSelector expects all input-selectors\
  to be functions, but received the following types: "),t}function _y(e,t){let r=[],{length:n}=e;for(let a=0;a<n;a++)r.push(
 e[a].apply(null,t));return r}var Rx=(e,t)=>{let{identityFunctionCheck:r,inputStabilityCheck:n}={...Ex,...t};return{identityFunctionCheck:{
-shouldRun:r==="always"||r==="once"&&e,run:kx},inputStabilityCheck:{shouldRun:n==="always"||n==="once"&&e,run:Sx}}};var v6=Symbol();var b6=Object.getPrototypeOf({});var Ix=class{constructor(e){this.value=e}deref(){return this.value}},Ox=typeof WeakRef<"u"?WeakRef:Ix,Cx=0,$y=1;function Bl(){
-return{s:Cx,v:void 0,o:null,p:null}}function Hl(e,t={}){let r=Bl(),{resultEqualityCheck:n}=t,a,i=0;function o(){let s=r,
+shouldRun:r==="always"||r==="once"&&e,run:kx},inputStabilityCheck:{shouldRun:n==="always"||n==="once"&&e,run:Sx}}};var b6=Symbol();var w6=Object.getPrototypeOf({});var Ix=class{constructor(e){this.value=e}deref(){return this.value}},Ox=typeof WeakRef<"u"?WeakRef:Ix,Cx=0,$y=1;function Bl(){
+return{s:Cx,v:void 0,o:null,p:null}}function Wl(e,t={}){let r=Bl(),{resultEqualityCheck:n}=t,a,i=0;function o(){let s=r,
 {length:l}=arguments;for(let d=0,f=l;d<f;d++){let h=arguments[d];if(typeof h=="function"||typeof h=="object"&&h!==null){
 let v=s.o;v===null&&(s.o=v=new WeakMap);let b=v.get(h);b===void 0?(s=Bl(),v.set(h,s)):s=b}else{let v=s.p;v===null&&(s.p=
 v=new Map);let b=v.get(h);b===void 0?(s=Bl(),v.set(h,s)):s=b}}let c=s,u;if(s.s===$y)u=s.v;else if(u=e.apply(null,arguments),
@@ -2088,16 +2089,16 @@ i++,n){let d=a?.deref?.()??a;d!=null&&n(d,u)&&(u=d,i!==0&&i--),a=typeof u=="obje
 u):u}return c.s=$y,c.v=u,u}return o.clearCache=()=>{r=Bl(),o.resetResultsCount()},o.resultsCount=()=>i,o.resetResultsCount=
 ()=>{i=0},o}function Ud(e,...t){let r=typeof e=="function"?{memoize:e,memoizeOptions:t}:e,n=(...a)=>{let i=0,o=0,s,l={},
 c=a.pop();typeof c=="object"&&(l=c,c=a.pop()),xx(c,`createSelector expects an output function after the inputs, but rece\
-ived: [${typeof c}]`);let u={...r,...l},{memoize:d,memoizeOptions:f=[],argsMemoize:h=Hl,argsMemoizeOptions:v=[],devModeChecks:b={}}=u,
+ived: [${typeof c}]`);let u={...r,...l},{memoize:d,memoizeOptions:f=[],argsMemoize:h=Wl,argsMemoizeOptions:v=[],devModeChecks:b={}}=u,
 T=Ay(f),k=Ay(v),S=$x(a),$=d(function(){return i++,c.apply(null,arguments)},...T),N=!0,_=h(function(){o++;let B=_y(S,arguments);
-if(s=$.apply(null,B),process.env.NODE_ENV!=="production"){let{identityFunctionCheck:G,inputStabilityCheck:H}=Rx(N,b);if(G.
-shouldRun&&G.run(c,B,s),H.shouldRun){let he=_y(S,arguments);H.run({inputSelectorResults:B,inputSelectorResultsCopy:he},{
+if(s=$.apply(null,B),process.env.NODE_ENV!=="production"){let{identityFunctionCheck:G,inputStabilityCheck:W}=Rx(N,b);if(G.
+shouldRun&&G.run(c,B,s),W.shouldRun){let he=_y(S,arguments);W.run({inputSelectorResults:B,inputSelectorResultsCopy:he},{
 memoize:d,memoizeOptions:T},arguments)}N&&(N=!1)}return s},...k);return Object.assign(_,{resultFunc:c,memoizedResultFunc:$,
 dependencies:S,dependencyRecomputations:()=>o,resetDependencyRecomputations:()=>{o=0},lastResult:()=>s,recomputations:()=>i,
-resetRecomputations:()=>{i=0},memoize:d,argsMemoize:h})};return Object.assign(n,{withTypes:()=>n}),n}var V=Ud(Hl),Nx=Object.
+resetRecomputations:()=>{i=0},memoize:d,argsMemoize:h})};return Object.assign(n,{withTypes:()=>n}),n}var V=Ud(Wl),Nx=Object.
 assign((e,t=V)=>{Ax(e,`createStructuredSelector expects first argument to be an object where each property is a selector\
 , instead received a ${typeof e}`);let r=Object.keys(e),n=r.map(i=>e[i]);return t(n,(...i)=>i.reduce((o,s,l)=>(o[r[l]]=s,
-o),{}))},{withTypes:()=>Nx});var Xr=ae(je(),1),A0=ae(Ln(),1),_0=ae(Ln(),1);var R0=ae(je(),1),I0=ae(je(),1),C0=ae(Ln(),1);var G0=ae(je(),1),mt=ae(je(),1);var Hs=ae(je(),1),pw=ae(je(),1);var se=ae(je(),1),Ui=ae(je(),1);var Hi=ae(Ln(),1);var Wi=ae(Ln(),1);var Jf=ae(Ln(),1),WD=ae(Yl(),1),Zf=ae(Yl(),1),TT=ae(Ln(),1),qD=ae(Yl(),1);var Jc=ae(je(),1),kt=ae(je(),1),ee=ae(je(),1);var D=ae(je(),1),FT=ae(je(),1);var bc=ae(Gd(),1),HT=ae(Gd(),1),Ge=ae(je(),1),C=ae(je(),1),Pe=e=>({left:e}),lc=Pe,R=e=>({right:e}),P=e=>"left"in e,Ee=e=>"\
+o),{}))},{withTypes:()=>Nx});var Xr=ae(je(),1),A0=ae(Ln(),1),_0=ae(Ln(),1);var R0=ae(je(),1),I0=ae(je(),1),C0=ae(Ln(),1);var G0=ae(je(),1),mt=ae(je(),1);var Ws=ae(je(),1),pw=ae(je(),1);var se=ae(je(),1),Ui=ae(je(),1);var Wi=ae(Ln(),1);var Hi=ae(Ln(),1);var Jf=ae(Ln(),1),HD=ae(Yl(),1),Zf=ae(Yl(),1),TT=ae(Ln(),1),qD=ae(Yl(),1);var Jc=ae(je(),1),kt=ae(je(),1),te=ae(je(),1);var D=ae(je(),1),FT=ae(je(),1);var bc=ae(Gd(),1),WT=ae(Gd(),1),Ge=ae(je(),1),C=ae(je(),1),Pe=e=>({left:e}),lc=Pe,R=e=>({right:e}),P=e=>"left"in e,Ee=e=>"\
 right"in e;var Ke=e=>{if(Ee(e))return e.right;throw typeof e.left=="string"?new Error(e.left):e.left},pp=(e,t)=>Ee(e)?e.right:t;var tA=()=>ze.Now.plainDateISO(),Ut=e=>e instanceof ze.PlainDate,rA=e=>ze.PlainDate.from(e),qv=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/,
 os=e=>typeof e=="string"&&qv.test(e),cc=(e,t)=>typeof e=="string"?/^\d{4}-\d{2}-\d{2}$/.test(e)?ze.PlainDate.from(e).toZonedDateTime(
 {timeZone:t,plainTime:{hour:0}}):qv.test(e)?ze.PlainDateTime.from(e).toZonedDateTime(t):e.includes("[")?ze.ZonedDateTime.
@@ -2135,10 +2136,10 @@ null;return t?new ze.PlainTime(Number(t[1]),Number(t[2])):void 0},mA={mon:1,tue:
 filter(n=>n.length>0);if(t.length===0)return;let r=new Set;for(let n of t){let a=mA[n];if(a===void 0)return;r.add(a)}return r};var vA=(e,t)=>to(e)?e(t):e,ps=()=>!0,bA=e=>e instanceof Error,wA=e=>bA(e)?e.message:String(e),TA=e=>e===void 0?[]:Array.
 isArray(e)?e:[e];var na=(e,t)=>e===t?0:e===void 0?1:t===void 0?-1:Ut(e)&&Ut(t)?ze.PlainDate.compare(e,t):typeof e=="number"&&typeof t=="n\
 umber"?e-t:typeof e=="string"&&typeof t=="string"?e.localeCompare(t):String(e).localeCompare(String(t));var Yv={};var le=e=>ot.union([e,ot.undefined]),Ce=le(ot.boolean),F=le(ot.string),wr=le(ot.number),Un=ot.record(ot.string,ot.unknown),
-kA=ot.array(Un),SA=ot.record(ot.string,ot.string),P6=ot.record(ot.string,ot.boolean);var EA=Ue.intersection([Ue.type({version:Ue.number,verticalId:Ue.string,answers:Un,derived:Ue.type({entities:Ue.array(Ue.string),
+kA=ot.array(Un),SA=ot.record(ot.string,ot.string),D6=ot.record(ot.string,ot.boolean);var EA=Ue.intersection([Ue.type({version:Ue.number,verticalId:Ue.string,answers:Un,derived:Ue.type({entities:Ue.array(Ue.string),
 features:Ue.array(Ue.string)})}),Ue.partial({notes:Ue.string})]),xA=Ue.keyof({clone:null,orgGen:null,orgGenHighRisk:null}),
 AA=Ue.type({id:Ue.string,label:Ue.string,weight:Ue.number,triggered:Ue.boolean}),_A=Ue.type({score:Ue.number,factors:Ue.array(
-AA),strategy:xA}),D6=Ue.intersection([EA,Ue.type({risk:_A})]);var $A=function(e,t,r){if(r||arguments.length===2)for(var n=0,a=t.length,i;n<a;n++)(i||!(n in t))&&(i||(i=Array.prototype.
+AA),strategy:xA}),M6=Ue.intersection([EA,Ue.type({risk:_A})]);var $A=function(e,t,r){if(r||arguments.length===2)for(var n=0,a=t.length,i;n<a;n++)(i||!(n in t))&&(i||(i=Array.prototype.
 slice.call(t,0,n)),i[n]=t[n]);return e.concat(i||Array.prototype.slice.call(t))};function RA(e){return e}function Kv(e,t,r,n,a,i,o,s,l){
 switch(arguments.length){case 1:return e;case 2:return t(e);case 3:return r(t(e));case 4:return n(r(t(e)));case 5:return a(
 n(r(t(e))));case 6:return i(a(n(r(t(e)))));case 7:return o(i(a(n(r(t(e))))));case 8:return s(o(i(a(n(r(t(e)))))));case 9:
@@ -2148,10 +2149,10 @@ return r(arguments)?t.apply(this,n):function(a){return t.apply(void 0,$A([a],n,!
 eft"},OA=function(e){return e._tag==="Right"};var CA=function(e){return{_tag:"Right",right:e}};function Gv(e){return function(t,r){return e.map(t,function(){return r})}}
 function NA(e){var t=Gv(e);return function(r){return t(r,void 0)}}function PA(e){return function(t,r){return e.chain(t,function(n){
 return e.map(r(n),function(){return n})})}}var Jv=CA,DA=jp(2,function(e,t){return uc(e)?e:t(e.right)}),Zv=function(e,t){return Kv(e,jA(t))},MA=function(e,t){return Kv(
-e,UA(t))},Lp="Either",jA=function(e){return function(t){return uc(t)?t:Jv(e(t.right))}},Xv={URI:Lp,map:Zv},M6=jp(2,Gv(Xv)),
-j6=NA(Xv),LA=function(e){return function(t){return uc(t)?t:uc(e)?e:Jv(t.right(e.right))}},UA=LA,FA={URI:Lp,map:Zv,ap:MA,
-chain:DA},BA={URI:Lp,fromEither:RA},uc=IA,HA=OA;var L6=jp(2,PA(FA)),U6={fromEither:BA.fromEither},dn=e=>Ft.union([e,Ft.array(e)]),_e=e=>{let t=r=>typeof r=="string";return new Ft.Type(
-`lax(${e.name})`,t,(r,n)=>t(r)?Ft.success(r):Ft.failure(r,n),Ft.identity)};function mp(e){return e.length===0?"":e[0].context.map(r=>r.key).filter(Boolean).join(".")}function WA(e){if(e.length===
+e,UA(t))},Lp="Either",jA=function(e){return function(t){return uc(t)?t:Jv(e(t.right))}},Xv={URI:Lp,map:Zv},j6=jp(2,Gv(Xv)),
+L6=NA(Xv),LA=function(e){return function(t){return uc(t)?t:uc(e)?e:Jv(t.right(e.right))}},UA=LA,FA={URI:Lp,map:Zv,ap:MA,
+chain:DA},BA={URI:Lp,fromEither:RA},uc=IA,WA=OA;var U6=jp(2,PA(FA)),F6={fromEither:BA.fromEither},dn=e=>Ft.union([e,Ft.array(e)]),_e=e=>{let t=r=>typeof r=="string";return new Ft.Type(
+`lax(${e.name})`,t,(r,n)=>t(r)?Ft.success(r):Ft.failure(r,n),Ft.identity)};function mp(e){return e.length===0?"":e[0].context.map(r=>r.key).filter(Boolean).join(".")}function HA(e){if(e.length===
 0)return"No errors";if(e.length===1){let a=e[0],i=mp(e);return`Invalid value${i?` at ${i}`:""}: ${a.message||a.value}`}let t={};
 e.forEach(a=>{let i=mp([a]);t[i]||(t[i]=[]),t[i].push(a)});let r=Object.keys(t).length,n=e.length;return`${n} validation\
  error${n>1?"s":""} in ${r} location${r>1?"s":""}`}var qA=ht.type({type:ht.literal("static"),name:ht.string,value:ht.unknown}),VA=ht.type({type:ht.literal("dynamic"),name:ht.string,
@@ -2168,52 +2169,52 @@ wercase")])),XA=_e(p.union([p.literal("image"),p.literal("file"),p.literal("vide
 [p.literal("date"),p.literal("datetime"),p.literal("time")])),QA=_e(p.union([p.literal("single"),p.literal("multiple")])),
 Bp=_e(p.union([p.literal("select"),p.literal("radio"),p.literal("combobox")])),ab=_e(p.union([p.literal("global"),p.literal(
 "user"),p.literal("variant"),p.literal("group"),p.literal("all"),p.literal("inbox")])),ib=_e(p.union([p.literal("light"),
-p.literal("dark"),p.literal("auto")])),Hp=_e(p.union([p.literal("setUserProfile"),p.literal("triggerWorldcupSync"),p.literal(
+p.literal("dark"),p.literal("auto")])),Wp=_e(p.union([p.literal("setUserProfile"),p.literal("triggerWorldcupSync"),p.literal(
 "socialFollow"),p.literal("socialUnfollow"),p.literal("socialLike"),p.literal("socialUnlike"),p.literal("kickFromHome"),
-p.literal("postWish"),p.literal("updateMyWish"),p.literal("answerReportQuestion")])),e_=_e(p.union([p.literal("contained"),
-p.literal("outlined"),p.literal("text"),p.literal("menu"),p.literal("pill")])),t_=_e(p.union([p.literal("musicgen"),p.literal(
-"minimax-music-2.5")])),r_=_e(p.literal("gpt-4o-transcribe")),n_=_e(p.union([p.literal("flux-schnell"),p.literal("nano-b\
-anana-2")])),kc=_e(p.union([p.literal("claude-haiku-5-5"),p.literal("claude-haiku-4-5"),p.literal("claude-sonnet-5")])),
-a_=_e(p.union([p.literal("none"),p.literal("menu"),p.literal("tabs")])),i_=_e(p.union([p.literal("onWrite"),p.literal("o\
-nTimer")])),o_=_e(p.union([p.literal("repeat"),p.literal("once"),p.literal("grid")])),ob=_e(p.union([p.literal("tiles"),
-p.literal("bar"),p.literal("audioOnly"),p.literal("minimal")])),Wp=_e(p.union([p.literal("video"),p.literal("audio")])),
-s_=_e(p.union([p.literal("anyone"),p.literal("admins")])),l_=_e(p.literal("Person")),sb=_e(p.union([p.literal("variable"),
-p.literal("text"),p.literal("number"),p.literal("boolean"),p.literal("temporal"),p.literal("parentRef"),p.literal("image"),
-p.literal("imageUpload")])),F6=_e(p.union([p.literal("id"),p.literal("type"),p.literal("_scope"),p.literal("createdAt"),
-p.literal("updatedAt"),p.literal("createdBy"),p.literal("updatedBy"),p.literal("createdByUid"),p.literal("updatedByUid"),
-p.literal("isDeleted"),p.literal("_parent")])),c_=_e(p.union([p.literal("tabGroup"),p.literal("tab"),p.literal("folder")])),
-u_=_e(p.union([p.literal("aiQuery"),p.literal("aiChat"),p.literal("fetchData"),p.literal("imageGeneration"),p.literal("a\
-udioGeneration"),p.literal("transcribe"),p.literal("publishData"),p.literal("script")])),d_=p.partial({field:p.string,direction:p.union(
-[p.literal("asc"),p.literal("desc")])}),p_=p.partial({startField:p.string,endField:p.string,axis:p.string,mode:o_,slots:p.string}),
-lb=p.partial({label:p.string,onPublishType:p.string,enabled:p.boolean,titleTemplate:p.string,bodyTemplate:p.string,clickPath:p.string,
-onCreate:p.boolean,onUpdate:p.boolean,onDelete:p.boolean,condition:p.string}),cb=p.partial({label:p.string,enabled:p.boolean,
-trigger:i_,watchType:p.string,onDelete:p.boolean,targetType:p.string,targetId:p.string,condition:p.string,next:p.string,
-rejectionReason:p.string,notifyTurnUidField:p.string,notifyTitleTemplate:p.string,notifyBodyTemplate:p.string,notifyClickPath:p.string,
-notifyTo:p.string,notifyTitle:p.string,notifyBody:p.string,notifyKey:p.string,notifyClickVariant:p.string,smsTo:p.string,
-smsBody:p.string,smsPrivateType:p.string,smsReadUids:p.string,dueAt:p.string,nextPrivate:p.string,privateType:p.string,privateReadUids:p.string,
-endOfLife:p.boolean,archive:p.boolean,archiveType:p.string,archiveData:p.string,archiveId:p.string,perpetual:p.boolean,seed:p.string}),
-ub=p.partial({label:p.string,enabled:p.boolean,watchType:p.string,moveType:p.string,isBotTurn:p.string,privateType:p.string,
-privateKey:p.string,privateReady:p.string,state:p.string,questions:p.string,moveId:p.string,move:p.string,fallbackMove:p.string,
-delayMs:p.union([p.number,p.string]),minDelayMs:p.union([p.number,p.string]),maxDecisions:p.number,maxDailyDecisions:p.number,
-journal:p.boolean}),f_=p.partial({functionName:p.string,args:p.string}),db=p.partial({dataType:p.string,scope:ab,groupKey:p.string}),
-qp=p.partial({maxColumns:p.number,columnBreaks:p.array(p.number),axis:JA,mode:GA,minColumnWidth:p.number,columnWeights:p.array(
-p.number),cols:p.union([p.number,p.string]),rows:p.union([p.number,p.string]),rowHeight:p.number}),Vp=p.partial({x:p.union(
-[p.number,p.string]),y:p.union([p.number,p.string]),w:p.union([p.number,p.string]),h:p.union([p.number,p.string])}),zp=p.partial(
-{marginBottom:p.number,justifySelf:p.union([p.literal("left"),p.literal("center"),p.literal("right")]),overlay:p.union([
-p.literal("topLeft"),p.literal("topRight"),p.literal("bottomLeft"),p.literal("bottomRight")]),overlayInset:p.number,overlayWidth:p.number,
-maxWidth:p.number}),h_=p.partial({width:p.number,height:p.number}),ys=p.partial({bg:p.string,surface:p.string,accent:p.string,
-text:p.string,mutedText:p.string,border:p.string}),pb=p.type({style:a_}),Yp=p.intersection([h_,p.partial({format:ZA})]),
-Kp=p.type({expression:p.string,errorMessage:p.string}),m_=p.intersection([p.type({id:p.string,label:p.string}),p.partial(
-{group:p.string})]),fb=p.union([p.string,m_]),hb=p.intersection([p.type({allowedChildTypes:p.array(p.string)}),p.partial(
-{icon:p.string,color:p.string,category:p.string,label:p.string,labelField:p.string,detail:p.string,badge:p.string,badgeColor:p.string,
-lockedFields:p.union([p.string,p.array(p.string)]),canEdit:p.union([p.boolean,p.string]),edit:KA,editScript:p.string})]),
-Sc=p.intersection([p.type({type:p.string}),p.partial({id:p.string})]),g_=p.union([nb,p.undefined]),y_=p.type({x:p.number,
-y:p.number}),v_=p.type({rotation:p.number,zoom:p.number,pan:y_}),mb=p.intersection([p.type({name:p.string}),p.partial({url:p.string,
-ext:p.string,aiPrompt:p.string,previewUrl:p.string,editState:v_,takenAt:p.string})]),b_=p.intersection([p.type({name:p.string}),
-p.partial({url:p.string,ext:p.string,previewUrl:p.string,takenAt:p.string})]),w_=p.union([mb,p.array(b_)]),T_=p.intersection(
-[p.type({title:p.string}),p.partial({body:p.string,ok:p.string,cancel:p.string,destructive:p.boolean,info:p.boolean})]),
-gb=p.partial({params:p.array(p.string),script:p.string,confirm:T_}),k_=p.partial({type:p.string,idField:p.string}),yb=p.partial(
-{name:p.string,type:p.string,isList:p.boolean,multiline:p.boolean,variant:p.string,compute:p.string,isTransient:p.boolean,
+p.literal("postWish"),p.literal("updateMyWish"),p.literal("answerReportQuestion"),p.literal("answerWishInvite")])),e_=_e(
+p.union([p.literal("contained"),p.literal("outlined"),p.literal("text"),p.literal("menu"),p.literal("pill")])),t_=_e(p.union(
+[p.literal("musicgen"),p.literal("minimax-music-2.5")])),r_=_e(p.literal("gpt-4o-transcribe")),n_=_e(p.union([p.literal(
+"flux-schnell"),p.literal("nano-banana-2")])),kc=_e(p.union([p.literal("claude-haiku-5-5"),p.literal("claude-haiku-4-5"),
+p.literal("claude-sonnet-5")])),a_=_e(p.union([p.literal("none"),p.literal("menu"),p.literal("tabs")])),i_=_e(p.union([p.literal(
+"onWrite"),p.literal("onTimer")])),o_=_e(p.union([p.literal("repeat"),p.literal("once"),p.literal("grid")])),ob=_e(p.union(
+[p.literal("tiles"),p.literal("bar"),p.literal("audioOnly"),p.literal("minimal")])),Hp=_e(p.union([p.literal("video"),p.literal(
+"audio")])),s_=_e(p.union([p.literal("anyone"),p.literal("admins")])),l_=_e(p.literal("Person")),sb=_e(p.union([p.literal(
+"variable"),p.literal("text"),p.literal("number"),p.literal("boolean"),p.literal("temporal"),p.literal("parentRef"),p.literal(
+"image"),p.literal("imageUpload")])),B6=_e(p.union([p.literal("id"),p.literal("type"),p.literal("_scope"),p.literal("cre\
+atedAt"),p.literal("updatedAt"),p.literal("createdBy"),p.literal("updatedBy"),p.literal("createdByUid"),p.literal("updat\
+edByUid"),p.literal("isDeleted"),p.literal("_parent")])),c_=_e(p.union([p.literal("tabGroup"),p.literal("tab"),p.literal(
+"folder")])),u_=_e(p.union([p.literal("aiQuery"),p.literal("aiChat"),p.literal("fetchData"),p.literal("imageGeneration"),
+p.literal("audioGeneration"),p.literal("transcribe"),p.literal("publishData"),p.literal("script")])),d_=p.partial({field:p.string,
+direction:p.union([p.literal("asc"),p.literal("desc")])}),p_=p.partial({startField:p.string,endField:p.string,axis:p.string,
+mode:o_,slots:p.string}),lb=p.partial({label:p.string,onPublishType:p.string,enabled:p.boolean,titleTemplate:p.string,bodyTemplate:p.string,
+clickPath:p.string,onCreate:p.boolean,onUpdate:p.boolean,onDelete:p.boolean,condition:p.string}),cb=p.partial({label:p.string,
+enabled:p.boolean,trigger:i_,watchType:p.string,onDelete:p.boolean,targetType:p.string,targetId:p.string,condition:p.string,
+next:p.string,rejectionReason:p.string,notifyTurnUidField:p.string,notifyTitleTemplate:p.string,notifyBodyTemplate:p.string,
+notifyClickPath:p.string,notifyTo:p.string,notifyTitle:p.string,notifyBody:p.string,notifyKey:p.string,notifyClickVariant:p.string,
+smsTo:p.string,smsBody:p.string,smsPrivateType:p.string,smsReadUids:p.string,dueAt:p.string,nextPrivate:p.string,privateType:p.string,
+privateReadUids:p.string,endOfLife:p.boolean,archive:p.boolean,archiveType:p.string,archiveData:p.string,archiveId:p.string,
+perpetual:p.boolean,seed:p.string}),ub=p.partial({label:p.string,enabled:p.boolean,watchType:p.string,moveType:p.string,
+isBotTurn:p.string,privateType:p.string,privateKey:p.string,privateReady:p.string,state:p.string,questions:p.string,moveId:p.string,
+move:p.string,fallbackMove:p.string,delayMs:p.union([p.number,p.string]),minDelayMs:p.union([p.number,p.string]),maxDecisions:p.number,
+maxDailyDecisions:p.number,journal:p.boolean}),f_=p.partial({functionName:p.string,args:p.string}),db=p.partial({dataType:p.string,
+scope:ab,groupKey:p.string}),qp=p.partial({maxColumns:p.number,columnBreaks:p.array(p.number),axis:JA,mode:GA,minColumnWidth:p.number,
+columnWeights:p.array(p.number),cols:p.union([p.number,p.string]),rows:p.union([p.number,p.string]),rowHeight:p.number}),
+Vp=p.partial({x:p.union([p.number,p.string]),y:p.union([p.number,p.string]),w:p.union([p.number,p.string]),h:p.union([p.number,
+p.string])}),zp=p.partial({marginBottom:p.number,justifySelf:p.union([p.literal("left"),p.literal("center"),p.literal("r\
+ight")]),overlay:p.union([p.literal("topLeft"),p.literal("topRight"),p.literal("bottomLeft"),p.literal("bottomRight")]),
+overlayInset:p.number,overlayWidth:p.number,maxWidth:p.number}),h_=p.partial({width:p.number,height:p.number}),ys=p.partial(
+{bg:p.string,surface:p.string,accent:p.string,text:p.string,mutedText:p.string,border:p.string}),pb=p.type({style:a_}),Yp=p.intersection(
+[h_,p.partial({format:ZA})]),Kp=p.type({expression:p.string,errorMessage:p.string}),m_=p.intersection([p.type({id:p.string,
+label:p.string}),p.partial({group:p.string})]),fb=p.union([p.string,m_]),hb=p.intersection([p.type({allowedChildTypes:p.array(
+p.string)}),p.partial({icon:p.string,color:p.string,category:p.string,label:p.string,labelField:p.string,detail:p.string,
+badge:p.string,badgeColor:p.string,lockedFields:p.union([p.string,p.array(p.string)]),canEdit:p.union([p.boolean,p.string]),
+edit:KA,editScript:p.string})]),Sc=p.intersection([p.type({type:p.string}),p.partial({id:p.string})]),g_=p.union([nb,p.undefined]),
+y_=p.type({x:p.number,y:p.number}),v_=p.type({rotation:p.number,zoom:p.number,pan:y_}),mb=p.intersection([p.type({name:p.string}),
+p.partial({url:p.string,ext:p.string,aiPrompt:p.string,previewUrl:p.string,editState:v_,takenAt:p.string})]),b_=p.intersection(
+[p.type({name:p.string}),p.partial({url:p.string,ext:p.string,previewUrl:p.string,takenAt:p.string})]),w_=p.union([mb,p.array(
+b_)]),T_=p.intersection([p.type({title:p.string}),p.partial({body:p.string,ok:p.string,cancel:p.string,destructive:p.boolean,
+info:p.boolean})]),gb=p.partial({params:p.array(p.string),script:p.string,confirm:T_}),k_=p.partial({type:p.string,idField:p.string}),
+yb=p.partial({name:p.string,type:p.string,isList:p.boolean,multiline:p.boolean,variant:p.string,compute:p.string,isTransient:p.boolean,
 description:p.string,fileNameFormula:p.string,aiEnabled:p.boolean,aiSystemPromptFormula:p.string,searchFormula:p.string}),
 S_=p.intersection([p.type({name:p.string,fields:p.array(yb)}),p.partial({icon:p.string,parent:k_,writeAccess:s_,keepDeleted:p.boolean,
 wellKnown:l_})]),vb=p.intersection([p.type({id:p.string,version:p.number,hash:p.string}),p.partial({omitted:p.array(p.string)})]),
@@ -2227,13 +2228,13 @@ botActors:dn(ub),canAdd:p.union([p.boolean,p.string]),canEdit:p.union([p.boolean
 p.boolean,p.string]),collapsible:p.union([p.boolean,p.string]),color:p.string,compute:p.unknown,containerStyle:zp,contentMaxWidth:p.number,
 customCss:p.string,data:Oi,deepHelp:p.string,displayMode:ob,displayName:p.string,durationSec:p.union([p.number,p.string]),
 examples:p.array(p.string),feature:bb,fetchUrl:p.string,fieldType:p.union([sb,p.string]),finishLabel:p.string,focusIdentity:p.string,
-format:p.union([Fp,p.string]),formConfig:db,functionName:Hp,headerLogo:p.string,help:p.string,hidden:p.union([p.boolean,
+format:p.union([Fp,p.string]),formConfig:db,functionName:Wp,headerLogo:p.string,help:p.string,hidden:p.union([p.boolean,
 p.string]),hideHeader:p.union([p.boolean,p.string]),hideNav:p.union([p.boolean,p.string]),hideTopBar:p.union([p.boolean,
 p.string]),htmlTemplate:p.string,icon:p.string,identity:p.string,idiom:p.union([Bp,p.string]),idleDescription:p.string,idleTitle:p.string,
 imageOutputOptions:Yp,imageSource:p.string,inputPlaceholder:p.string,isDerived:p.boolean,isOwnScope:p.boolean,isRecord:p.boolean,
 isRepeating:p.boolean,isTransient:p.boolean,itemLabel:p.string,iterationLabel:p.string,label:p.string,language:p.string,
 layout:qp,library:vb,lyrics:p.string,max:p.union([p.number,p.string]),maxLength:p.union([p.number,p.string]),maxSizeMb:p.union(
-[p.number,p.string]),maxTiles:p.union([p.number,p.string]),maxUserTurns:p.number,mediaMode:Wp,min:p.union([p.number,p.string]),
+[p.number,p.string]),maxTiles:p.union([p.number,p.string]),maxUserTurns:p.number,mediaMode:Hp,min:p.union([p.number,p.string]),
 mockAudioUrl:p.string,mockEnabled:p.boolean,mockImageUrl:p.string,mockReplies:p.string,mockResultCount:p.number,mockResults:p.string,
 mockTranscript:p.string,model:p.union([kc,p.string]),multiple:p.boolean,navigation:pb,nextLabel:p.string,noCreditsDescription:p.string,
 noCreditsTitle:p.string,nodeTypes:p.record(p.string,hb),notifications:dn(lb),nounLabel:p.string,onSuccessNavigate:p.string,
@@ -2247,7 +2248,7 @@ showHeader:p.union([p.boolean,p.string]),showSearch:p.boolean,signInFirst:p.stri
 speechLang:p.string,stateKey:p.string,steeringChips:p.string,step:p.union([p.number,p.string]),submitObjectType:p.string,
 successMessage:p.string,summary:p.string,syncBar:Qv,textTransform:Up,theme:ib,themeColors:ys,themeColorsDark:ys,transitions:dn(
 cb),typeDescription:p.string,userAvatarUid:p.string,validation:dn(Kp),value:p.unknown,variant:p.string,voiceInput:p.boolean})]),
-B6=Le.type({verticalId:Le.string,title:Le.string,entities:Le.array(Le.string),seedSlots:Le.array(Le.string),labels:Le.array(
+W6=Le.type({verticalId:Le.string,title:Le.string,entities:Le.array(Le.string),seedSlots:Le.array(Le.string),labels:Le.array(
 Le.string)}),__=Le.keyof({light:null,dark:null,auto:null}),$_=Le.partial({labels:Le.record(Le.string,Le.string),theme:Le.partial(
 {preset:__,colors:ys}),entityRenames:Le.record(Le.string,Le.string),seedSlots:Le.array(Le.string)}),H6=Le.intersection([
 Le.type({appName:Le.string}),$_]),Gp={dataSourceType:["embedded","storage","realtime","callable"],featureSlotKind:["list",
@@ -2258,15 +2259,15 @@ fileVariant:["image","file","video","audio"],numberVariant:["integer","slider","
 "date","datetime","time"],pickerVariant:["single","multiple"],pickerIdiom:["select","radio","combobox"],dataScope:["glob\
 al","user","variant","group","all","inbox"],themePreset:["light","dark","auto"],callableButtonFunction:["setUserProfile",
 "triggerWorldcupSync","socialFollow","socialUnfollow","socialLike","socialUnlike","kickFromHome","postWish","updateMyWis\
-h","answerReportQuestion"],callableButtonVariant:["contained","outlined","text","menu","pill"],audioGenerationModel:["mu\
-sicgen","minimax-music-2.5"],transcribeModel:["gpt-4o-transcribe"],imageGenerationModel:["flux-schnell","nano-banana-2"],
-textGenerationModel:["claude-haiku-5-5","claude-haiku-4-5","claude-sonnet-5"],navigationStyle:["none","menu","tabs"],transitionTrigger:[
-"onWrite","onTimer"],spanMode:["repeat","once","grid"],videoDisplayMode:["tiles","bar","audioOnly","minimal"],mediaMode:[
-"video","audio"],objectTypeWriteAccess:["anyone","admins"],wellKnownType:["Person"],fieldTypeBuiltin:["variable","text",
-"number","boolean","temporal","parentRef","image","imageUpload"],recordMetaField:["id","type","_scope","createdAt","upda\
-tedAt","createdBy","updatedBy","createdByUid","updatedByUid","isDeleted","_parent"]};var wb=new Set(Gp.fieldTypeBuiltin),R_=e=>wb.has(e),W6=Gp.fieldTypeBuiltin.filter(R_);var I_=e=>{if(typeof e!="string")return[];let t=[];for(let r of e.split(",")){let n=r.trim();if(!n)continue;let a=n.indexOf(
+h","answerReportQuestion","answerWishInvite"],callableButtonVariant:["contained","outlined","text","menu","pill"],audioGenerationModel:[
+"musicgen","minimax-music-2.5"],transcribeModel:["gpt-4o-transcribe"],imageGenerationModel:["flux-schnell","nano-banana-\
+2"],textGenerationModel:["claude-haiku-5-5","claude-haiku-4-5","claude-sonnet-5"],navigationStyle:["none","menu","tabs"],
+transitionTrigger:["onWrite","onTimer"],spanMode:["repeat","once","grid"],videoDisplayMode:["tiles","bar","audioOnly","m\
+inimal"],mediaMode:["video","audio"],objectTypeWriteAccess:["anyone","admins"],wellKnownType:["Person"],fieldTypeBuiltin:[
+"variable","text","number","boolean","temporal","parentRef","image","imageUpload"],recordMetaField:["id","type","_scope",
+"createdAt","updatedAt","createdBy","updatedBy","createdByUid","updatedByUid","isDeleted","_parent"]};var wb=new Set(Gp.fieldTypeBuiltin),R_=e=>wb.has(e),q6=Gp.fieldTypeBuiltin.filter(R_);var I_=e=>{if(typeof e!="string")return[];let t=[];for(let r of e.split(",")){let n=r.trim();if(!n)continue;let a=n.indexOf(
 ":");if(a===-1){t.push({name:n});continue}let i=n.slice(0,a).trim(),o=n.slice(a+1).trim();i&&t.push(o?{name:i,type:o}:{name:i})}
-return t},Ky=e=>I_(e).map(t=>t.name),O_="__interp";var Ec="app",Ci="appNode",vr="tree",vs="screen",xc="form",$s="flow",Wr="flowStep",Ac="repeat",_c="callableButton";var oa="content",Rs="textInput",Is="numberInput",Ni="variable",la="function",ca="const",Os="booleanInput",Cs="temporalIn\
+return t},Ky=e=>I_(e).map(t=>t.name),O_="__interp";var Ec="app",Ci="appNode",vr="tree",vs="screen",xc="form",$s="flow",Hr="flowStep",Ac="repeat",_c="callableButton";var oa="content",Rs="textInput",Is="numberInput",Ni="variable",la="function",ca="const",Os="booleanInput",Cs="temporalIn\
 put",Ns="selectInput",Pi="fileInput",Jp="pluginLeaf",Zp="mediaRoom",C_="videoRoom",Ps="subsection",N_=["app","appNode","\
 booleanInput","callableButton","const","content","fileInput","flow","flowStep","form","function","mediaRoom","numberInpu\
 t","pluginLeaf","repeat","screen","selectInput","subsection","temporalInput","textInput","tree","variable"],P_=["appNode\
@@ -2289,17 +2290,17 @@ action or a flow `script` step that calls `publishData({type, data: {...}})` wit
 submitObjectType:{since:"2026-10",use:"a declared action or a flow `script` step that calls `publishData({type, data: {.\
 ..}})` with the inputs named explicitly"}}},L_={objectTypeField:{isList:{since:"2026-10",use:'`type: "list<T>"`'},multiline:{
 since:"2026-10",use:'`variant: "multiline"` on a text field'}}},Tb={list:"subsection",videoRoom:"mediaRoom"},U_=e=>{var t;
-return(t=Tb[e])!=null?t:e};var kb=e=>{var t;return(t=Xp[e])!=null?t:{type:e}};var q6=Object.fromEntries(Object.entries(Xp).map(([e,t])=>[`${t.type}:${t.variant}`,e]));var Gy="MatchExpression",Jy="MatchArm",gp="->",Zy=123,Xy=125,F_=44,B_=e=>e>=48&&e<=57||e>=65&&e<=90||e>=97&&e<=122||e===
-36||e===95||e>=128,yi=e=>e.code,Zd=e=>typeof e=="object"&&e!==null&&typeof e.type=="string",H_=(e,t)=>{if(Zd(t)&&t.type===
+return(t=Tb[e])!=null?t:e};var kb=e=>{var t;return(t=Xp[e])!=null?t:{type:e}};var V6=Object.fromEntries(Object.entries(Xp).map(([e,t])=>[`${t.type}:${t.variant}`,e]));var Gy="MatchExpression",Jy="MatchArm",gp="->",Zy=123,Xy=125,F_=44,B_=e=>e>=48&&e<=57||e>=65&&e<=90||e>=97&&e<=122||e===
+36||e===95||e>=128,yi=e=>e.code,Zd=e=>typeof e=="object"&&e!==null&&typeof e.type=="string",W_=(e,t)=>{if(Zd(t)&&t.type===
 "ConditionalExpression"){let r=t.test;if(Zd(r)&&r.type==="BinaryExpression"&&r.operator===gp)return{type:Jy,test:r.left,
 consequent:{type:"ConditionalExpression",test:r.right,consequent:t.consequent,alternate:t.alternate}}}return Zd(t)&&t.type===
 "BinaryExpression"&&t.operator===gp?{type:Jy,test:t.left,consequent:t.right}:e.throwError("Expected `condition -> expres\
-sion` in match block")},W_={name:"orgigglyMatch",init(e){e.addBinaryOp(gp,.5),e.hooks.add("gobble-token",function(r){if(this.
+sion` in match block")},H_={name:"orgigglyMatch",init(e){e.addBinaryOp(gp,.5),e.hooks.add("gobble-token",function(r){if(this.
 gobbleSpaces(),!this.expr.startsWith("match",this.index))return;let n=this.index+5;if(n<this.expr.length&&B_(this.expr.charCodeAt(
 n)))return;let a=this.index;this.index=n,this.gobbleSpaces();let i;if(yi(this)!==Zy){let s=!1;try{s=this.gobbleExpression()}catch{
 s=!1}if(this.gobbleSpaces(),!s||yi(this)!==Zy){this.index=a;return}i=s}this.index++;let o=[];for(;;){if(this.gobbleSpaces(),
 yi(this)===Xy){this.index++;break}Number.isNaN(yi(this))&&this.throwError("Unclosed match block \u2014 expected `}`");let s=this.
-gobbleExpression();if(s||this.throwError("Expected `condition -> expression` in match block"),o.push(H_(this,s)),this.gobbleSpaces(),
+gobbleExpression();if(s||this.throwError("Expected `condition -> expression` in match block"),o.push(W_(this,s)),this.gobbleSpaces(),
 yi(this)===F_){this.index++;continue}if(yi(this)===Xy){this.index++;break}this.throwError("Expected `,` or `}` after mat\
 ch arm")}o.length===0&&this.throwError("A match block needs at least one arm"),r.node=i?{type:Gy,scrutinee:i,arms:o}:{type:Gy,
 arms:o}})}},Qy="LetExpression",ev=61,q_=62,$b=e=>e>=65&&e<=90||e>=97&&e<=122||e===36||e===95||e>=128,tv=e=>$b(e)||e>=48&&
@@ -2332,7 +2333,7 @@ de._orgigglyRegexPluginRegistered=!0),de._orgigglySpreadPluginRegistered||(de.pl
 (de.addUnaryOp("@"),de._orgigglyAtUnaryRegistered=!0),de._orgigglysemicolonRegistered||(de.addBinaryOp(";",1),de._orgigglysemicolonRegistered=
 !0),de._orgigglyAssignmentRegistered||(de.addBinaryOp("=",2,!0),de._orgigglyAssignmentRegistered=!0),de._orgigglyNullishCoalescingRegistered||
 (de.addBinaryOp("??",1),de._orgigglyNullishCoalescingRegistered=!0),de._orgigglyMatchPluginRegistered||(de.plugins.register(
-W_),de._orgigglyMatchPluginRegistered=!0),de._orgigglyLetPluginRegistered||(de.plugins.register(Y_),de._orgigglyLetPluginRegistered=
+H_),de._orgigglyMatchPluginRegistered=!0),de._orgigglyLetPluginRegistered||(de.plugins.register(Y_),de._orgigglyLetPluginRegistered=
 !0),de._orgigglyAssignPluginRegistered||(de.plugins.register(G_),de._orgigglyAssignPluginRegistered=!0)};J_();var pc=e=>e.
 type==="Literal",Ai=e=>e.type==="BinaryExpression",$c=e=>e.type==="CallExpression",$r=e=>e.type==="Identifier",ws=e=>e.type===
 "MemberExpression",Rb=e=>e.type==="ThisExpression",Ib=e=>e.type==="UnaryExpression",ef=e=>e.type==="ConditionalExpressio\
@@ -2367,24 +2368,24 @@ e;var Lb=e=>!e.startsWith(Da)&&e.includes("${"),rf=e=>{if(!Lb(e))return e;let t=
 '"')n(s);else if(s==="`")t+=e[r++],i(!0);else if(s==="{"&&o++,s==="}"&&o--,t+=e[r++],o===0)return}},i=o=>{for(;r<e.length;){
 let s=e[r];if(s==="\\")t+=e[r++],r<e.length&&(t+=e[r++]);else if(s==="`"){if(o){t+=e[r++];return}t+="\\`",r++}else s==="\
 $"&&e[r+1]==="{"?(t+="${",r+=2,a()):t+=e[r++]}};return i(!1),t};var i$=ye.union([ye.literal(Rs),ye.literal(Os),ye.literal(Is),ye.literal(Cs),ye.literal(Ns),ye.literal(Pi),ye.literal(Jp),
-ye.literal(xc),ye.literal($s),ye.literal(Wr),ye.literal(Ac),ye.literal(_c),ye.literal(Ec),ye.literal(Ci),ye.literal(vs),
+ye.literal(xc),ye.literal($s),ye.literal(Hr),ye.literal(Ac),ye.literal(_c),ye.literal(Ec),ye.literal(Ci),ye.literal(vs),
 ye.literal(vr),ye.literal(Ni),ye.literal(la),ye.literal(ca),ye.literal(oa),ye.literal(Ps),ye.literal(Zp),ye.literal(C_)]),
 o$=ye.recursion("node",()=>ye.intersection([ye.record(ye.string,ye.unknown),ye.partial({children:ye.array(o$)})]));var s$={type:"app",name:""},l$={};var c$={include:ps,traverseChildren:ps,traverseParent:ps},Rc={...c$,direction:"forward"},Bn=e=>({...Rc,...e});var u$=wt.union([wt.literal("before"),wt.literal("after"),wt.literal("into")]),d$=wt.union([wt.literal("top"),wt.literal(
-"bottom"),wt.literal("center")]),p$=wt.type({target:wt.string,action:u$,position:d$}),z6=wt.type({currentDropZone:wt.union(
+"bottom"),wt.literal("center")]),p$=wt.type({target:wt.string,action:u$,position:d$}),Y6=wt.type({currentDropZone:wt.union(
 [wt.undefined,p$]),src:wt.string}),f$=$e.keyof({html:null,sandboxed:null}),Ub=$e.keyof({spotify:null}),Fb=$e.partial({aspectRatio:$e.number,
 extraHeight:$e.number,minHeight:$e.number,maxHeight:$e.number,touchExtraHeight:$e.number});var h$=$e.partial({name:$e.string,type:$e.string,description:$e.string,exampleValue:$e.string,default:$e.string}),m$=$e.intersection(
 [$e.type({name:$e.string,parameters:$e.array(h$),htmlTemplate:$e.string}),$e.partial({icon:$e.string,color:$e.string,description:$e.string,
 image:mb,runtime:f$,embedsThirdPartyMedia:$e.boolean,connections:$e.array(Ub),widgetOwner:$e.string,widgetVersion:$e.number,
 frameSize:Fb})]);var g$=Ma.intersection([Ma.type({name:Ma.string,type:Ma.string}),yb]);var y$=new Set(Gp.recordMetaField),Ds=(...e)=>new Set(e),v$=Ds("id"),b$=Ds("createdAt","updatedAt","createdBy","updatedB\
-y"),w$=Ds("createdByUid","updatedByUid"),Y6=Ds("type","_scope","isDeleted"),K6=Ds("_parent");var G6=new Set([...v$,...b$,...w$]),T$=([e,t])=>({...t,name:e}),k$=e=>!!e[1],nf=e=>Object.entries(e).filter(k$).map(T$),
+y"),w$=Ds("createdByUid","updatedByUid"),K6=Ds("type","_scope","isDeleted"),G6=Ds("_parent");var J6=new Set([...v$,...b$,...w$]),T$=([e,t])=>({...t,name:e}),k$=e=>!!e[1],nf=e=>Object.entries(e).filter(k$).map(T$),
 et=(e,t,r)=>(n={})=>({name:"",type:e,...n,...t,children:r?nf(r):void 0}),qr=(e,t)=>(r={},n={})=>{let a=nf(r),i=n.submitObjectType?
 Bb():[],o=[...a,...i];return{name:"",type:e,...t,...n,children:o.length>0?o:void 0}},Qd=et(Ni),Bb=()=>nf({id:Qd(),createdAt:Qd(),
-createdBy:Qd()}),Hb=qr(Ec),J6=qr(Ci),Z6=qr(Ci,{variant:"tabGroup"}),X6=qr(Ci,{variant:"tab"}),Q6=qr(Ci,{variant:"folder"}),
-eU=qr(vs),tU=qr(Ps),rU=qr(xc),nU=qr($s),aU=qr(Ac,{isRepeating:!0}),iU=et(Wr),oU=et(Wr,{variant:"aiQuery"}),sU=et(Wr,{variant:"\
-aiChat"}),lU=et(Wr,{variant:"fetchData"}),cU=et(Wr,{variant:"imageGeneration"}),uU=et(Wr,{variant:"audioGeneration"}),dU=et(
-Wr,{variant:"transcribe"}),pU=et(Wr,{variant:"publishData"}),fU=et(Wr,{variant:"script"}),hU=et(_c),mU=et(Rs),gU=et(Is),
-yU=et(Os),vU=et(Cs),bU=et(Ns),wU=et(Pi),TU=et(oa),rs=et(Ni),kU=et(la),SU=et(ca),EU=et(Jp),xU=et(Zp),AU=qr(Ps,{isRepeating:!0,
-variant:"masterDetail"}),_U=qr(Ps,{isRepeating:!0,isRecord:!0,variant:"masterDetail"}),Wb=et(vr,{isRepeating:!0},{value:rs(),
+createdBy:Qd()}),Wb=qr(Ec),Z6=qr(Ci),X6=qr(Ci,{variant:"tabGroup"}),Q6=qr(Ci,{variant:"tab"}),eU=qr(Ci,{variant:"folder"}),
+tU=qr(vs),rU=qr(Ps),nU=qr(xc),aU=qr($s),iU=qr(Ac,{isRepeating:!0}),oU=et(Hr),sU=et(Hr,{variant:"aiQuery"}),lU=et(Hr,{variant:"\
+aiChat"}),cU=et(Hr,{variant:"fetchData"}),uU=et(Hr,{variant:"imageGeneration"}),dU=et(Hr,{variant:"audioGeneration"}),pU=et(
+Hr,{variant:"transcribe"}),fU=et(Hr,{variant:"publishData"}),hU=et(Hr,{variant:"script"}),mU=et(_c),gU=et(Rs),yU=et(Is),
+vU=et(Os),bU=et(Cs),wU=et(Ns),TU=et(Pi),kU=et(oa),rs=et(Ni),SU=et(la),EU=et(ca),xU=et(Jp),AU=et(Zp),_U=qr(Ps,{isRepeating:!0,
+variant:"masterDetail"}),$U=qr(Ps,{isRepeating:!0,isRecord:!0,variant:"masterDetail"}),Hb=et(vr,{isRepeating:!0},{value:rs(),
 expanded:rs(),dragAndDropState:rs(),isDrawerClosed:rs(),leftPanelWidth:rs()});var Ic=(e,t=".")=>{let r=e.lastIndexOf(t),n=r===-1?"":e.slice(0,r),a=r===-1?e:e.slice(r+1);return[n,a]},S$=(e,t=".")=>{let r=e.
 indexOf(t),n=r===-1?e:e.slice(0,r),a=r===-1?"":e.slice(r+1);return[n,a]},yr=(e,t=".")=>e.filter(Boolean).join(t),E$=e=>Eu(
 e,/(?=[A-Z])/).map(t=>Cu(t)),Vb=e=>E$(e).join(" ");var x$=e=>{switch(e){case Rs:case Is:case Os:case Cs:case Ns:case Pi:case Jp:return!0;default:return!1}},A$=e=>{switch(e){case Ec:case Ci:case vs:case vr:case xc:case $s:case Ac:case Ps:
@@ -2394,25 +2395,25 @@ e)?[e]:e.isOwnScope||e.isRepeating?[e]:[e,...Ms(e).flatMap(Yb)],af=(e,t,r)=>{let
 name;let a=t.get(r);if(a===null)return r.name;if(a===void 0)throw new Error(`Node with name ${r.name} is not in this tre\
 e`);return`${af(e,t,a)}$${r.name}`},fc=e=>A$(e.type),R$=e=>e.type==="form"||!!e.submitObjectType,Kb=e=>!fc(e),Oc=e=>!!(e.
 isRepeating||e.isOwnScope),st=(e,t)=>t,Cc=(e,t,r)=>r,I$=(e,t,r)=>r,O$=(e,t,r,n)=>n,C$=(e,t,r)=>r,Gb=(e,t)=>t,N$=(e,t,r)=>r,
-Jb=(e,t,r)=>r,P$=(e,t)=>t,Ua=e=>e,Di=V(Ua,zb),RU=V(Ua,wn("compute")),D$=V(Ua,wn("name")),Nc=V(Di,e=>Sn(e,wn("name"))),of=V(
-Ua,$$),Zb=V(Di,Nc,of,(e,t,r)=>Wt(e,n=>af(t,r,n))),sf=V(of,Gb,(e,t)=>{var r;return(r=e.get(t))!=null?r:void 0}),fn=V(Nc,of,
+Jb=(e,t,r)=>r,P$=(e,t)=>t,Ua=e=>e,Di=V(Ua,zb),IU=V(Ua,wn("compute")),D$=V(Ua,wn("name")),Nc=V(Di,e=>Sn(e,wn("name"))),of=V(
+Ua,$$),Zb=V(Di,Nc,of,(e,t,r)=>Ht(e,n=>af(t,r,n))),sf=V(of,Gb,(e,t)=>{var r;return(r=e.get(t))!=null?r:void 0}),fn=V(Nc,of,
 Gb,(e,t,r)=>af(e,t,r)),hc=V(Nc,Zb,st,(e,t,r)=>{let n=t[r];return n?[n]:e[r]||[]}),_i=V(Ua,Nc,Zb,st,(e,t,r)=>r,(e,t,r,n,a)=>{
 let i=r[n];if(i)return R(i);let o=t[n];if(!o){let[,s]=S$(n,"$");return s?_i(e,s,a):lc(`Node with id ${n} not found`)}if(o.
 length===1)return R(o[0]);if(!a){let s=Ms(e).find(c=>c.name===n);if(s)return R(s);let l=_$(e,n);return l.length===1?R(l[0]):
-lc({matches:o.map(c=>fn(e,c))})}return _i(a,n)}),IU=V(_i,Ke),OU=V(D$,Vb),Fa=(e,t,r)=>V(Ua,n=>{let a=n[t];return a===void 0&&
+lc({matches:o.map(c=>fn(e,c))})}return _i(a,n)}),OU=V(_i,Ke),CU=V(D$,Vb),Fa=(e,t,r)=>V(Ua,n=>{let a=n[t];return a===void 0&&
 r!==void 0&&(a=vA(r,n)),n$(a,e,t)}),M$=Fa(qb.string,"nounLabel","Item"),j$=e=>{let{value:t,isFormula:r}=M$(e);return`${r?
-t:`'${t}'`} + ' ' + ($index + 1)`},L$=V(Ua,j$),CU=Fa(Ce,"multiline"),NU=V(Di,(e,t)=>t,(e,t)=>{let r=e.flatMap(n=>{var a;
-return Oi.is(n.data)&&n.data.source===t?(a=n.data.dataType)!=null?a:[]:[]});return ya(r)}),PU=V(Di,e=>{var t;let r=[],n=new Set;
+t:`'${t}'`} + ' ' + ($index + 1)`},L$=V(Ua,j$),NU=Fa(Ce,"multiline"),PU=V(Di,(e,t)=>t,(e,t)=>{let r=e.flatMap(n=>{var a;
+return Oi.is(n.data)&&n.data.source===t?(a=n.data.dataType)!=null?a:[]:[]});return ya(r)}),DU=V(Di,e=>{var t;let r=[],n=new Set;
 for(let a of e){if(!Oi.is(a.data)||a.data.source!=="callable")continue;let i=a.data.dataType,o=a.data.callable;if(!i||!o?.
 functionName)continue;let s=`${i}::${o.functionName}::${(t=o.args)!=null?t:""}`;n.has(s)||(n.add(s),r.push({typeName:i,functionName:o.
 functionName,...o.args?{args:o.args}:{}}))}return r}),U$=e=>{if(e.type===vr){let r=e.nodeTypes;return r&&typeof r=="obje\
 ct"?Object.keys(r):[]}let t=Oi.is(e.data)?e.data.dataType:void 0;return t?[t]:[]},F$=V(Di,(e,t)=>t,(e,t)=>{var r,n;let a=new Map;
 for(let o of e)if(Oi.is(o.data)&&o.data.source===t){let s=(r=o.data.scope)!=null?r:"global";for(let l of U$(o)){let c=(n=
 a.get(l))!=null?n:new Set;s==="all"?(c.add("global"),c.add("user")):c.add(s),a.set(l,c)}}let i=[];for(let[o,s]of a)for(let l of s)
-i.push({typeName:o,scope:l});return i}),B$=e=>e==="on"||e==="off"||e==="verify",H$=()=>{var e,t;if(typeof process>"u")return"\
+i.push({typeName:o,scope:l});return i}),B$=e=>e==="on"||e==="off"||e==="verify",W$=()=>{var e,t;if(typeof process>"u")return"\
 on";let r=(e=process.env)==null?void 0:e.RENDER_MEMO;return B$(r)?r:((t=process.env)==null?void 0:t.JEST_WORKER_ID)!==void 0?
-"verify":"on"},Tp=H$();var W$=[],q$=[],js=e=>{var t;return(t=e.instance)!=null?t:l$},Ls=e=>{var t,r;return(r=(t=e.instance)==null?void 0:t.data)!=
-null?r:W$},Us=e=>{var t,r;return(r=(t=e.instance)==null?void 0:t.lengths)!=null?r:q$},V$=e=>{let t={};for(let r of e)t[r.
+"verify":"on"},Tp=W$();var H$=[],q$=[],js=e=>{var t;return(t=e.instance)!=null?t:l$},Ls=e=>{var t,r;return(r=(t=e.instance)==null?void 0:t.data)!=
+null?r:H$},Us=e=>{var t,r;return(r=(t=e.instance)==null?void 0:t.lengths)!=null?r:q$},V$=e=>{let t={};for(let r of e)t[r.
 pointer]=r;return t},Xb=()=>{let e=new WeakMap,t,r={};return n=>{if(n===t)return r;let a=e.get(n);return a||(a=V$(n),e.set(
 n,a)),t=n,r=a,a}},lf=Xb(),cf=Xb(),Qe={DATA:1,LENGTH:2,CTX:3,DATA_ALL:4,LENGTH_ALL:5,CTX_ALL:6,REPO:7,CURSOR_ARGS:8,INSTANCE:9,
 VOLATILE:10,CHILD:11},Na=Object.freeze([]),z$=Object.freeze([Qe.VOLATILE,void 0,void 0]),aa=[],Mi=0,mn=(e,t,r)=>{Mi>0&&aa.
@@ -2443,11 +2444,11 @@ asicSelectors.ts, or mark the evaluation volatile (#3038).`),this.name="RenderMe
 e));return{state:e,result:r.result,reads:eR(r.deps)}},iR=(e,t,r,n="")=>{if(!e)return Zl(t,r);if(e.state===t)return e;if(Tp===
 "off"||!nR(e.state,t)||!rR(e.reads,t))return Zl(t,r);if(Tp==="verify"){let a=Zl(t,r);if(!e0(e.result,a.result))throw new aR(
 n)}return e.state=t,e},t0=[],K=e=>e;var r0=e=>(mn(Qe.INSTANCE,void 0,e.instance),js(e));var Ct=(e,t)=>{var r;let n=(r=e.context)==null?void 0:r[t];return mn(Qe.CTX,t,n),n},ji=e=>e.def,Br=e=>{let t=Ls(e);return mn(
-Qe.DATA_ALL,void 0,t),t},uf=e=>{var t;return(t=js(e).navStack)!=null?t:t0},Hr=e=>{let t=Us(e);return mn(Qe.LENGTH_ALL,void 0,
+Qe.DATA_ALL,void 0,t),t},uf=e=>{var t;return(t=js(e).navStack)!=null?t:t0},Wr=e=>{let t=Us(e);return mn(Qe.LENGTH_ALL,void 0,
 t),t},n0=e=>{let t=Ls(e);return mn(Qe.DATA_ALL,void 0,t),lf(t)},df=e=>{let t=Us(e);return mn(Qe.LENGTH_ALL,void 0,t),cf(
 t)},oR=(e,t)=>{let r=lf(Ls(e))[t];return mn(Qe.DATA,t,r),r},sR=(e,t)=>{let r=cf(Us(e))[t];return mn(Qe.LENGTH,t,r),r},pf=e=>js(
 e).cursor||"",ff=e=>{let t=js(e).cursorArgs;return mn(Qe.CURSOR_ARGS,void 0,t),t},a0=e=>{var t;return(t=js(e).navStackArgs)!=
-null?t:t0},lR={objects:[]},ic=e=>(mn(Qe.REPO,void 0,e.repo),e.repo),cR=e=>{var t;return(t=ic(e))!=null?t:lR},ov=e=>{let t=Hl(
+null?t:t0},lR={objects:[]},ic=e=>(mn(Qe.REPO,void 0,e.repo),e.repo),cR=e=>{var t;return(t=ic(e))!=null?t:lR},ov=e=>{let t=Wl(
 (...a)=>Sp(()=>e(...a))),r=new WeakMap;return Object.assign((...a)=>{var i;let o=t(...a),s=(i=r.get(o))!=null?i:o;return K$(
 s)||(s=Sp(()=>e(...a)),r.set(o,s)),X$(s),s.result},{clearCache:t.clearCache,resultsCount:t.resultsCount,resetResultsCount:t.
 resetResultsCount})},x=Ud({memoize:ov,argsMemoize:ov}),i0="@@orgicore/INIT_APP",o0="@@orgicore/INIT_APP_INSTANCE",s0="@@\
@@ -2471,7 +2472,7 @@ Ef(e).map(T0)),ER=e=>{let{scope:t,node:r,isIteration:n}=e,a=Fs(t);return n?a:yr(
 if(!t)return"";let n=fn(t.node,r);return yr([Fs(t),n])},T0=e=>{let{parent:t,node:r,index:n}=e,a=t?fn(t.node,r):"";return Oc(
 r)?`${a}[${n}]`:a},k0=e=>({node:e,index:0,key:""}),cv=e=>e.parent===void 0,Ef=e=>{let{parent:t}=e;return[...t?Ef(t):[],e]},
 S0=(e,t)=>e.parent===t.parent&&e.node===t.node,xR=(e,t)=>{let r=t.find(n=>S0(e,n));return r?r.index:-1},AR=(e,t,r)=>{let n=t.
-map(a=>S0(e,a)?{...a,index:r}:a);return yr(n.map(T0))},MU=wn("key"),_R=(e,t)=>{let{parent:r,node:n,key:a}=e,i=hc(n,t);if(i.
+map(a=>S0(e,a)?{...a,index:r}:a);return yr(n.map(T0))},jU=wn("key"),_R=(e,t)=>{let{parent:r,node:n,key:a}=e,i=hc(n,t);if(i.
 length)return n===i[0]?{key:yr([r?.key,t]),isDeclared:!0}:{key:yr([a,t]),isDeclared:!0};if(t.includes("$")){let o=t.slice(
 t.lastIndexOf("$")+1);if(hc(n,o).length)return{key:yr([a,t]),isDeclared:!0}}return{key:yr([a,t]),isDeclared:!1}},tp=(e,t,r)=>{
 let n=$R(e,t,r);return n?fn(e,n):r},$R=(e,t,r)=>{let n=hc(e,r);if(n.length!==0)return n.length===1?n[0]:E0(e,t,r)},E0=(e,t,r)=>{
@@ -2507,12 +2508,12 @@ e.toString():UR(e)?e.toPlainDate().toString():FR(e)?e.toZonedDateTimeISO("UTC").
 e.join(""):e===void 0?"":String(e),Dc=(e,t,r="no context")=>Ee(e)?O0(e.right,t,r):e,O0=(e,t,r="no context")=>t.is(e)?R(e):
 lc(`Type mismatch: ${JSON.stringify(e)} is not a ${t.name} (${r})`),BR=(e,t,r="no context")=>{if(!Ee(e))return e;let n=e.
 right;if(t.is(n))return R(n);let a=t;return a===I0.string||a===F&&n!==void 0?R(ft(n)):lc(`Type mismatch: ${JSON.stringify(
-n)} is not a ${t.name} (${r})`)},HR=e=>{let t={},r=[];for(let n in e){let a=e[n];P(a)?r.push(a.left):t[n]=a.right}return r.
-length?{left:r}:{right:t}};var we=e=>{let t=HR(e);if(P(t))throw new Error(t.left.join(`
-`));return t.right};var[LU,UU]=Li("persistence"),[FU,BU]=Li("PersistenceKey","");var WR=e=>{let t=e;return()=>(t=t*1103515245+12345&2147483647,t/2147483647)},yc="0123456789abcdefghijklmnopqrstuvwxyzABC\
+n)} is not a ${t.name} (${r})`)},WR=e=>{let t={},r=[];for(let n in e){let a=e[n];P(a)?r.push(a.left):t[n]=a.right}return r.
+length?{left:r}:{right:t}};var we=e=>{let t=WR(e);if(P(t))throw new Error(t.left.join(`
+`));return t.right};var[UU,FU]=Li("persistence"),[BU,WU]=Li("PersistenceKey","");var HR=e=>{let t=e;return()=>(t=t*1103515245+12345&2147483647,t/2147483647)},yc="0123456789abcdefghijklmnopqrstuvwxyzABC\
 DEFGHIJKLMNOPQRSTUVWXYZ",qR=248,VR=()=>{let e=globalThis.crypto;if(!e?.getRandomValues)return Math.floor(Math.random()*yc.
 length);let t=new Uint8Array(1);for(;;){e.getRandomValues(t);let r=t[0];if(r<qR)return r%yc.length}},zR=(e={})=>{let{length:t=8,
-seed:r}=e;if(t<=0)throw new Error("Length must be greater than 0");let n=r!==void 0?(()=>{let i=WR(r);return()=>Math.floor(
+seed:r}=e;if(t<=0)throw new Error("Length must be greater than 0");let n=r!==void 0?(()=>{let i=HR(r);return()=>Math.floor(
 i()*yc.length)})():VR,a="";for(let i=0;i<t;i++)a+=yc[n()];return a},YR=(e,{maxEntries:t,maxChars:r})=>{let n=new Map,a=0,
 i=()=>{let s=n.keys().next();s.done||(n.delete(s.value),a-=s.value.length)};return Object.assign(s=>{let l=n.get(s);if(l!==
 void 0||n.has(s))return l;let c=e(s);if(s.length>r)return c;for(;n.size>0&&(n.size>=t||a+s.length>r);)i();return n.set(s,
@@ -2562,7 +2563,7 @@ ectRatio="none" style="display:block;overflow:visible;"><polyline points="${f}" 
 ="fill:none;stroke:${l};stroke-width:${s};stroke-linejoin:round;stroke-linecap:round;"/></svg>`},uI=e=>{var t,r,n;try{return R(
 r$(e))}catch(a){let i=a,o=(t=i.message)!=null?t:"Parse error",s=(r=i.description)!=null?r:o,l=(n=i.index)!=null?n:-1;return Pe(
 {message:o,description:s,source:e,index:l})}},Mc=YR(uI,{maxEntries:1e4,maxChars:4e6}),Of=e=>Fr(e)&&"__orgFunction"in e&&
-e.__orgFunction===!0,dI=Object.prototype.hasOwnProperty,pI=Object.prototype,fI=Object.getPrototypeOf,He=Array.isArray,Fr=e=>{
+e.__orgFunction===!0,dI=Object.prototype.hasOwnProperty,pI=Object.prototype,fI=Object.getPrototypeOf,We=Array.isArray,Fr=e=>{
 if(typeof e!="object"||e===null)return!1;let t=fI(e);return t===null||t===pI},sc=new Set,fv=new Map,hI=e=>{let t=fv.get(
 e);if(t===void 0){let r=typeof e=="string"&&e.startsWith("@")?e.slice(1).trim():String(e??"");t={formula:r,parsed:Mc(r)},
 typeof e=="string"&&fv.set(e,t)}return t},hv=new Map,mI=e=>{if(typeof e!="string")return Ky(e);let t=hv.get(e);return t===
@@ -2610,7 +2611,7 @@ if(P(d))return d;let f=e.arguments.length>2?ue(e.arguments[2],t,s):R(void 0);ret
 right)}let u=[];for(let d of e.arguments){let f=ue(d,t,s);if(P(f))return f;u.push(f.right)}try{return R(c(...u))}catch(d){
 let f=yI(e.callee),h=d instanceof Error?d.message:String(d);return Pe(bt(`Error invoking ${f}(): ${h}`,o))}}return R(void 0)}
 if(Rb(e))return R(t.thisContext);if($r(e))return R(ap(e.name,t.dc,r));if(ws(e)){let{object:s}=e,l=Rp(e,t.dc);if(P(l))return l;
-let c=l.right,u=ue(s,t,CI(wi(r,!1),c));if(P(u))return u;let d=u.right;if(He(d)){if(c.type==="computed"){let f=Number(c.property);
+let c=l.right,u=ue(s,t,CI(wi(r,!1),c));if(P(u))return u;let d=u.right;if(We(d)){if(c.type==="computed"){let f=Number(c.property);
 return isNaN(f)?R(void 0):R(d[f])}return R(d.map(f=>Fr(f)?f[c.property]:void 0))}if(Fr(d))return R(d[c.property]);if(Dt(
 d)&&c.type!=="computed"&&c.property==="length")return R(d.length);if(d!=null&&typeof d=="object"){let f=d[c.property];return R(
 typeof f=="function"?f.bind(d):f)}return R(void 0)}if(Cb(e)){let s=[],{quasis:l,expressions:c}=e;for(let u=0;u<l.length;u++){
@@ -2619,15 +2620,15 @@ let h=ue(c[u],t,r);if(P(h))return h;s.push(ft(h.right))}}return R(s.join(""))}if
 s))return s;let l=s.right;if(typeof l!="function")return R(void 0);let{quasis:c,expressions:u}=e.quasi,d=c.map(v=>{var b,
 T;return(T=typeof v.value=="string"?v.value:(b=v.value)==null?void 0:b.cooked)!=null?T:""}),h=[Object.assign([...d],{raw:d.
 slice()})];for(let v of u){let b=ue(v,t,r);if(P(b))return b;h.push(b.right)}return R(l(...h))}if(Ob(e)){let s=[];for(let l of e.
-elements)if(l===null)s.push(void 0);else if(nv(l)){let c=ue(l.argument,t,r);if(P(c))return c;let u=c.right;He(u)&&s.push(
+elements)if(l===null)s.push(void 0);else if(nv(l)){let c=ue(l.argument,t,r);if(P(c))return c;let u=c.right;We(u)&&s.push(
 ...u)}else{let c=ue(l,t,r);if(P(c))return c;s.push(c.right)}return R(s)}if(Nb(e)){let s={},{properties:l}=e;for(let c of l){
-if(nv(c)){let h=ue(c.argument,t,r);if(P(h))return h;let v=h.right;Fr(v)?Object.assign(s,v):He(v)&&v.forEach((b,T)=>{s[String(
+if(nv(c)){let h=ue(c.argument,t,r);if(P(h))return h;let v=h.right;Fr(v)?Object.assign(s,v):We(v)&&v.forEach((b,T)=>{s[String(
 T)]=b});continue}let u=c.key,d=!!c.computed,f;if(!d&&$r(u))f=u.name;else if(!d&&pc(u))f=String(u.value);else{let h=ue(u,
 t,r);if(P(h))return h;f=String(h.right)}if(c.shorthand)s[f]=ap(f,t.dc,r);else{let h=ue(c.value,t,r);if(P(h))return h;s[f]=
 h.right}}return R(s)}return Pb(e)?R(j0(e,t)):Pe(bt(`Unsupported expression: ${e.type}`,o))},Rp=(e,t)=>{let{computed:r}=e,
 n=vI(e,t);return P(n)?n:R({type:r?"computed":"static",property:n.right})},vI=(e,t)=>{let{property:r,computed:n}=e;if(!n&&
 $r(r))return R(r.name);let a=ue(r,{dc:t,setter:void 0});return P(a)?a:R(String(a.right))},ap=(e,t,r)=>{let n=t(e,r);if(n!==
-void 0&&(!r.isCall||to(n)||Of(n)||xs(n)))return n;if(r.isCall){let a=W0.get(e);if(a)return a;if(e==="reduce")return cs}if(e in
+void 0&&(!r.isCall||to(n)||Of(n)||xs(n)))return n;if(r.isCall){let a=H0.get(e);if(a)return a;if(e==="reduce")return cs}if(e in
 vc&&!(!r.isCall&&F0.has(e)))return vc[e]},F0=new Set(["html","keys","values","entries","first","last","progressBar","pro\
 gressRing","sparkline","pow","exp","log","sqrt"]),B0=(e,t,r)=>{var n;let a=jc(e,{[t]:r});return a.letBound=new Set([...(n=
 e.letBound)!=null?n:[],t]),a},jc=(e,t)=>{let r=e.letBound;if(r){let n=Object.keys(t).filter(a=>r.has(a));if(n.length>0){
@@ -2638,22 +2639,22 @@ o,s)}if(!P(i)&&Of(i.right)){let o=i.right;return s=>L0(o,s,t,e)}}return(i,o)=>{l
 i[l];return o&&Object.assign(s,o),ue(e,jc(t,s),pn)}},bI=(e,t,r)=>{if(!Dt(e))return R("");let n=ua(t,r,"forEach"),a=[],i=e.
 split(`
 `);for(let o=0;o<i.length;o++){let s=n([i[o],o,i]);if(P(s))return s;a.push(String(s.right))}return R(a.join(""))},wI=(e,t,r)=>{
-if(!He(e))return R([]);let n=ua(t,r,"filter"),a=[];for(let i=0;i<e.length;i++){let o=e[i],s=n([o,i]);if(P(s))return s;s.
-right&&a.push(o)}return R(a)},TI=(e,t,r)=>{if(!He(e))return R([]);let n=ua(t,r,"map"),a=[];for(let i=0;i<e.length;i++){let o=n(
-[e[i],i]);if(P(o))return o;a.push(o.right)}return R(a)},cs=(e,t,r,n)=>{if(!He(e))return R(n);let a=ua(t,r,"reduce"),i=n;
-for(let o=0;o<e.length;o++){let s=a([i,e[o],o]);if(P(s))return s;i=s.right}return R(i)},Lc=(e,t,r,n,a,i)=>{if(!He(e))return R(
+if(!We(e))return R([]);let n=ua(t,r,"filter"),a=[];for(let i=0;i<e.length;i++){let o=e[i],s=n([o,i]);if(P(s))return s;s.
+right&&a.push(o)}return R(a)},TI=(e,t,r)=>{if(!We(e))return R([]);let n=ua(t,r,"map"),a=[];for(let i=0;i<e.length;i++){let o=n(
+[e[i],i]);if(P(o))return o;a.push(o.right)}return R(a)},cs=(e,t,r,n)=>{if(!We(e))return R(n);let a=ua(t,r,"reduce"),i=n;
+for(let o=0;o<e.length;o++){let s=a([i,e[o],o]);if(P(s))return s;i=s.right}return R(i)},Lc=(e,t,r,n,a,i)=>{if(!We(e))return R(
 i);let o=ua(t,r,n);for(let s=0;s<e.length;s++){let l=e[s],c=o([l,s]);if(P(c))return c;let u=a(!!c.right,l,s);if(u)return R(
 u.value)}return R(i)},kI=(e,t,r)=>Lc(e,t,r,"every",n=>n?void 0:{value:!1},!0),SI=(e,t,r)=>Lc(e,t,r,"some",n=>n?{value:!0}:
 void 0,!1),EI=(e,t,r)=>Lc(e,t,r,"find",(n,a)=>n?{value:a}:void 0,void 0),xI=(e,t,r)=>Lc(e,t,r,"findIndex",(n,a,i)=>n?{value:i}:
-void 0,-1),H0=(e,t,r)=>{if(e){if(pc(e)&&Dt(e.value)){let n=e.value;return([a])=>R(Fr(a)?a[n]:void 0)}return ua(e,t,r)}},
-AI=(e,t,r)=>{if(!He(e))return R(0);if(!t)return R(e.length);let n=ua(t,r,"count"),a=0;for(let i=0;i<e.length;i++){let o=n(
-[e[i],i]);if(P(o))return o;o.right&&a++}return R(a)},_I=(e,t,r)=>{var n;let a=H0(t,r,"groupBy");if(!He(e)||!a)return R({});
+void 0,-1),W0=(e,t,r)=>{if(e){if(pc(e)&&Dt(e.value)){let n=e.value;return([a])=>R(Fr(a)?a[n]:void 0)}return ua(e,t,r)}},
+AI=(e,t,r)=>{if(!We(e))return R(0);if(!t)return R(e.length);let n=ua(t,r,"count"),a=0;for(let i=0;i<e.length;i++){let o=n(
+[e[i],i]);if(P(o))return o;o.right&&a++}return R(a)},_I=(e,t,r)=>{var n;let a=W0(t,r,"groupBy");if(!We(e)||!a)return R({});
 let i={};for(let o=0;o<e.length;o++){let s=a([e[o],o]);if(P(s))return s;if(s.right==null)continue;let l=ft(s.right);((n=
-i[l])!=null?n:i[l]=[]).push(e[o])}return R(i)},$I=(e,t,r)=>{if(!He(e))return R(0);let n=H0(t,r,"sumBy"),a=0;for(let i=0;i<
+i[l])!=null?n:i[l]=[]).push(e[o])}return R(i)},$I=(e,t,r)=>{if(!We(e))return R(0);let n=W0(t,r,"sumBy"),a=0;for(let i=0;i<
 e.length;i++){let o=n?n([e[i],i]):R(e[i]);if(P(o))return o;o.right!=null&&(a+=Number(o.right))}return R(a)},RI=(e,t,r)=>{
 let n=Number(e);if(!kn(n)||isNaN(n)||n<0)return R([]);let a=ua(t,r,"times"),i=[];for(let o=0;o<n;o++){let s=a([o],{it:o});
-if(P(s))return s;i.push(s.right)}return R(i)},W0=new Map([["forEach",bI],["filter",wI],["map",TI],["times",RI],["every",
-kI],["some",SI],["find",EI],["findIndex",xI],["count",AI],["groupBy",_I],["sumBy",$I]]),II=new Set(W0.values()),gv=e=>typeof e==
+if(P(s))return s;i.push(s.right)}return R(i)},H0=new Map([["forEach",bI],["filter",wI],["map",TI],["times",RI],["every",
+kI],["some",SI],["find",EI],["findIndex",xI],["count",AI],["groupBy",_I],["sumBy",$I]]),II=new Set(H0.values()),gv=e=>typeof e==
 "function"&&II.has(e);var q0=(e,t={},r)=>{let n=Mc(e);if(P(n))return n;let a=z0(t);return r!==void 0&&(a.thisContext=r),ue(n.right,a,pn)},OI=(e,t={},r)=>Ke(
 q0(e,t,r)),pn={memberLookupContexts:[],isCall:!1},CI=(e,t)=>({...e,memberLookupContexts:[t,...e.memberLookupContexts]}),
 wi=(e,t)=>({...e,isCall:t}),NI=e=>{let t=jI[e];return t||(()=>`<<UNSUPPORTED_OPERATOR: ${e}>>`)},PI=e=>{let t=LI[e];return t||
@@ -2665,19 +2666,19 @@ e)*Number(t),"/":(e,t)=>Number(e)/Number(t),"%":(e,t)=>Number(e)%Number(t),"==":
 e,t)&&na(e,t)>0,">=":(e,t)=>Xl(e,t)&&na(e,t)>=0,"<":(e,t)=>Xl(e,t)&&na(e,t)<0,"<=":(e,t)=>Xl(e,t)&&na(e,t)<=0},LI={"-":e=>-Number(
 e),"!":e=>!e,"@":e=>e},yv=e=>{let t=e>>>0;return()=>{t|=0,t=t+1831565813|0;let r=Math.imul(t^t>>>15,1|t);return r=r+Math.
 imul(r^r>>>7,61|r)^r,((r^r>>>14)>>>0)/4294967296}},UI=e=>{var t;if(typeof e=="number"&&Number.isFinite(e))return e;let r=2166136261;
-for(let n of String(e))r^=(t=n.codePointAt(0))!=null?t:0,r=Math.imul(r,16777619);return r>>>0},vv=e=>He(e)?e.map(ft):e==
-null?[]:[ft(e)],V0=e=>e==null?"":mc(e)?e.html:He(e)?e.map(V0).join(""):gc(ft(e)),bv=e=>(e.length===1&&He(e[0])?e[0]:e).filter(
+for(let n of String(e))r^=(t=n.codePointAt(0))!=null?t:0,r=Math.imul(r,16777619);return r>>>0},vv=e=>We(e)?e.map(ft):e==
+null?[]:[ft(e)],V0=e=>e==null?"":mc(e)?e.html:We(e)?e.map(V0).join(""):gc(ft(e)),bv=e=>(e.length===1&&We(e[0])?e[0]:e).filter(
 r=>r!=null).map(Number),Ca=e=>e==null||typeof e!="number"&&typeof e!="string"?NaN:Number(e),Ql=e=>Number.isFinite(e)?e:void 0,
 ip=(e,t)=>{if(xs(e))return(...r)=>{let n=As(e,r);if(P(n))throw new Error(n.left.message);return n.right};if(t&&typeof e==
-"string"&&e.length>0)return r=>Fr(r)?r[e]:void 0},ec=e=>Fr(e)?Object.entries(e):He(e)?e.flatMap((t,r)=>t==null?[]:[[String(
-r),t]]):[],vc={if:(e,t,r)=>e?t:r,and:(...e)=>e.every(t=>t),or:(...e)=>e.some(t=>t),length:e=>Dt(e)||He(e)?e.length:0,sum:e=>He(
-e)?e.reduce((t,r)=>t+Number(r),0):0,avg:e=>!He(e)||e.length===0?0:e.reduce((r,n)=>r+Number(n),0)/e.length,min:(...e)=>{let t=bv(
-e);return t.length===0?void 0:Math.min(...t)},max:(...e)=>{let t=bv(e);return t.length===0?void 0:Math.max(...t)},first:e=>He(
-e)?e[0]:void 0,last:e=>He(e)&&e.length>0?e[e.length-1]:void 0,flatten:e=>He(e)?e.flat(1):[],clamp:(e,t,r)=>{if(e==null)return;
+"string"&&e.length>0)return r=>Fr(r)?r[e]:void 0},ec=e=>Fr(e)?Object.entries(e):We(e)?e.flatMap((t,r)=>t==null?[]:[[String(
+r),t]]):[],vc={if:(e,t,r)=>e?t:r,and:(...e)=>e.every(t=>t),or:(...e)=>e.some(t=>t),length:e=>Dt(e)||We(e)?e.length:0,sum:e=>We(
+e)?e.reduce((t,r)=>t+Number(r),0):0,avg:e=>!We(e)||e.length===0?0:e.reduce((r,n)=>r+Number(n),0)/e.length,min:(...e)=>{let t=bv(
+e);return t.length===0?void 0:Math.min(...t)},max:(...e)=>{let t=bv(e);return t.length===0?void 0:Math.max(...t)},first:e=>We(
+e)?e[0]:void 0,last:e=>We(e)&&e.length>0?e[e.length-1]:void 0,flatten:e=>We(e)?e.flat(1):[],clamp:(e,t,r)=>{if(e==null)return;
 let n=Number(e);return t!=null&&(n=Math.max(n,Number(t))),r!=null&&(n=Math.min(n,Number(r))),n},split:(e,t)=>Dt(e)?t===void 0?
-[e]:e.split(String(t)):[],join:(e,t)=>{if(!He(e))return"";let r=t!==void 0?String(t):",";return e.length>0&&e.every(mc)?
+[e]:e.split(String(t)):[],join:(e,t)=>{if(!We(e))return"";let r=t!==void 0?String(t):",";return e.length>0&&e.every(mc)?
 new bi(e.map(n=>n.html).join(gc(r))):e.map(String).join(r)},upper:e=>ft(e).toUpperCase(),lower:e=>ft(e).toLowerCase(),concat:(...e)=>e.
-reduce((t,r)=>He(r)?t.concat(r):t,[]),today:tA,dateFrom:e=>{try{return rA(ft(e))}catch{return`<<INVALID_DATE: ${e}>>`}},
+reduce((t,r)=>We(r)?t.concat(r):t,[]),today:tA,dateFrom:e=>{try{return rA(ft(e))}catch{return`<<INVALID_DATE: ${e}>>`}},
 dateCompare:(e,t)=>nA(e,t),formatDate:(e,t)=>{try{return iA.is(t)?oA(e,t):hp(e)}catch{return`<<INVALID_DATE: ${e}>>`}},formatPeriod:(e,t)=>cA(
 e,t),generateId:(e,t)=>zR({length:Number(e),seed:kn(t)?Number(t):void 0}),regex:(e,t)=>new RegExp(String(e),t?String(t):
 void 0),fuzzyMatch:(e,t)=>jR(ft(e),ft(t)),toJson:(e,t)=>{let r=t!==void 0?Number(t):void 0;return JSON.stringify(e,null,
@@ -2685,29 +2686,29 @@ r)},dodgy:e=>{throw new Error("dodgy function failed!!")},rand:(e,t)=>{let r=Num
 let n=t==null?Math.random():yv(UI(t))();return Math.floor(n*r)},floor:e=>Math.floor(Number(e)),ceil:e=>Math.ceil(Number(
 e)),round:e=>Math.round(Number(e)),abs:e=>Math.abs(Number(e)),pow:(e,t)=>Ql(Math.pow(Ca(e),Ca(t))),exp:e=>Ql(Math.exp(Ca(
 e))),log:(e,t)=>Ql(t===void 0?Math.log(Ca(e)):Math.log(Ca(e))/Math.log(Ca(t))),sqrt:e=>Ql(Math.sqrt(Ca(e))),uniq:(e,t)=>{
-if(!He(e))return[];let r=t!==void 0?e.map(n=>Fr(n)?n[String(t)]:void 0):e;return[...new Set(r)].filter(n=>n!==void 0)},sort:(e,t,r)=>{
-if(!He(e))return[];let n=typeof t=="string"&&t.length>0,a=s=>n&&Fr(s)?s[t]:s,i=e.every(s=>typeof a(s)=="number"),o=r?-1:
-1;return[...e].sort((s,l)=>{let c=a(s),u=a(l),d=i?c-u:String(c).localeCompare(String(u));return o*d})},shuffle:(e,t)=>{if(!He(
+if(!We(e))return[];let r=t!==void 0?e.map(n=>Fr(n)?n[String(t)]:void 0):e;return[...new Set(r)].filter(n=>n!==void 0)},sort:(e,t,r)=>{
+if(!We(e))return[];let n=typeof t=="string"&&t.length>0,a=s=>n&&Fr(s)?s[t]:s,i=e.every(s=>typeof a(s)=="number"),o=r?-1:
+1;return[...e].sort((s,l)=>{let c=a(s),u=a(l),d=i?c-u:String(c).localeCompare(String(u));return o*d})},shuffle:(e,t)=>{if(!We(
 e))return[];let r=yv(Number(t)),n=[...e];for(let a=n.length-1;a>0;a--){let i=Math.floor(r()*(a+1));[n[a],n[i]]=[n[i],n[a]]}
 return n},handRank:e=>tI(e),replace:(e,t,r)=>{let n=e==null?"":ft(e);if(t==null)return n;let a=r==null?"":ft(r);return n.
 split(ft(t)).join(a)},omit:(e,t)=>{if(!Fr(e))return{};let r=new Set(vv(t));return Object.fromEntries(Object.entries(e).filter(
 ([n])=>!r.has(n)))},pick:(e,t)=>{if(!Fr(e))return{};let r=new Set(vv(t));return Object.fromEntries(Object.entries(e).filter(
-([n])=>r.has(n)))},toMap:(e,t,r)=>{var n;if(!He(e))return{};let a=ip(t,!0);if(!a)return{};let i=(n=ip(r,!0))!=null?n:s=>s,
+([n])=>r.has(n)))},toMap:(e,t,r)=>{var n;if(!We(e))return{};let a=ip(t,!0);if(!a)return{};let i=(n=ip(r,!0))!=null?n:s=>s,
 o={};return e.forEach((s,l)=>{let c=a(s,l);c!=null&&(o[ft(c)]=i(s,l))}),o},typeOf:e=>e==null||Number.isNaN(e)?"nothing":
 mc(e)?"html":Ut(e)?"date":Ru(e)?"boolean":kn(e)?"number":Dt(e)?"string":$u(e)?"list":"object",keys:e=>ec(e).map(([t])=>t),
 values:e=>ec(e).map(([,t])=>t),entries:e=>ec(e),mapValues:(e,t)=>{let r=ip(t,!1);return r?Object.fromEntries(ec(e).map(([
-n,a])=>[n,r(a,n)])):{}},escapeHtml:e=>gc(e==null?"":ft(e)),html:(e,...t)=>{let r=He(e)?e.map(ft):[ft(e)],n="";for(let a=0;a<
+n,a])=>[n,r(a,n)])):{}},escapeHtml:e=>gc(e==null?"":ft(e)),html:(e,...t)=>{let r=We(e)?e.map(ft):[ft(e)],n="";for(let a=0;a<
 r.length;a++)n+=r[a],a<t.length&&(n+=V0(t[a]));return new bi(n)},progressBar:(e,t)=>new bi(sI(e,t)),progressRing:(e,t)=>new bi(
 lI(e,t)),sparkline:(e,t)=>new bi(cI(e,t)),safeCssColor:(e,t)=>oI(e,t),urlEncode:e=>encodeURIComponent(e==null?"":ft(e)),
 now:()=>new Date().toISOString().slice(0,19)+"Z",nextOccurrence:dA,byId:()=>{}},FI={forEach:!0,filter:!0,map:!0,reduce:!0,
 times:!0,every:!0,some:!0,find:!0,findIndex:!0,count:!0,groupBy:!0,sumBy:!0},BI=new Set([...Object.keys(vc),...Object.keys(
 FI)]),HU=new Set(Object.keys(vc).filter(e=>!F0.has(e))),Pf=e=>typeof e=="function"?e:t=>e[t],Uc=(e,t)=>(r,n)=>dI.call(t,
-r)?t[r]:e(r,n),z0=e=>{let t={},r=Uc(Pf(e),t),n=gI();return{dc:r,setter:(i,o)=>{t[i]=o,M0(n)},memo:n}},HI=async(e,t,r)=>{
+r)?t[r]:e(r,n),z0=e=>{let t={},r=Uc(Pf(e),t),n=gI();return{dc:r,setter:(i,o)=>{t[i]=o,M0(n)},memo:n}},WI=async(e,t,r)=>{
 let n=Mc(e);if(P(n))return n;let a=z0(t);return a.asyncHosts=r.asyncHosts,a.syncHosts=r.syncHosts,un(n.right,a)},un=async(e,t)=>{
 var r;if(Ai(e)&&e.operator===";"){let a=await un(e.left,t);return P(a)?a:un(e.right,t)}if(Ai(e)&&e.operator==="="){let a=await un(
 e.right,t);if(P(a))return a;let i=Ke(a),o=U0(e.left,i,t,pn);return P(o)?o:R(i)}if(Db(e)){if((r=t.letBound)!=null&&r.has(
 e.id))return Pe(bt(`Cannot redeclare let binding '${e.id}'`,e));let a=await un(e.init,t);if(P(a))return a;let i=Ke(a);return e.
-body?un(e.body,B0(t,e.id,i)):R(i)}let n=WI(e);if(n&&t.asyncHosts&&ms(e,t.asyncHosts)){if(n.kind==="?"&&Ai(n.otherwise)&&
+body?un(e.body,B0(t,e.id,i)):R(i)}let n=HI(e);if(n&&t.asyncHosts&&ms(e,t.asyncHosts)){if(n.kind==="?"&&Ai(n.otherwise)&&
 n.otherwise.operator===";")return Pe(bt("This `cond ? a : b` statement's else-branch is a `;` sequence \u2014 `;` binds loose\
 r than `? :`, so it may have swallowed the rest of the script. Wrap the whole conditional in parentheses \u2014 `(cond ? a : \
 b); next` \u2014 or write it as `cond && a; !cond && (b; c)`.",e));let a=await un(n.test,t);if(P(a))return a;let i=Ke(a);
@@ -2719,7 +2720,7 @@ d the inner result to a variable first.`,e));let i=[];for(let o of e.arguments){
 Ke(s))}try{let o=await t.asyncHosts[a](...i);return R(o)}catch(o){let s=o instanceof Error?o.message:String(o);return Pe(
 {...bt(s,e),host:a})}}return t.asyncHosts&&ms(e,t.asyncHosts)?Pe(bt("Async host call appears nested inside another expre\
 ssion. Async host calls must appear at statement top-level, as the RHS of an assignment, or as a branch of a conditional\
- statement (`ok && host()`). Bind the inner result to a variable first.",e)):ue(e,t,pn)},WI=e=>ef(e)?{kind:"?",test:e.test,
+ statement (`ok && host()`). Bind the inner result to a variable first.",e)):ue(e,t,pn)},HI=e=>ef(e)?{kind:"?",test:e.test,
 then:e.consequent,otherwise:e.alternate}:Ai(e)&&(e.operator==="&&"||e.operator==="||")?{kind:e.operator,test:e.left,then:e.
 right}:null,qI=new Set(["parent"]),ms=(e,t)=>{if($c(e)&&$r(e.callee)&&e.callee.name in t)return!0;for(let r of Object.keys(
 e)){if(qI.has(r))continue;let n=e[r];if(wv(n)){if(ms(n,t))return!0}else if(Array.isArray(n)){for(let a of n)if(wv(a)&&ms(
@@ -2733,7 +2734,7 @@ KI=(e,t)=>{let r=new Map;for(let i of t)r.set(i.index,{x:i.x,y:i.y});let n=new M
 slots,r))a.push({recordKey:i.recordKey,...o,lane:YI(n,o)});return a};var GI=["USD","GBP","EUR","SEK"],JI=e=>typeof e=="string"&&GI.includes(e),ZI=new Set(["GB","GG","JE","IM"]),XI=new Set([
 "AT","BE","BG","HR","CY","EE","FI","FR","DE","GR","IE","IT","LV","LT","LU","MT","NL","PT","SK","SI","ES","AD","MC","SM",
 "VA","ME","XK"]),Y0=e=>{if(typeof e!="string")return"";let t=e.trim().toUpperCase();return/^[A-Z]{2}$/.test(t)?t:""},QI=e=>{
-let t=Y0(e);return ZI.has(t)?"GBP":t==="SE"?"SEK":XI.has(t)?"EUR":"USD"};var eO=e=>e,Df=V(eO,e=>e.objects),K0=V(Df,e=>Sn(e,t=>t.type)),tO=V(Df,e=>xu(Sn(e,t=>t.type),t=>Wt(t,r=>r.id))),kv=e=>`${e.
+let t=Y0(e);return ZI.has(t)?"GBP":t==="SE"?"SEK":XI.has(t)?"EUR":"USD"};var eO=e=>e,Df=V(eO,e=>e.objects),K0=V(Df,e=>Sn(e,t=>t.type)),tO=V(Df,e=>xu(Sn(e,t=>t.type),t=>Ht(t,r=>r.id))),kv=e=>`${e.
 type}\0${e.id}`;var rO=[],nO=V(Df,e=>{var t;return(t=e.deleted)!=null?t:rO},(e,t)=>{if(t.length===0)return{};let r=new Set(e.map(kv));return Sn(
 t.filter(n=>!r.has(kv(n))),n=>n.type)}),aO=e=>new Set(e.filter(t=>t.keepDeleted===!0&&typeof t.name=="string").map(t=>t.
 name));var Ip="__span",Op=e=>{if(typeof e!="object"||e===null)return;let t=e[Ip];if(!(typeof t!="object"||t===null))return t},iO=/^\d{4}-\d{2}-\d{2}([T ]|$)/,
@@ -2819,14 +2820,14 @@ l=S=>{var $;if(cv(i))return;let N=yr([i.key,S]),_=($=o(e,N))==null?void 0:$.valu
 if(Tn(L)){let B=L;if(S in B)return B[S]}},c=()=>{let S=i;for(;S;){let $=Op(s(S.key));if($)return $;S=S.parent}},u=()=>{let S=i;
 for(;S;){let $=Op(s(S.key));if($)return d(S,$);S=S.parent}},d=(S,$)=>{var N;let _=Rr(e,S.key);if(!Ee(_))return;let L=_.right,
 B=Fc((N=L.node.data)==null?void 0:N.span);if(!B||B.mode!=="grid"||!B.slots)return;let G;try{let Z=tp(e.def,L.node,B.slots);
-G=oc(e,S.key,Z).key}catch{return}let H=n(e,G);if(!Array.isArray(H))return;let he={start:$.start,end:$.end},ne=0;for(let Z=0;Z<
-H.length;Z+=1){let Ie=a(e,B.axis,`${G}[${Z}]`);!Ee(Ie)||Ie.right===void 0||Mf(he,Ie.right)&&(ne+=1)}return ne},f=S=>{var $,
+G=oc(e,S.key,Z).key}catch{return}let W=n(e,G);if(!Array.isArray(W))return;let he={start:$.start,end:$.end},ne=0;for(let Z=0;Z<
+W.length;Z+=1){let Ie=a(e,B.axis,`${G}[${Z}]`);!Ee(Ie)||Ie.right===void 0||Mf(he,Ie.right)&&(ne+=1)}return ne},f=S=>{var $,
 N,_,L;if(S==="$index"){let B=cv(i)?void 0:i.index;return R(B)}if(S==="$parentIndex")return R(($=i.parent)==null?void 0:$.
 index);if(S==="$scopeKey")return R(i.key);if(S==="$state")return Ts(),R(e);if(S==="$data")return R(K0((N=ic(e))!=null?N:
 sp));if(S==="$deleted")return R(nO((_=ic(e))!=null?_:sp));if(S==="$spanStart"||S==="$spanEnd"||S==="$spanPosition"){let B=c();
 return R(S==="$spanStart"?B?.start:S==="$spanEnd"?B?.end:B?.position)}if(S==="$spanLength")return R(u());if(S==="$rows")
-return R(G=>{if(!Dt(G))return;let H,he;try{let ne=tp(e.def,t.node,G),Z=oc(e,i.key,ne).key;H=n(e,Z),he=s(Z)}catch{return}
-if(Array.isArray(H))return H.map((ne,Z)=>{let Ie=Array.isArray(he)?he[Z]:void 0;return Tn(Ie)&&Tn(ne)?{...Ie,...ne}:ne??
+return R(G=>{if(!Dt(G))return;let W,he;try{let ne=tp(e.def,t.node,G),Z=oc(e,i.key,ne).key;W=n(e,Z),he=s(Z)}catch{return}
+if(Array.isArray(W))return W.map((ne,Z)=>{let Ie=Array.isArray(he)?he[Z]:void 0;return Tn(Ie)&&Tn(ne)?{...Ie,...ne}:ne??
 Ie})});if(S==="$args")return R((L=ff(e))!=null?L:{});if(S==="$speech"){let B=Ct(e,"speech");return R(B??{text:null,lang:null})}
 if(S==="$variant")return R(Ct(e,"variant"));if(S==="$now")return R(Ct(e,"now"));if(S==="$email")return R(Ct(e,"$email"));
 if(S==="$username")return R(Ct(e,"$username"));if(S==="$fullName")return R(Ct(e,"$fullName"));if(S==="$userKey")return R(
@@ -2835,16 +2836,16 @@ onnections")return R(Ct(e,"$connections"));if(S==="$social")return R(Ct(e,"$soci
 "$isOrgAdmin"));if(S==="$orgUser")return R(Ct(e,"$orgUser"));if(S==="$country")return R(Y0(Ct(e,"$country")));if(S==="$c\
 urrency"){let B=Ct(e,"$currency");return R(JI(B)?B:QI(Ct(e,"$country")))}return Pe("not_resolved")},h=S=>{let $=Ct(e,S);
 return $!==void 0?R($):Pe("not_resolved")},v=(S,$,N)=>{var _,L,B;if(lp.has(N)){Y$();let G=(_=o(e,N))==null?void 0:_.value;
-return G!==void 0?G:l(S)}lp.add(N);try{let G=Rr(e,N);if(P(G))return l(S);let{key:H,node:he}=G.right;if(he.type===la&&$.isCall)
-return tw(he.compute)&&Ts(),{__orgFunction:!0,compute:he.compute,parameters:he.parameters,key:H,memoSafe:_O(e.def).has(he.
-name)};if($.isCall&&fc(he))return;let ne=s(H);if(fc(he)){let{memberLookupContexts:Z}=$,Te=(he.isRepeating?((L=Z[0])==null?
-void 0:L.type)==="computed":((B=Z[0])==null?void 0:B.type)!=="computed")?Z.map(Ze=>Ze.property):void 0,Je=n(e,H,Te);return ne===
+return G!==void 0?G:l(S)}lp.add(N);try{let G=Rr(e,N);if(P(G))return l(S);let{key:W,node:he}=G.right;if(he.type===la&&$.isCall)
+return tw(he.compute)&&Ts(),{__orgFunction:!0,compute:he.compute,parameters:he.parameters,key:W,memoSafe:_O(e.def).has(he.
+name)};if($.isCall&&fc(he))return;let ne=s(W);if(fc(he)){let{memberLookupContexts:Z}=$,Te=(he.isRepeating?((L=Z[0])==null?
+void 0:L.type)==="computed":((B=Z[0])==null?void 0:B.type)!=="computed")?Z.map(Ze=>Ze.property):void 0,Je=n(e,W,Te);return ne===
 void 0?Je:Array.isArray(ne)&&Array.isArray(Je)?ne.map((Ze,tt)=>{let Bt=Je[tt];return Tn(Bt)&&Tn(Ze)?{...Bt,...Ze}:Ze??Bt}):
 Tn(ne)&&Tn(Je)?{...Je,...ne}:ne}else if(ne===void 0){let Z=l(S);if(Z!==void 0)return Z}return ne}finally{lp.delete(N)}},
-b=(S,$,N=i)=>{var _;return(_=T(S,$,N))==null?void 0:_.value},T=(S,$,N)=>{let{key:_,isDeclared:L}=oc(e,N.key,S),B=G=>{var H;
-return(H=o(e,G))==null?void 0:H.value};if(L){let G=v(S,$,_);if(G!==void 0)return{value:G,isStored:B(_)!==void 0}}else if(N.
-parent){let G=B(_);if(G!==void 0)return{value:G,isStored:!0};let H=T(S,$,N.parent);if(H?.isStored)return H;let he=v(S,$,
-_);if(he!==void 0)return{value:he,isStored:!1};if(H!==void 0)return H}else{let G=v(S,$,_);if(G!==void 0)return{value:G,isStored:B(
+b=(S,$,N=i)=>{var _;return(_=T(S,$,N))==null?void 0:_.value},T=(S,$,N)=>{let{key:_,isDeclared:L}=oc(e,N.key,S),B=G=>{var W;
+return(W=o(e,G))==null?void 0:W.value};if(L){let G=v(S,$,_);if(G!==void 0)return{value:G,isStored:B(_)!==void 0}}else if(N.
+parent){let G=B(_);if(G!==void 0)return{value:G,isStored:!0};let W=T(S,$,N.parent);if(W?.isStored)return W;let he=v(S,$,
+_);if(he!==void 0)return{value:he,isStored:!1};if(W!==void 0)return W}else{let G=v(S,$,_);if(G!==void 0)return{value:G,isStored:B(
 _)!==void 0}}},k=(S,$)=>{var N,_;return!Dt(S)||!Dt($)||(_=tO((N=ic(e))!=null?N:sp)[S])==null?void 0:_[$]};return(S,$)=>{
 let N=f(S);if(Ee(N))return N.right;let _=h(S);if(Ee(_))return _.right;let L=tp(e.def,t.node,S),B=b(L,$);if(B!==void 0)return B;
 if(S==="byId")return k}},CO=e=>{let t=o=>o.type===vr&&o.isRepeating?[o]:[],r=o=>Ms(o).concat(t(o)),n=x(q,o=>r(o.node)),a=x(
@@ -2865,99 +2866,99 @@ $},{})}else return t(l,h).map(k=>a(l,k,b))}return a(l,c,d)}},a=(l,c,u)=>{let d={
 node:k}=b,{name:S}=k,$=hn(b)&&c.node!==b.node,N=n(l,b,$,T);N!==void 0&&(Cv(b)?Object.assign(d,N):d[S]=N)},v=r(l,c.key);return u.
 length?(v.forEach(b=>{b.node.name===u[0]?h(b,f):Cv(b)&&h(b,u)}),d):(v.forEach(b=>h(b,f)),d)},i=(l,c,u)=>n(l,c,hn(c),u),o=x(
 K,q,C$,i),s=x(K,q,(l,c)=>{let u=i(l,c);return jO(u)?u:{}});return{selectOutput:o,selectOutputObject:s}};var UO=(e,t,r,n)=>n,br=x(K,st,I$,UO,(e,t,r="",n)=>{tw(t)&&Ts();let a=aw(e,r),i=n?Uc(Pf(a),n):a;return q0(t,i,n)}),aw=x(K,
-q,(e,t)=>OO(e,t,cr,HO,(r,n,a)=>br(r,n,a))),FO=(e,t,r,n,a)=>{let i=aw(e,t),o=a?Uc(Pf(i),a):i;return HI(r,o,n)},{selectValue:cr,
+q,(e,t)=>OO(e,t,cr,WO,(r,n,a)=>br(r,n,a))),FO=(e,t,r,n,a)=>{let i=aw(e,t),o=a?Uc(Pf(i),a):i;return WI(r,o,n)},{selectValue:cr,
 selectComputedValue:BO,selectLength:Ba}=bO(br),Np=jf((e,t,r)=>br(e,t,r)),{selectChildIterationPointers:iw,selectChildNodePointers:ow}=CO(
-Ba),{selectOutput:HO,selectOutputObject:Uf}=LO(cr,iw,ow),Ha=e=>x(cr,t=>Dc(t,e,"value")),sw=e=>x(cr,t=>BR(t,e,"value")),WO=e=>x(
-BO,t=>Dc(t,e,"value")),Ff=sw(F),lw=Ha(mt.union([mt.undefined,mt.array(mt.string)])),qO=Ha(mt.union([mt.undefined,mt.array(
-mt.number)])),VU=sw(mt.string),VO=Ha(wr),cw=Ha(Ce),zO=Ha(mt.union([mt.undefined,Un])),YO=WO(mt.union([mt.undefined,Un])),
-KO=Ha(mt.union([mt.undefined,Sc])),Bf=Ha(w_),GO=(e,t,r,n)=>Dc(br(e,r,t.scope.key),n,r),xt=x(K,q,(e,t)=>rw(t)?iw(e,t.key):
+Ba),{selectOutput:WO,selectOutputObject:Uf}=LO(cr,iw,ow),Wa=e=>x(cr,t=>Dc(t,e,"value")),sw=e=>x(cr,t=>BR(t,e,"value")),HO=e=>x(
+BO,t=>Dc(t,e,"value")),Ff=sw(F),lw=Wa(mt.union([mt.undefined,mt.array(mt.string)])),qO=Wa(mt.union([mt.undefined,mt.array(
+mt.number)])),zU=sw(mt.string),VO=Wa(wr),cw=Wa(Ce),zO=Wa(mt.union([mt.undefined,Un])),YO=HO(mt.union([mt.undefined,Un])),
+KO=Wa(mt.union([mt.undefined,Sc])),Bf=Wa(w_),GO=(e,t,r,n)=>Dc(br(e,r,t.scope.key),n,r),xt=x(K,q,(e,t)=>rw(t)?iw(e,t.key):
 ow(e,t.key)),uw=x(K,q,(e,t)=>{let r=NO(t)?`${t.key}[0]`:t.key;return xt(e,r)}),La=x(K,Zr,N$,(e,t,r=ps)=>{if(t)return r?.(
-t)?t:La(e,t.key,r)}),zU=x(K,q,Zr,(e,t,r)=>r?xt(e,r.key):[t]),dw=x(K,q,xf,(e,t,r)=>{if(t.key===r.key)return!0;let n=Zr(e,
+t)?t:La(e,t.key,r)}),YU=x(K,q,Zr,(e,t,r)=>r?xt(e,r.key):[t]),dw=x(K,q,xf,(e,t,r)=>{if(t.key===r.key)return!0;let n=Zr(e,
 r.key);return n?dw(e,t.key,n.key):!1}),E=(e,t,r)=>{let n=Fa(e,t,r),a=x(CR,JO.has(t)?i=>ZO(n(i)):n);return x(K,q,a,(i,o,s)=>ds(
 i,o,s,br))},JO=new Set(["htmlTemplate"]),ZO=e=>!e.isFormula&&pw.string.is(e.value)&&Lb(e.value)?{name:e.name,isFormula:!0,
-value:tf(rf(e.value)),targetCodec:e.targetCodec}:e,XO=E(Hs.string,"label",e=>Vb(e.name)),QO=E(Hs.unknown,"iterationLabel"),
+value:tf(rf(e.value)),targetCodec:e.targetCodec}:e,XO=E(Ws.string,"label",e=>Vb(e.name)),QO=E(Ws.unknown,"iterationLabel"),
 eC=x(K,q,QO,(e,t,r)=>{let{node:n}=t;if(P(r))return r;let a=r.right;if(a!=null&&a!=="")return R(String(a));let i=L$(n);return GO(
-e,t,i,Hs.string)}),Hf=x(K,q,(e,t)=>{let{key:r,isIteration:n}=t;return n?eC(e,r):XO(e,r)}),tC=(...e)=>t=>e.every(r=>r(t)),
+e,t,i,Ws.string)}),Wf=x(K,q,(e,t)=>{let{key:r,isIteration:n}=t;return n?eC(e,r):XO(e,r)}),tC=(...e)=>t=>e.every(r=>r(t)),
 cp=(e,t)=>e===t?e:tC(e,t),fw=(e,t)=>({direction:e.direction,include:cp(e.include,t.include),traverseChildren:cp(e.traverseChildren,
 t.traverseChildren),traverseParent:cp(e.traverseParent,t.traverseParent)}),hw=e=>(t,r)=>{let n=Zr(t,r.key);if(!n)return;
 let a=xt(t,n.key),i=a.indexOf(r);if(i===-1)return;let s=a[i+(e==="back"?-1:1)];if(s)return s},rC=hw("forward"),nC=hw("ba\
 ck"),mw=(e,t,r)=>{if(!r.traverseChildren(t))return t;let n=xt(e,t.key),a=ll(n);return a?mw(e,a,r):t},aC=(e,t,r)=>{let n=nC(
 e,t);return n?mw(e,n,r):Zr(e,t.key)},gw=(e,t,r)=>{let n=rC(e,t);if(n)return n;let a=Zr(e,t.key);if(a&&r.traverseParent(a))
-return gw(e,a,r)},yw=x(K,q,Jb,(e,t,r=Rc)=>aC(e,t,r)),Wf=x(K,q,Jb,(e,t,r=Rc)=>{if(r.traverseChildren(t)){let n=xt(e,t.key);
+return gw(e,a,r)},yw=x(K,q,Jb,(e,t,r=Rc)=>aC(e,t,r)),Hf=x(K,q,Jb,(e,t,r=Rc)=>{if(r.traverseChildren(t)){let n=xt(e,t.key);
 if(n.length>0)return n[0]}return gw(e,t,r)}),Ri=e=>{let{node:t}=e;switch(t.type){case"screen":return!0;default:return!1}},
-iC=x(K,e=>xt(e,"").filter(Ri)),Ws=(e,t,r)=>{let n=r.direction==="back"?yw(e,t,r):Wf(e,t,r);if(n)return r.include(n)?n:Ws(
-e,n.key,r)},vw=(e,t,r)=>{let n=[],a=t;for(;a!==void 0;){let i=r.direction==="back"?yw(e,a,r):Wf(e,a,r);if(!i)break;r.include(
-i)&&n.push(i),a=i.key}return n},Hc=e=>x(K,st,(t,r)=>Ws(t,r,e)),YU=Hc(Bn({include:Ri,direction:"back"})),oC=Hc(Bn({include:Ri,
-direction:"forward"})),sC=x(K,st,(e,t)=>{let r=La(e,t,Ri);if(!r){let n=Wf(e,"",Rc);return n||Af(e)}return r}),bw=x(K,pf,
+iC=x(K,e=>xt(e,"").filter(Ri)),Hs=(e,t,r)=>{let n=r.direction==="back"?yw(e,t,r):Hf(e,t,r);if(n)return r.include(n)?n:Hs(
+e,n.key,r)},vw=(e,t,r)=>{let n=[],a=t;for(;a!==void 0;){let i=r.direction==="back"?yw(e,a,r):Hf(e,a,r);if(!i)break;r.include(
+i)&&n.push(i),a=i.key}return n},Wc=e=>x(K,st,(t,r)=>Hs(t,r,e)),KU=Wc(Bn({include:Ri,direction:"back"})),oC=Wc(Bn({include:Ri,
+direction:"forward"})),sC=x(K,st,(e,t)=>{let r=La(e,t,Ri);if(!r){let n=Hf(e,"",Rc);return n||Af(e)}return r}),bw=x(K,pf,
 (e,t)=>{let r=Rr(e,t);return P(r)?(console.warn(`[orgicore] cursor "${t}" does not resolve in the current app def \u2014 fall\
 ing back to the home screen (${r.left}).`),Af(e)):r.right}),up=e=>e.node.type===$s,lC=(e,t)=>{let r=up(t)?t:void 0,n=La(
 e,t.key,up);for(;n;)r=n,n=La(e,n.key,up);return r},qf=x(K,bw,(e,t)=>{if(Ri(t))return t;let r=La(e,t.key,Ri);if(r)return r;
-let n=lC(e,t);return n||oC(e,t.key)||Af(e)}),KU=x(uf,e=>ll(e)),cC=x(K,qf,(e,t)=>sC(e,t.key).key),uC=e=>Bn({traverseParent:t=>e!==
+let n=lC(e,t);return n||oC(e,t.key)||Af(e)}),GU=x(uf,e=>ll(e)),cC=x(K,qf,(e,t)=>sC(e,t.key).key),uC=e=>Bn({traverseParent:t=>e!==
 t}),dC=x(q,uC),pC=x(dC,e=>fw(e,Bn({include:DO}))),fC=E(rb,"variant","basic"),hC=E(g_,"variant"),mC=E(wr,"pageSize"),gC=E(
 wr,"maxLength"),ww=E(Ce,"required"),yC=E(Ce,"hidden"),vC=E(le(Tc),"size"),bC=E(le(dn(Kp)),"validation"),wC=E(le(Yp),"ima\
-geOutputOptions"),TC=E(F,"pluginName"),Tw={maxColumns:1},kC=E(qp,"layout",Tw),Wa=x(q,yC,(e,t)=>{let{node:{type:r}}=e;return(r===
-Ni||r===la||r===ca)&&Ee(t)&&t.right===void 0?R(!0):t}),SC=x(q,kC,(e,t)=>e.isIteration?R(Tw):t),EC=E(db,"formConfig"),GU=E(
-zp,"containerStyle",Yv),JU=E(Oi,"data",Yv),xC=E(le(Ui.array(wc)),"pluginParams"),Fi=x(Hf,Wa,(e,t)=>({label:e,hidden:t})),
+geOutputOptions"),TC=E(F,"pluginName"),Tw={maxColumns:1},kC=E(qp,"layout",Tw),Ha=x(q,yC,(e,t)=>{let{node:{type:r}}=e;return(r===
+Ni||r===la||r===ca)&&Ee(t)&&t.right===void 0?R(!0):t}),SC=x(q,kC,(e,t)=>e.isIteration?R(Tw):t),EC=E(db,"formConfig"),JU=E(
+zp,"containerStyle",Yv),ZU=E(Oi,"data",Yv),xC=E(le(Ui.array(wc)),"pluginParams"),Fi=x(Wf,Ha,(e,t)=>({label:e,hidden:t})),
 Vf=x(cr,ww,(e,t)=>P(t)?t:P(e)?R(!1):R(!!t.right&&kw(e.right))),zf=x(K,q,bC,cr,(e,t,r,n)=>{if(P(r))return r;if(P(n)||kw(n.
 right))return R(void 0);let a=TA(r.right);for(let i of a){let o=br(e,i.expression,t.scope.key);if(P(o))return Pe(`error \
 evaluating validation rule "${i.expression}": ${o.left}`);if(!o.right)return R(AC(e,i.errorMessage,t.scope.key))}return R(
 void 0)}),AC=(e,t,r)=>{if(!t.startsWith(Da))return t;let n=tf(t),a=br(e,n,r);return P(a)||a.right==null||a.right===""?n:
 String(a.right)},_C=E(F,"help"),$C=E(F,"placeholder"),RC=E(F,"deepHelp"),IC=E(le(Ui.array(Ui.string)),"examples"),OC=E(Ce,
-"aiEnabled"),kw=e=>typeof e=="string"?e.trim()==="":Array.isArray(e)?e.length===0:e==null,Wc=x(Fi,Vf,ww,zf,_C,$C,RC,IC,vC,
+"aiEnabled"),kw=e=>typeof e=="string"?e.trim()==="":Array.isArray(e)?e.length===0:e==null,Hc=x(Fi,Vf,ww,zf,_C,$C,RC,IC,vC,
 OC,(e,t,r,n,a,i,o,s,l,c)=>({...e,missingRequired:t,required:r,errorMessage:n,help:a,placeholder:i,deepHelp:o,examples:s,
-size:l,aiEnabled:c})),Sw=x(Wc,qO,(e,t)=>({...e,value:t})),Ew=x(Wc,lw,(e,t)=>({...e,value:t})),xw=x(Fi,zO,YO,EC,(e,t,r,n)=>({
+size:l,aiEnabled:c})),Sw=x(Hc,qO,(e,t)=>({...e,value:t})),Ew=x(Hc,lw,(e,t)=>({...e,value:t})),xw=x(Fi,zO,YO,EC,(e,t,r,n)=>({
 ...e,currentValue:t,computedValue:r,config:n})),CC=E(QA,"variant","single"),NC=E(Bp,"idiom","select"),PC=E(Ui.array(fb),
-"pickerValues"),DC=e=>typeof e=="string"?{id:e,label:e}:e,MC=x(PC,e=>P(e)?e:R(e.right.map(DC))),qc=x(Wc,CC,MC,(e,t,r)=>({
+"pickerValues"),DC=e=>typeof e=="string"?{id:e,label:e}:e,MC=x(PC,e=>P(e)?e:R(e.right.map(DC))),qc=x(Hc,CC,MC,(e,t,r)=>({
 ...e,variant:t,pickerValues:r})),jC=x(qc,Ff,NC,(e,t,r)=>({...e,value:t,idiom:r})),LC=x(qc,lw,(e,t)=>({...e,value:t})),UC=e=>hn(
-e)?"":`${e.key}.`,Aw=e=>t=>`${UC(t)}${e}`,FC=Aw("value"),BC=Aw("expanded"),HC=x(q,FC),WC=x(q,BC),Yf=x(K,HC,KO),_w=x(K,WC,
-cw),$w=x(q,Fi,Yf,_w,(e,t,r,n)=>{let a=hn(e);return{...t,value:r,expanded:n,isRoot:R(a)}}),ZU=x(Fi,we),XU=x(Wc,we),qC=x(xw,
-we),QU=x(Sw,we),eF=x(Ew,we),tF=x(qc,we),rF=x(jC,we),nF=x(LC,we),VC=x($w,we),zC=x(TC,xC,(e,t)=>({name:e,params:t})),YC=x(
-zC,we),aF=x(K,q,YC,(e,t,{name:r,params:n=[]})=>{let a={};for(let i of n)if(i.type==="static"&&(a[i.name]=i.value),i.type===
+e)?"":`${e.key}.`,Aw=e=>t=>`${UC(t)}${e}`,FC=Aw("value"),BC=Aw("expanded"),WC=x(q,FC),HC=x(q,BC),Yf=x(K,WC,KO),_w=x(K,HC,
+cw),$w=x(q,Fi,Yf,_w,(e,t,r,n)=>{let a=hn(e);return{...t,value:r,expanded:n,isRoot:R(a)}}),XU=x(Fi,we),QU=x(Hc,we),qC=x(xw,
+we),eF=x(Sw,we),tF=x(Ew,we),rF=x(qc,we),nF=x(jC,we),aF=x(LC,we),VC=x($w,we),zC=x(TC,xC,(e,t)=>({name:e,params:t})),YC=x(
+zC,we),iF=x(K,q,YC,(e,t,{name:r,params:n=[]})=>{let a={};for(let i of n)if(i.type==="static"&&(a[i.name]=i.value),i.type===
 "dynamic"){let o=br(e,i.formula,t.scope.key);if(P(o))return Pe(`Error evaluating plugin "${r}" param "${i.name}": ${o.left}`);
-a[i.name]=o.right}return R(a)});var iF=x(K,q,mC,gC,(e,t,r,n)=>{let{node:a,key:i,isIteration:o}=t;if(o)return;let s=Ke(r),l=Ke(n);if(s===void 0)return;let c=l??
+a[i.name]=o.right}return R(a)});var oF=x(K,q,mC,gC,(e,t,r,n)=>{let{node:a,key:i,isIteration:o}=t;if(o)return;let s=Ke(r),l=Ke(n);if(s===void 0)return;let c=l??
 1/0,u=a.data;if(dc(u)){let f=cr(e,i);if(Ee(f)&&Array.isArray(f.right)){let h=f.right.length;c=l!==void 0?Math.min(h,l):h}}
 let d=Ke(Ba(e,i));return{currentLength:d,totalLength:c,hasMore:d<c,pageSize:s}}),Ii={selectAppNodeVariant:E(c_,"variant",
-"folder"),selectFlowStepVariant:E(u_,"variant","aiQuery"),selectHidden:Wa,selectLabel:Hf,selectMissingRequired:Vf,selectValidationError:zf},
-oF=E(F,"name"),sF=E(F,"label"),lF=E(Ce,"isRepeating"),cF=E(Ce,"isOwnScope"),uF=E(Ce,"isRecord"),dF=E(F,"recordKey"),pF=E(
-F,"recordValue"),fF=E(se.unknown,"compute"),hF=E(F,"stateKey"),mF=E(Ce,"isDerived"),gF=E(Ce,"isTransient"),yF=E(wr,"maxL\
-ength"),vF=E(wr,"pageSize"),KC=E(le(Vp),"place"),GC=E(le(qp),"layout"),JC=E(le(zp),"containerStyle"),ZC=E(F,"submitObjec\
-tType"),Rw=E(le(dn(Kp)),"validation"),Iw=E(Ce,"required"),XC=E(F,"help"),QC=E(F,"placeholder"),bF=E(F,"deepHelp"),wF=E(le(
+"folder"),selectFlowStepVariant:E(u_,"variant","aiQuery"),selectHidden:Ha,selectLabel:Wf,selectMissingRequired:Vf,selectValidationError:zf},
+sF=E(F,"name"),lF=E(F,"label"),cF=E(Ce,"isRepeating"),uF=E(Ce,"isOwnScope"),dF=E(Ce,"isRecord"),pF=E(F,"recordKey"),fF=E(
+F,"recordValue"),hF=E(se.unknown,"compute"),mF=E(F,"stateKey"),gF=E(Ce,"isDerived"),yF=E(Ce,"isTransient"),vF=E(wr,"maxL\
+ength"),bF=E(wr,"pageSize"),KC=E(le(Vp),"place"),GC=E(le(qp),"layout"),JC=E(le(zp),"containerStyle"),ZC=E(F,"submitObjec\
+tType"),Rw=E(le(dn(Kp)),"validation"),Iw=E(Ce,"required"),XC=E(F,"help"),QC=E(F,"placeholder"),wF=E(F,"deepHelp"),TF=E(le(
 se.array(se.string)),"examples"),e2=E(le(Tc),"size"),t2=E(Ce,"aiEnabled"),r2=E(F,"iterationLabel"),n2=E(F,"nounLabel"),Vc=E(
-F,"icon"),Ow=E(F,"color"),TF=E(le(eb),"authMode"),kF=E(Ce,"orgLogin"),SF=E(F,"appLogo"),EF=E(le(dn(lb)),"notifications"),
-xF=E(le(dn(cb)),"transitions"),AF=E(le(dn(ub)),"botActors"),_F=E(le(ib),"theme"),$F=E(le(ys),"themeColors"),RF=E(le(ys),
-"themeColorsDark"),IF=E(F,"customCss"),OF=E(wr,"contentMaxWidth"),CF=E(le(Qv),"syncBar"),NF=E(F,"headerLogo"),PF=E(le(pb),
-"navigation"),DF=E(le(vb),"library"),MF=E(le(bb),"feature"),Cw=E(Ce,"hideHeader"),Nw=E(F,"nextLabel"),Pw=E(F,"finishLabe\
-l"),jF=E(le(tb),"variant"),a2=E(Ce,"showHeader"),i2=E(Ce,"collapsible"),o2=E(Ce,"collapsedByDefault"),s2=E(Ce,"actionMen\
+F,"icon"),Ow=E(F,"color"),kF=E(le(eb),"authMode"),SF=E(Ce,"orgLogin"),EF=E(F,"appLogo"),xF=E(le(dn(lb)),"notifications"),
+AF=E(le(dn(cb)),"transitions"),_F=E(le(dn(ub)),"botActors"),$F=E(le(ib),"theme"),RF=E(le(ys),"themeColors"),IF=E(le(ys),
+"themeColorsDark"),OF=E(F,"customCss"),CF=E(wr,"contentMaxWidth"),NF=E(le(Qv),"syncBar"),PF=E(F,"headerLogo"),DF=E(le(pb),
+"navigation"),MF=E(le(vb),"library"),jF=E(le(bb),"feature"),Cw=E(Ce,"hideHeader"),Nw=E(F,"nextLabel"),Pw=E(F,"finishLabe\
+l"),LF=E(le(tb),"variant"),a2=E(Ce,"showHeader"),i2=E(Ce,"collapsible"),o2=E(Ce,"collapsedByDefault"),s2=E(Ce,"actionMen\
 u"),Dw=E(Ce,"reorderable"),l2=E(F,"orderField"),c2=E(Ce,"hideTopBar"),u2=E(Ce,"hideNav"),d2=E(F,"itemLabel"),p2=E(F,"sum\
 mary"),Mw=E(wr,"min"),jw=E(wr,"max"),f2=E(Ce,"autoAdvance"),Lw=E(F,"actionLabel"),h2=E(F,"idleTitle"),m2=E(F,"idleDescri\
 ption"),g2=E(F,"runningTitle"),y2=E(F,"runningDescription"),v2=E(F,"authTitle"),b2=E(F,"authDescription"),w2=E(F,"noCred\
-itsTitle"),T2=E(F,"noCreditsDescription"),Uw=E(F,"promptTemplate"),LF=E(F,"imageSource"),Fw=E(F,"resultObjectType"),Bw=E(
-F,"typeDescription"),UF=E(le(se.union([kc,se.string])),"model"),qs=E(Ce,"mockEnabled"),k2=E(wr,"mockResultCount"),S2=E(F,
+itsTitle"),T2=E(F,"noCreditsDescription"),Uw=E(F,"promptTemplate"),UF=E(F,"imageSource"),Fw=E(F,"resultObjectType"),Bw=E(
+F,"typeDescription"),FF=E(le(se.union([kc,se.string])),"model"),qs=E(Ce,"mockEnabled"),k2=E(wr,"mockResultCount"),S2=E(F,
 "mockResults"),E2=E(wr,"maxUserTurns"),x2=E(F,"steeringChips"),A2=E(Ce,"voiceInput"),_2=E(Ce,"speakReplies"),$2=E(F,"spe\
-echLang"),R2=E(F,"inputPlaceholder"),I2=E(F,"mockReplies"),O2=E(F,"fetchUrl"),Hw=E(F,"prompt"),C2=E(F,"mockImageUrl"),N2=E(
+echLang"),R2=E(F,"inputPlaceholder"),I2=E(F,"mockReplies"),O2=E(F,"fetchUrl"),Ww=E(F,"prompt"),C2=E(F,"mockImageUrl"),N2=E(
 F,"lyrics"),P2=E(wr,"durationSec"),D2=E(F,"mockAudioUrl"),M2=E(F,"audioSourceUrl"),j2=E(F,"language"),L2=E(F,"mockTransc\
-ript"),FF=E(F,"sourceExpression"),U2=E(F,"publishDataType"),F2=E(F,"publishScope"),B2=E(F,"publishVariant"),H2=E(F,"scri\
-pt"),BF=E(le(Hp),"functionName"),HF=E(F,"args"),WF=E(F,"signInFirst"),W2=E(le(se.array(se.string)),"refreshCallables"),q2=E(
+ript"),BF=E(F,"sourceExpression"),U2=E(F,"publishDataType"),F2=E(F,"publishScope"),B2=E(F,"publishVariant"),W2=E(F,"scri\
+pt"),WF=E(le(Wp),"functionName"),HF=E(F,"args"),qF=E(F,"signInFirst"),H2=E(le(se.array(se.string)),"refreshCallables"),q2=E(
 F,"onSuccessNavigate"),V2=E(F,"successMessage"),z2=E(le(se.record(se.string,hb)),"nodeTypes"),Y2=E(F,"rootType"),K2=E(Ce,
-"canAdd"),G2=E(Ce,"canEdit"),qF=E(le(Up),"textTransform"),J2=E(wr,"step"),VF=E(le(se.union([Fp,se.string])),"format"),zF=E(
-le(se.union([Bp,se.string])),"idiom"),YF=E(F,"placeholderIcon"),Z2=E(le(Yp),"imageOutputOptions"),X2=E(F,"aiSystemPrompt\
+"canAdd"),G2=E(Ce,"canEdit"),VF=E(le(Up),"textTransform"),J2=E(wr,"step"),zF=E(le(se.union([Fp,se.string])),"format"),YF=E(
+le(se.union([Bp,se.string])),"idiom"),KF=E(F,"placeholderIcon"),Z2=E(le(Yp),"imageOutputOptions"),X2=E(F,"aiSystemPrompt\
 Formula"),Q2=E(F,"userAvatarUid"),eN=E(Ce,"showCamera"),tN=E(Ce,"showFilePicker"),rN=E(Ce,"showSearch"),nN=E(Ce,"showEdi\
 t"),aN=E(Ce,"showCommit"),iN=E(Ce,"multiple"),oN=E(wr,"maxSizeMb"),sN=E(F,"htmlTemplate"),lN=E(F,"purpose"),cN=E(le(se.union(
 [sb,se.string])),"fieldType"),uN=E(le(se.record(se.string,gb)),"actions"),dN=E(F,"parameters"),pN=E(F,"returns"),fN=E(F,
-"returnTypeHint"),KF=E(F,"pluginName"),GF=E(le(se.array(wc)),"pluginParams"),JF=E(F,"roomKey"),hN=E(F,"displayName"),mN=E(
-F,"identity"),ZF=E(le(Wp),"mediaMode"),gN=E(le(ob),"displayMode"),yN=E(wr,"maxTiles"),vN=E(F,"focusIdentity"),bN=E(tb,"v\
+"returnTypeHint"),GF=E(F,"pluginName"),JF=E(le(se.array(wc)),"pluginParams"),ZF=E(F,"roomKey"),hN=E(F,"displayName"),mN=E(
+F,"identity"),XF=E(le(Hp),"mediaMode"),gN=E(le(ob),"displayMode"),yN=E(wr,"maxTiles"),vN=E(F,"focusIdentity"),bN=E(tb,"v\
 ariant","inline"),wN=E(se.unknown,"imageSource"),TN=E(le(se.union([kc,se.string])),"model"),kN=E(le(se.union([kc,se.string])),
 "model"),SN=E(le(se.union([n_,se.string])),"model"),EN=E(le(se.union([t_,se.string])),"model"),xN=E(le(se.union([r_,se.string])),
-"model"),AN=E(se.unknown,"sourceExpression"),_N=E(e_,"variant","contained"),$N=E(Hp,"functionName"),RN=E(se.unknown,"arg\
+"model"),AN=E(se.unknown,"sourceExpression"),_N=E(e_,"variant","contained"),$N=E(Wp,"functionName"),RN=E(se.unknown,"arg\
 s"),IN=E(se.unknown,"signInFirst"),ON=E(Tc,"size","medium"),CN=E(rb,"variant","basic"),NN=E(Up,"textTransform","none"),PN=E(
 le(se.union([nb,se.string])),"variant"),DN=E(le(se.union([se.literal("checkbox"),se.literal("toggle")])),"variant"),MN=E(
 Fp,"format","date"),jN=E(le(se.union([XA,se.string])),"variant"),LN=E(se.string,"placeholderIcon","person"),UN=E(se.string,
-"roomKey"),FN=E(Wp,"mediaMode","video"),Ir=x(Ii.selectLabel,Ii.selectHidden,KC,(e,t,r)=>({label:e,hidden:t,place:r})),Kf=x(
+"roomKey"),FN=E(Hp,"mediaMode","video"),Ir=x(Ii.selectLabel,Ii.selectHidden,KC,(e,t,r)=>({label:e,hidden:t,place:r})),Kf=x(
 GC,JC,ZC,(e,t,r)=>({layout:e,containerStyle:t,submitObjectType:r})),Vs=x(Ir,Rw,Iw,XC,QC,e2,t2,Ii.selectMissingRequired,Ii.
 selectValidationError,(e,t,r,n,a,i,o,s,l)=>({...e,validation:t,required:r,help:n,placeholder:a,size:i,aiEnabled:o,missingRequired:s,
 errorMessage:l})),BN=x(r2,n2,Vc,Ow,(e,t,r,n)=>({iterationLabel:e,nounLabel:t,icon:r,color:n})),zc=x(Ir,Kf,Ii.selectAppNodeVariant,
-(e,t,r)=>({...e,...t,variant:r})),HN=x(zc,e=>({...e,variant:R("tabGroup")})),WN=x(zc,e=>({...e,variant:R("tab")})),qN=x(
-zc,e=>({...e,variant:R("folder")})),XF=x(Ir,Kf,Vc,Cw,Nw,Pw,(e,t,r,n,a,i)=>({...e,...t,icon:r,hideHeader:n,nextLabel:a,finishLabel:i})),
+(e,t,r)=>({...e,...t,variant:r})),WN=x(zc,e=>({...e,variant:R("tabGroup")})),HN=x(zc,e=>({...e,variant:R("tab")})),qN=x(
+zc,e=>({...e,variant:R("folder")})),QF=x(Ir,Kf,Vc,Cw,Nw,Pw,(e,t,r,n,a,i)=>({...e,...t,icon:r,hideHeader:n,nextLabel:a,finishLabel:i})),
 VN=x(Ir,Kf,BN,bN,a2,i2,o2,s2,Dw,l2,(e,t,r,n,a,i,o,s,l,c)=>({...e,...t,...r,variant:n,showHeader:a,collapsible:i,collapsedByDefault:o,
 actionMenu:s,reorderable:l,orderField:c})),zN=x(Ir,c2,u2,(e,t,r)=>({...e,hideTopBar:t,hideNav:r})),YN=x(Ir,d2,p2,Mw,jw,(e,t,r,n,a)=>({
 ...e,itemLabel:t,summary:r,min:n,max:a})),gn=x(Ir,Ii.selectFlowStepVariant,f2,Nw,Pw,Lw,h2,m2,g2,y2,v2,b2,w2,T2,(e,t,r,n,a,i,o,s,l,c,u,d,f,h)=>({
@@ -2966,12 +2967,12 @@ authTitle:u,authDescription:d,noCreditsTitle:f,noCreditsDescription:h})),KN=x(gn
 ...e,variant:R("aiQuery"),promptTemplate:t,imageSource:r,resultObjectType:n,typeDescription:a,model:i,mockEnabled:o,mockResultCount:s,
 mockResults:l})),GN=x(gn,Uw,Fw,Bw,kN,E2,x2,A2,_2,$2,R2,qs,I2,(e,t,r,n,a,i,o,s,l,c,u,d,f)=>({...e,variant:R("aiChat"),promptTemplate:t,
 resultObjectType:r,typeDescription:n,model:a,maxUserTurns:i,steeringChips:o,voiceInput:s,speakReplies:l,speechLang:c,inputPlaceholder:u,
-mockEnabled:d,mockReplies:f})),JN=x(gn,O2,(e,t)=>({...e,variant:R("fetchData"),fetchUrl:t})),ZN=x(gn,Hw,SN,qs,C2,(e,t,r,n,a)=>({
-...e,variant:R("imageGeneration"),prompt:t,model:r,mockEnabled:n,mockImageUrl:a})),XN=x(gn,Hw,N2,EN,P2,qs,D2,(e,t,r,n,a,i,o)=>({
+mockEnabled:d,mockReplies:f})),JN=x(gn,O2,(e,t)=>({...e,variant:R("fetchData"),fetchUrl:t})),ZN=x(gn,Ww,SN,qs,C2,(e,t,r,n,a)=>({
+...e,variant:R("imageGeneration"),prompt:t,model:r,mockEnabled:n,mockImageUrl:a})),XN=x(gn,Ww,N2,EN,P2,qs,D2,(e,t,r,n,a,i,o)=>({
 ...e,variant:R("audioGeneration"),prompt:t,lyrics:r,model:n,durationSec:a,mockEnabled:i,mockAudioUrl:o})),QN=x(gn,M2,xN,
 j2,qs,L2,(e,t,r,n,a,i)=>({...e,variant:R("transcribe"),audioSourceUrl:t,model:r,language:n,mockEnabled:a,mockTranscript:i})),
 eP=x(gn,AN,U2,F2,B2,(e,t,r,n,a)=>({...e,variant:R("publishData"),sourceExpression:t,publishDataType:r,publishScope:n,publishVariant:a})),
-tP=x(gn,H2,(e,t)=>({...e,variant:R("script"),script:t})),Ww=x(Ir,_N,$N,RN,IN,Lw,W2,q2,V2,ON,Vc,(e,t,r,n,a,i,o,s,l,c,u)=>({
+tP=x(gn,W2,(e,t)=>({...e,variant:R("script"),script:t})),Hw=x(Ir,_N,$N,RN,IN,Lw,H2,q2,V2,ON,Vc,(e,t,r,n,a,i,o,s,l,c,u)=>({
 ...e,variant:t,functionName:r,args:n,signInFirst:a,actionLabel:i,refreshCallables:o,onSuccessNavigate:s,successMessage:l,
 size:c,icon:u})),qw=x(Vs,CN,NN,Ff,(e,t,r,n)=>({...e,variant:t,textTransform:r,value:n})),Vw=x(Vs,PN,Mw,jw,J2,VO,(e,t,r,n,a,i)=>({
 ...e,variant:t,min:r,max:n,step:a,value:i})),zw=x(Vs,DN,cw,(e,t,r)=>({...e,variant:t,value:r})),Yw=x(Vs,MN,Ff,(e,t,r)=>({
@@ -2992,29 +2993,29 @@ t)?xt(e,t.key):nw(t)?xt(e,`${t.key}.${t.node.name}`):[]),tT=x(Kc,e=>e.length>0),
 find(t=>t.node.type===vr)),rT=x(K,q,(e,t)=>{let{scope:r}=t;return r.node.type!==vr?0:1+rT(e,Bs(r))}),uP=x(K,st,(e,t)=>La(
 e,t,ja)),dP=x(K,q,xf,(e,t,r)=>{let n=Yc(e,t.key);if(!n)return[];let a=_s(e,r.key),i=[];a.allowedChildTypes.includes(n)&&
 i.push("into");let o=uP(e,r.key);return o&&_s(e,o.key).allowedChildTypes.includes(n)&&(i.push("before"),i.push("after")),
-i}),QF=x(K,q,xf,(e,t,r,n)=>n,(e,t,r,n)=>{let a=dP(e,t.key,r.key),{mouseY:i,elementTop:o,elementBottom:s}=n,l=r.key;if(a.
+i}),e3=x(K,q,xf,(e,t,r,n)=>n,(e,t,r,n)=>{let a=dP(e,t.key,r.key),{mouseY:i,elementTop:o,elementBottom:s}=n,l=r.key;if(a.
 length===0)return;let c=s-o,u=i-o<=10,d=s-i<=10,f=!u&&!d,h=i-o<=c/2,v=s-i<=c/2,b=a.includes("before"),T=a.includes("afte\
 r");if(a.includes("into")&&f)return{target:l,action:"into",position:"center"};if(h&&b)return{target:l,action:"before",position:"\
-top"};if(v&&T)return{target:l,action:"after",position:"bottom"}}),e3=Hc(Bn({include:ja,direction:"forward"})),t3=Hc(Bn({
+top"};if(v&&T)return{target:l,action:"after",position:"bottom"}}),t3=Wc(Bn({include:ja,direction:"forward"})),r3=Wc(Bn({
 include:ja,direction:"back"})),nT=x(K,P$,(e,t)=>Bn({include:ja,direction:t,traverseChildren:r=>{if(!ja(r))return!0;let n=_w(
-e,r.key);return Ee(n)&&!!n.right}})),r3=x(K,st,(e,t)=>Ws(e,t,nT(e,"forward"))),n3=x(K,st,(e,t)=>Ws(e,t,nT(e,"back"))),a3=x(
-K,e=>Uf(e,"")),pP=e=>x(Uf,t=>O0(t,e,"output")),fP=x(K,q,(e,t)=>Ov(t)?t:La(e,t.key,Ov)),i3=x(K,fP,(e,t)=>{if(!t||!t.node.
+e,r.key);return Ee(n)&&!!n.right}})),n3=x(K,st,(e,t)=>Hs(e,t,nT(e,"forward"))),a3=x(K,st,(e,t)=>Hs(e,t,nT(e,"back"))),i3=x(
+K,e=>Uf(e,"")),pP=e=>x(Uf,t=>O0(t,e,"output")),fP=x(K,q,(e,t)=>Ov(t)?t:La(e,t.key,Ov)),o3=x(K,fP,(e,t)=>{if(!t||!t.node.
 submitObjectType)return;let{scope:r,node:n,key:a}=t,i=Uf(e,a),o=fn(e.def,n),s=d=>yr([r.key,`${o}$${d}`]),l=s("id"),c=s("\
 createdAt"),u=s("createdBy");return{pointer:t,type:t.node.submitObjectType,idKey:l,createdAtKey:c,createdByKey:u,obj:i}}),
 aT=x(K,pC,(e,t)=>fw(t,Bn({include:r=>{let n=pp(Vf(e,r.key),!1),a=!!pp(zf(e,r.key),void 0);return n||a}}))),hP=x(K,st,aT,
-Ws),mP=(e,t)=>P(Rr(e,t))?void 0:hP(e,t),o3=x(K,st,aT,vw),gP=x(K,st,(e,t)=>vw(e,t,Bn({traverseParent:ps,include:r=>{if(r.
+Hs),mP=(e,t)=>P(Rr(e,t))?void 0:hP(e,t),s3=x(K,st,aT,vw),gP=x(K,st,(e,t)=>vw(e,t,Bn({traverseParent:ps,include:r=>{if(r.
 node.type!==Pi)return!1;let n=Bf(e,r.key);if(P(n)||Array.isArray(n.right))return!1;let{url:a,previewUrl:i}=n.right;return!a&&
-!!i}}))),s3=x(K,gP,(e,t)=>t.flatMap(r=>{let n=Ke(Bf(e,r.key));return Array.isArray(n)?[]:[{pointerKey:r.key,value:n,imageOutputOptions:pp(
-wC(e,r.key),void 0)}]})),yP=x(zc,we),vP=x(HN,we),bP=x(WN,we),wP=x(qN,we),TP=x(VN,we),kP=x(zN,we),SP=x(YN,we),EP=x(gn,we),
-xP=x(KN,we),AP=x(GN,we),_P=x(JN,we),$P=x(ZN,we),RP=x(XN,we),IP=x(QN,we),OP=x(eP,we),CP=x(tP,we),NP=x(Ww,we),PP=x(qw,we),
-DP=x(Vw,we),MP=x(zw,we),jP=x(Yw,we),LP=x(Kw,we),UP=x(Gw,we),FP=x(Jw,we),BP=x(Zw,we),HP=x(Xw,we),WP=x(Qw,we),iT=x(Fi,z2,Y2,
+!!i}}))),l3=x(K,gP,(e,t)=>t.flatMap(r=>{let n=Ke(Bf(e,r.key));return Array.isArray(n)?[]:[{pointerKey:r.key,value:n,imageOutputOptions:pp(
+wC(e,r.key),void 0)}]})),yP=x(zc,we),vP=x(WN,we),bP=x(HN,we),wP=x(qN,we),TP=x(VN,we),kP=x(zN,we),SP=x(YN,we),EP=x(gn,we),
+xP=x(KN,we),AP=x(GN,we),_P=x(JN,we),$P=x(ZN,we),RP=x(XN,we),IP=x(QN,we),OP=x(eP,we),CP=x(tP,we),NP=x(Hw,we),PP=x(qw,we),
+DP=x(Vw,we),MP=x(zw,we),jP=x(Yw,we),LP=x(Kw,we),UP=x(Gw,we),FP=x(Jw,we),BP=x(Zw,we),WP=x(Xw,we),HP=x(Qw,we),iT=x(Fi,z2,Y2,
 K2,G2,Dw,(e,t,r,n,a,i)=>({...e,nodeTypes:t,rootType:r,canAdd:n,canEdit:a,reorderable:i})),qP=x(iT,we),VP=x(K,q,(e,t)=>{let{
 node:r,key:n}=t;switch(U_(r.type)){case Rs:let a=fC(e,n);return Ee(a)&&a.right==="stringArray"?Ew(e,n):qw(e,n);case Os:return zw(
 e,n);case Is:let i=hC(e,n);return Ee(i)&&i.right==="intArray"?Sw(e,n):Vw(e,n);case Cs:return Yw(e,n);case Pi:return Kw(e,
 n);case Ns:return qc(e,n);case vr:return r.isRepeating?$w(e,n):iT(e,n);case oa:return Gw(e,n);case xc:return xw(e,n);case Ni:
-return Jw(e,n);case la:return Zw(e,n);case ca:return Xw(e,n);case Wr:return gn(e,n);case _c:return Ww(e,n);case Zp:return Qw(
+return Jw(e,n);case la:return Zw(e,n);case ca:return Xw(e,n);case Hr:return gn(e,n);case _c:return Hw(e,n);case Zp:return Qw(
 e,n);default:return Fi(e,n)}}),zP=x(K,qf,(e,t)=>{let r=Cw(e,t.key);return Ee(r)&&r.right===!0}),Bi=x(K,uw,(e,t)=>t.filter(
-r=>{let n=Wa(e,r.key);return!(Ee(n)&&n.right)})),Nv={kind:"auto"},YP=40,KP=e=>e?.mode==="spatial",Ei=(e,t,r)=>{if(typeof r==
+r=>{let n=Ha(e,r.key);return!(Ee(n)&&n.right)})),Nv={kind:"auto"},YP=40,KP=e=>e?.mode==="spatial",Ei=(e,t,r)=>{if(typeof r==
 "number")return Number.isFinite(r)?r:void 0;if(typeof r!="string")return;if(!r.startsWith("@")){if(r.trim()==="")return;
 let i=Number(r);return Number.isFinite(i)?i:void 0}let n=br(e,tf(r),t);if(!Ee(n))return;let a=n.right;return typeof a=="\
 number"&&Number.isFinite(a)?a:void 0},GP=x(K,q,SC,(e,t,r)=>{if(!Ee(r))return;let n=r.right;if(!KP(n))return;let a=Ei(e,t.
@@ -3025,14 +3026,14 @@ void 0?1:Math.max(1,Math.floor(e)),JP=(e,t)=>{let r=Math.min(Math.max(0,Math.flo
 e.y)),a=Math.min(Pv(e.w),t.cols-r),i=Pv(e.h);return t.rows!==void 0&&(n=Math.min(n,t.rows-1),i=Math.min(i,t.rows-n)),a=Math.
 max(1,a),i=Math.max(1,i),{kind:"placed",x:r,y:n,w:a,h:i}},ZP=x(K,q,(e,t,r)=>r,(e,t,r)=>{let n=t.node.place,a=Vp.is(n)?n:
 void 0;if(!a)return Nv;let i=Ei(e,t.key,a.x),o=Ei(e,t.key,a.y);if(i===void 0||o===void 0)return Nv;let s=Ei(e,t.key,a.w),
-l=Ei(e,t.key,a.h);return JP({x:i,y:o,w:s,h:l},r)}),XP=x(K,Bi,(e,t)=>t.flatMap(r=>Bc(r)?oT(r)?[]:xt(e,r.key).filter(n=>{let a=Wa(
+l=Ei(e,t.key,a.h);return JP({x:i,y:o,w:s,h:l},r)}),XP=x(K,Bi,(e,t)=>t.flatMap(r=>Bc(r)?oT(r)?[]:xt(e,r.key).filter(n=>{let a=Ha(
 e,n.key);return!(Ee(a)&&a.right)}):[r])),oT=e=>{var t,r;return((r=Fc((t=e.node.data)==null?void 0:t.span))==null?void 0:
 r.mode)==="grid"},QP=x(Bi,e=>e.filter(t=>Bc(t)&&oT(t))),eD=x(K,Bi,(e,t,r)=>r,(e,t,r,n)=>n,(e,t,r,n)=>{let a=t.find(o=>Bc(
-o)&&o.node.name===r);if(!a)return[];let i=[];return xt(e,a.key).forEach((o,s)=>{let l=Wa(e,o.key);if(Ee(l)&&l.right)return;
-let c=ZP(e,o.key,n);c.kind==="placed"&&i.push({index:s,x:c.x,y:c.y})}),i}),l3=x(K,(e,t)=>t,(e,t,r)=>r,(e,t,r,n)=>n,(e,t,r,n)=>{
+o)&&o.node.name===r);if(!a)return[];let i=[];return xt(e,a.key).forEach((o,s)=>{let l=Ha(e,o.key);if(Ee(l)&&l.right)return;
+let c=ZP(e,o.key,n);c.kind==="placed"&&i.push({index:s,x:c.x,y:c.y})}),i}),c3=x(K,(e,t)=>t,(e,t,r)=>r,(e,t,r,n)=>n,(e,t,r,n)=>{
 var a;let i=q(e,r),o=Fc((a=i.node.data)==null?void 0:a.span);if(!o||o.mode!=="grid")return[];let s=eD(e,t,o.slots,n);if(s.
 length===0)return[];let l=tD(e,t,o.slots),c=s.map(d=>{let f=l[d.index];if(f===void 0)return;let h=br(e,o.axis,f);return Ee(
-h)?h.right:void 0}),u=[];for(let d of xt(e,r)){let f=Wa(e,d.key);if(Ee(f)&&f.right)continue;let h=cr(e,d.key),v=Ee(h)?Op(
+h)?h.right:void 0}),u=[];for(let d of xt(e,r)){let f=Ha(e,d.key);if(Ee(f)&&f.right)continue;let h=cr(e,d.key),v=Ee(h)?Op(
 h.right):void 0;if(!v)continue;let b={start:v.start,end:v.end},T=[];s.forEach((k,S)=>{let $=c[S];$!==void 0&&Mf(b,$)&&T.
 push(k.index)}),T.length>0&&u.push({recordKey:d.key,slots:T})}return KI(u,s)}),tD=(e,t,r)=>{let n=Bi(e,t).find(a=>Bc(a)&&
 a.node.name===r);return n?xt(e,n.key).map(a=>a.key):[]};var rD=e=>typeof e=="object"&&e!==null&&"status"in e&&e.status==="running",nD=(e,t)=>rD(Ke(cr(e,t)))?xt(e,t).map(r=>r.key):
@@ -3041,10 +3042,10 @@ n));let a=n.get(t);if(a!==void 0)return a;let i;try{i=new RegExp(`(^|[^\\w$.])${
 test((r=JSON.stringify(e))!=null?r:"")}catch{i=!0}return n.set(t,i),i},oD=(e,t)=>{if(xt(e,t).length>0)return!0;let{name:r}=q(
 e,t).node;return r?iD(e.def,r):!1},Tt=(e,t)=>{let r=r0(e);return{...e,instance:{...r,...t}}},sD=new Set([hf,mf,kf,gf,Tf,
 yf,wf,vf,bf,Sf,Pc]),sT=(e,t)=>{if(!sD.has(t.type)||!e.def||!Z0(e.def))return Mv(e,t);let r=lD(e);return uD(r,Mv(r,t))},lD=e=>{
-let t=Br(e),r=Hr(e),n=t.filter(i=>Np.isLive(e,i)),a=r.filter(i=>Np.isLive(e,i));return n.length===t.length&&a.length===r.
+let t=Br(e),r=Wr(e),n=t.filter(i=>Np.isLive(e,i)),a=r.filter(i=>Np.isLive(e,i));return n.length===t.length&&a.length===r.
 length?e:Tt(e,{data:n,lengths:a})},cD=(e,t)=>{let r=Np.stampFor(e,t.pointer);if(r===t.stateStamp)return t;if(r===void 0){
 let{stateStamp:n,...a}=t;return a}return{...t,stateStamp:r}},uD=(e,t)=>{if(t===e)return t;let r=new Set(Br(e)),n=new Set(
-Hr(e)),a=!1,i=(l,c)=>{if(l.has(c))return c;let u=cD(t,c);return u!==c&&(a=!0),u},o=Br(t).map(l=>i(r,l)),s=Hr(t).map(l=>i(
+Wr(e)),a=!1,i=(l,c)=>{if(l.has(c))return c;let u=cD(t,c);return u!==c&&(a=!0),u},o=Br(t).map(l=>i(r,l)),s=Wr(t).map(l=>i(
 n,l));return a?Tt(t,{data:o,lengths:s}):t},Mv=(e,t)=>{switch(t.type){case i0:return fD(e,t);case o0:return hD(e,t);case s0:
 return mD(e,t);case l0:return gD(e,t);case c0:return yD(e,t);case hf:return vD(e,t.payload);case mf:return bD(e,t);case kf:
 return uT(e,t.payload);case gf:return TD(e,t);case Tf:return pT(e,t.payload);case yf:return kD(e,t.payload);case wf:return SD(
@@ -3054,29 +3055,29 @@ return q(e,r)},lT=(e,t)=>{let r=Rr(e,t);if(P(r)){console.warn(`[orgicore] ignori
 \u2014 the node is not declared on the current app def (${r.left}).`);return}return r.right},pD=e=>t=>t.pointer===e.pointer?
 e:t,fD=(e,t)=>{let{appDef:r,appInstance:n}=t.payload;return{...e,def:r,instance:n}},hD=(e,t)=>{let{appInstance:r}=t.payload;
 return{...e,instance:r}},mD=(e,t)=>{let{appDef:r}=t.payload;return{...e,def:r}},gD=(e,t)=>{let{data:r}=t.payload;return{
-...e,context:{...e.context,...r}}},yD=(e,t)=>{let{repo:r}=t.payload;return{...e,repo:r}},cT=(e,t,r)=>{let n=Hr(e),a=df(e),
+...e,context:{...e.context,...r}}},yD=(e,t)=>{let{repo:r}=t.payload;return{...e,repo:r}},cT=(e,t,r)=>{let n=Wr(e),a=df(e),
 i={pointer:t,length:r};if(!a[t])return Tt(e,{lengths:[...n,i]});let s=n.map(l=>l.pointer===t?i:l);return Tt(e,{lengths:s})},
 vD=(e,t)=>{let{value:r,pointerKey:n}=t,a=lT(e,n);if(!a)return e;let{key:i,scope:o,node:s}=a;if(s.isDerived)return e;let l=Br(
 e),c={pointer:i,value:r},d=n0(e)[i];if(!d){let v=_f(e,o.key).reduce((b,T)=>{if(Oc(T.node)){let k=T.index+1,S=Bs(T),$=Ke(
 Ba(e,S));if(k>$)return cT(b,S,k)}return b},e);return Tt(v,{data:[...l,c]})}if(d.value===r)return e;let f=l.map(pD(c));return Tt(
 e,{data:f})},Gc=e=>(t,r,n)=>NR(e,t,r,n),bD=(e,t)=>{let r=lT(e,t.payload.pointerKey);if(!r)return e;let a=Br(e).filter(i=>i.
-pointer!==r.key);return Tt(e,{data:a})},uT=(e,{pointerKey:t})=>{let r=wD(e,t),n=Br(e),a=Hr(e),i=n.filter(s=>!r.has(s.pointer)),
+pointer!==r.key);return Tt(e,{data:a})},uT=(e,{pointerKey:t})=>{let r=wD(e,t),n=Br(e),a=Wr(e),i=n.filter(s=>!r.has(s.pointer)),
 o=a.filter(s=>!r.has(s.pointer));return i.length===n.length&&o.length===a.length?e:Tt(e,{data:i,lengths:o})},wD=(e,t)=>{
 let r=new Set,n=a=>{if(!r.has(a)){r.add(a);for(let i of xt(e,a))n(i.key)}};return n(t),r},dT=(e,t,r)=>{let n=[],a=new Set,
 i=s=>{if(!a.has(s.key)){a.add(s.key),r(s)&&n.push(s.key);for(let l of xt(e,s.key))i(l)}},o=Rr(e,t);return Ee(o)&&i(o.right),
-n},TD=(e,t)=>{let{node:r,isIteration:n,key:a}=dD(e,t),{index:i}=t.payload,o=Br(e),s=Hr(e),l=df(e);if(!r.isRepeating||n)return e;
+n},TD=(e,t)=>{let{node:r,isIteration:n,key:a}=dD(e,t),{index:i}=t.payload,o=Br(e),s=Wr(e),l=df(e);if(!r.isRepeating||n)return e;
 let c=Gc(e),u=o.map(h=>{let{pointer:v}=h,b=sa(e,a,v);if(b>=i){let T=c(a,v,b+1);return{...h,pointer:T}}return h}),d=s.map(
 h=>{let{pointer:v,length:b}=h;if(a===v)return{pointer:v,length:b+1};let T=sa(e,a,v);if(T>=i){let k=c(a,v,T+1),S=Fn(e,k);
-return{length:b,pointer:Bs(S)}}return h}),f=Tt(e,{data:u,lengths:d});if(!l[a]){let h=Hr(f);return Tt(f,{lengths:[...h,{pointer:a,
+return{length:b,pointer:Bs(S)}}return h}),f=Tt(e,{data:u,lengths:d});if(!l[a]){let h=Wr(f);return Tt(f,{lengths:[...h,{pointer:a,
 length:1}]})}return f},Pp=(e,{pointerKey:t,toIndex:r})=>{let n=Fn(e,t),a=n.key;if(!n.node.isRepeating)return e;let i=Br(
-e),o=Hr(e),s=Gc(e),l=n.index,c=Math.min(l,r),u=Math.max(l,r),d=i.map(h=>{let{pointer:v}=h,b=sa(e,a,v);if(b>=c&&b<=u){let T=b===
+e),o=Wr(e),s=Gc(e),l=n.index,c=Math.min(l,r),u=Math.max(l,r),d=i.map(h=>{let{pointer:v}=h,b=sa(e,a,v);if(b>=c&&b<=u){let T=b===
 l?r:b>l?b-1:b+1,k=s(a,v,T);return{...h,pointer:k}}return h}),f=o.map(h=>{let{pointer:v}=h,b=sa(e,a,v);if(b>=c&&b<=u){let T=b===
 l?r:b>l?b-1:b+1,k=s(a,v,T),S=Fn(e,k);return{...h,pointer:Bs(S)}}return h});return Tt(e,{data:d,lengths:f})},kD=(e,{fromIndex:t,
 toIndex:r,pointerKey:n})=>{let a=Fn(e,n),i=a.key,o=Br(e);if(!a.node.isRepeating)return e;let s=Gc(e),l=o.map(c=>{let{pointer:u}=c,
 d=sa(e,i,u);if(d===t||d===r){let h=s(i,u,d===t?r:t);return{...c,pointer:h}}return c});return Tt(e,{data:l})},pT=(e,{pointerKey:t})=>{
-var r;let{scope:n,isIteration:a,key:i}=q(e,t);if(!a){let h=`${t}[`,v=Br(e).filter(T=>!T.pointer.startsWith(h)),b=Hr(e).filter(
+var r;let{scope:n,isIteration:a,key:i}=q(e,t);if(!a){let h=`${t}[`,v=Br(e).filter(T=>!T.pointer.startsWith(h)),b=Wr(e).filter(
 T=>T.pointer!==t&&!T.pointer.startsWith(h));return Tt(e,{data:v,lengths:b})}let o=((r=Zr(e,i))==null?void 0:r.key)||"",s=Br(
-e),l=Hr(e),c=n.index,u=Gc(e),d=s.flatMap(h=>{let{pointer:v}=h,b=sa(e,o,v);if(b===c)return[];if(b>c){let T=u(o,v,b-1);return{
+e),l=Wr(e),c=n.index,u=Gc(e),d=s.flatMap(h=>{let{pointer:v}=h,b=sa(e,o,v);if(b===c)return[];if(b>c){let T=u(o,v,b-1);return{
 ...h,pointer:T}}return h}),f=l.flatMap(h=>{let{pointer:v,length:b}=h;if(o===v){let k=h.length-1;return k===0?[]:{pointer:v,
 length:k}}let T=sa(e,o,v);if(T===c)return[];if(T>c){let k=u(o,v,T-1),S=Fn(e,k);return{length:b,pointer:Bs(S)}}return h});
 return Tt(e,{data:d,lengths:f})},SD=(e,t)=>{let{pointerKey:r,toPointerKey:n,target:a}=t.payload,i=q(e,r),o=Zr(e,i.key);if(!o)
@@ -3084,13 +3085,13 @@ return e;let s=q(e,n);if(!ja(i)||!ja(s)||i.key===s.key)return e;if(a==="into"){l
 let[u]=jv(e,i,o,c);return u}if(a==="before"||a==="after"){if(hn(s))return e;let l=Zr(e,s.key);if(!l)return e;let c=i.scope.
 index,u=s.scope.index,d=a==="before"?-1:0,f=a==="after"?1:0;if(o.key===l.key){if(c===u)return e;let b=c<u?d:f,T=u+b;return T===
 c?e:Pp(e,{pointerKey:i.key,toIndex:T})}let[h,v]=jv(e,i,o,l);if(e!==h){let b=u+f;return Pp(h,{pointerKey:v,toIndex:b})}}return e},
-jv=(e,t,r,n)=>{let{key:a,scope:i}=t;if(dw(e,a,n.key))return[e,a];let o=i.index,s=Ke(Ba(e,n.key)),l=df(e),c=Br(e),u=Hr(e),
+jv=(e,t,r,n)=>{let{key:a,scope:i}=t;if(dw(e,a,n.key))return[e,a];let o=i.index,s=Ke(Ba(e,n.key)),l=df(e),c=Br(e),u=Wr(e),
 d=`${n.key}[${s}]`,f=c.flatMap(T=>{if(sa(e,r.key,T.pointer)===o){let S=T.pointer.replace(a,d);return[T,{...T,pointer:S}]}
 return T}),h=u.flatMap(T=>{if(n.key===T.pointer){let k=T.length+1;return{pointer:T.pointer,length:k}}if(T.pointer.startsWith(
 a)){let k=T.pointer.replace(a,`${n.key}[${s}]`);return[T,{pointer:k,length:T.length}]}return T}),v=Tt(e,{data:f,lengths:h});
-if(!l[n.key]){let T=Hr(v);v=Tt(v,{lengths:[...T,{pointer:n.key,length:1}]})}return[pT(v,{pointerKey:a}),d]},ED=(e,t)=>{let{
+if(!l[n.key]){let T=Wr(v);v=Tt(v,{lengths:[...T,{pointer:n.key,length:1}]})}return[pT(v,{pointerKey:a}),d]},ED=(e,t)=>{let{
 pointerKey:r,args:n}=t.payload;return Tt(e,n===void 0?{cursor:r}:{cursor:r,cursorArgs:n})},xD=new Set(["script","publish\
-Data"]),AD=(e,t)=>{let r=n0(e);return dT(e,t,n=>n.node.type===Wr&&typeof n.node.variant=="string"&&xD.has(n.node.variant)).
+Data"]),AD=(e,t)=>{let r=n0(e);return dT(e,t,n=>n.node.type===Hr&&typeof n.node.variant=="string"&&xD.has(n.node.variant)).
 some(n=>{var a;let i=(a=r[n])==null?void 0:a.value;return typeof i=="object"&&i!==null&&i.status==="running"})},_D=(e,t)=>{
 let{pointerKey:r,args:n}=t.payload;if(!r)return e;let a=pf(e),i=ff(e),o=u=>dT(u,r,d=>d.node.type===$s).filter(d=>!AD(u,d)).
 reduce((d,f)=>uT(d,{pointerKey:f}),u);if(r===a&&$D(i,n))return o(e);let s=uf(e),l=a0(e),c=Tt(e,{navStack:a?[...s,a]:s,navStackArgs:a?
@@ -3109,22 +3110,22 @@ let d=yr([s,l]),f=a(d);if(P(f)){if(String(f.left).endsWith("not found"))return;t
 if(h.node.isRecord&&Un.is(c)){let v=(u=h.node.recordKey)!=null?u:"key",b=h.node.recordValue;Object.entries(c).forEach(([
 T,k],S)=>{i(typeof b=="string"?{[v]:T,[b]:k}:{[v]:T,...Un.is(k)?k:{}},`${d}[${S}]`)})}else h.node.isRepeating&&kA.is(c)?
 c.forEach((v,b)=>{_u(v)?r.insertSlot(h.key,b):i(v,`${d}[${b}]`)}):h.node.isOwnScope?Un.is(c)&&i(c,`${d}[0]`):r.updateValue(
-h.key,c)}})};i(t)};var[c3,ND,u3]=Li("App"),[d3,PD,p3]=Li("Pointer"),mT=(e={})=>Dt(e)?{pointerKey:e}:e;var Dp=(e,t)=>{let r=Yf(e,t.key);if(!Ee(r)||r.right===void 0)return;let n=r.right,a=Kc(e,t.key);if(a.length===0)return{...n};
+h.key,c)}})};i(t)};var[u3,ND,d3]=Li("App"),[p3,PD,f3]=Li("Pointer"),mT=(e={})=>Dt(e)?{pointerKey:e}:e;var Dp=(e,t)=>{let r=Yf(e,t.key);if(!Ee(r)||r.right===void 0)return;let n=r.right,a=Kc(e,t.key);if(a.length===0)return{...n};
 let i=[];for(let o of a){let s=Dp(e,o);s&&i.push(s)}return{...n,_children:i}};var gT=(e,t)=>e.length===t.length&&e.every((r,n)=>Object.is(r,t[n])),yT=(e,t)=>Object.is(e,t)||Iu(e,t),DD=(e,t,r,n=yT)=>{
-let a=(0,Wi.useRef)(void 0),i=()=>{let o=e.getState(),s=a.current;if(s&&s.state===o&&gT(s.inputs,r))return s.result;let l=t(
-o),c=s&&n(s.result,l)?s.result:l;return a.current={state:o,inputs:r,result:c},c};return(0,Wi.useSyncExternalStore)(e.subscribe,
-i,i)},MD=(e,t,r,n)=>{let a=(0,Wi.useRef)(void 0),i=()=>{let o=e.getState(),s=a.current,l=s&&gT(s.inputs,r)?s.snapshot:void 0,
+let a=(0,Hi.useRef)(void 0),i=()=>{let o=e.getState(),s=a.current;if(s&&s.state===o&&gT(s.inputs,r))return s.result;let l=t(
+o),c=s&&n(s.result,l)?s.result:l;return a.current={state:o,inputs:r,result:c},c};return(0,Hi.useSyncExternalStore)(e.subscribe,
+i,i)},MD=(e,t,r,n)=>{let a=(0,Hi.useRef)(void 0),i=()=>{let o=e.getState(),s=a.current,l=s&&gT(s.inputs,r)?s.snapshot:void 0,
 c=iR(l,o,t,n);return c!==l&&(s&&yT(s.snapshot.result,c.result)&&(c.result=s.snapshot.result),a.current={inputs:r,snapshot:c}),
-c.result};return(0,Wi.useSyncExternalStore)(e.subscribe,i,i)},[f3,h3]=Li("AppData",{ctx:{}}),m3={createAppInstance:Ou(),
+c.result};return(0,Hi.useSyncExternalStore)(e.subscribe,i,i)},[h3,m3]=Li("AppData",{ctx:{}}),g3={createAppInstance:Ou(),
 toOutputData:r0};var jD=(e,t)=>{switch(t){case"@root":return wT(e);case"@parent":return e.parentAppContext;case"@self":return e}return vT(
 e,t)},vT=(e,t)=>e.name===t?e:e.parentAppContext?vT(e.parentAppContext,t):null,bT=(e,t)=>t===void 0||e.namespace===t?e:e.
 parent?bT(e.parent,t):null,Gf=(e="@self")=>{let t=ND(),r=jD(t,e);if(!r)throw new Error(`App context not found for search\
  param ${e}`);return r},LD=e=>{let{namespace:t,pointerKey:r}=mT(e),{name:n}=Gf(t),a=PD();if(r)return{namespace:n,pointerKey:r};
 let i=bT(a,n);if(!i)throw new Error(`Pointer context not found for namespace ${n}`);return i},UD=(e,t)=>{let{store:r}=Gf(
-t);return DD(r,e,[e])};var FD=(e,t)=>UD(e,t),qi=e=>t=>FD(e,t),BD=e=>LD(e).pointerKey,HD=(e,t)=>{let r=BD(t),{store:n}=Gf(mT(t).namespace);return MD(
-n,a=>e(a,r),[e,r],r)},te=e=>t=>HD(e,t),g3=te(q),y3=te(uw),v3=te(Bi),b3=te(GP),w3=te(XP);var T3=te(QP);var k3=te(x(Ba,Ke));var S3=qi(pf),E3=qi(ff),x3=qi(bw),A3=qi(qf),_3=qi(zP),$3=qi(iC);var R3=te(Hf);var I3=te(VP),O3=te(qP);var C3=te(qC);var N3=te(cP),P3=te(rT),D3=te(Kc),M3=te(tT),j3=te(iP),L3=te(lP),U3=te(oP),F3=te(sP),B3=te(Yc),H3=te(VC),W3=te(mP);var wT=e=>{let{parentAppContext:t}=e;return t?wT(t):e};var q3=te(yP),V3=te(vP),z3=te(bP),Y3=te(wP),K3=te(TP),G3=te(kP),J3=te(SP),Z3=te(EP),X3=te(xP),Q3=te(AP),e4=te(_P),t4=te(
-$P),r4=te(RP),n4=te(IP),a4=te(OP),i4=te(CP),o4=te(NP),s4=te(PP),l4=te(DP),c4=te(MP),u4=te(jP),d4=te(LP),p4=te(UP),f4=te(
-FP),h4=te(BP),m4=te(HP),g4=te(WP);var[y4,v4]=Li("form");var Xf=e=>e,VD=V(Xf,e=>Wt(e,t=>t.name)),zD=V(Xf,e=>e.reduce((t,r)=>(t[r.name]={allowedChildTypes:[],icon:r.icon||"extens\
+t);return DD(r,e,[e])};var FD=(e,t)=>UD(e,t),qi=e=>t=>FD(e,t),BD=e=>LD(e).pointerKey,WD=(e,t)=>{let r=BD(t),{store:n}=Gf(mT(t).namespace);return MD(
+n,a=>e(a,r),[e,r],r)},re=e=>t=>WD(e,t),y3=re(q),v3=re(uw),b3=re(Bi),w3=re(GP),T3=re(XP);var k3=re(QP);var S3=re(x(Ba,Ke));var E3=qi(pf),x3=qi(ff),A3=qi(bw),_3=qi(qf),$3=qi(zP),R3=qi(iC);var I3=re(Wf);var O3=re(VP),C3=re(qP);var N3=re(qC);var P3=re(cP),D3=re(rT),M3=re(Kc),j3=re(tT),L3=re(iP),U3=re(lP),F3=re(oP),B3=re(sP),W3=re(Yc),H3=re(VC),q3=re(mP);var wT=e=>{let{parentAppContext:t}=e;return t?wT(t):e};var V3=re(yP),z3=re(vP),Y3=re(bP),K3=re(wP),G3=re(TP),J3=re(kP),Z3=re(SP),X3=re(EP),Q3=re(xP),e4=re(AP),t4=re(_P),r4=re(
+$P),n4=re(RP),a4=re(IP),i4=re(OP),o4=re(CP),s4=re(NP),l4=re(PP),c4=re(DP),u4=re(MP),d4=re(jP),p4=re(LP),f4=re(UP),h4=re(
+FP),m4=re(BP),g4=re(WP),y4=re(HP);var[v4,b4]=Li("form");var Xf=e=>e,VD=V(Xf,e=>Ht(e,t=>t.name)),zD=V(Xf,e=>e.reduce((t,r)=>(t[r.name]={allowedChildTypes:[],icon:r.icon||"extens\
 ion",color:r.color||"#9E9E9E",category:"plugins"},t),{})),YD=V(Xf,e=>e.map(t=>t.name)),KD=V(VD,st,(e,t)=>e[t]),GD=[Rs,Is,
 Os,Pi,Cs,Ns,Ni,la,ca],JD=e=>{let t=[...GD,oa,"textContent","subsection",_c,...YD(e)],r=zD(e),n=["appNode:folder",vs,la,ca];
 return{app:{allowedChildTypes:n,icon:"dashboard",color:"#3468b2"},screen:{allowedChildTypes:["appNode:tabGroup","form","\
@@ -3152,7 +3153,7 @@ icon:"attach_file",color:"#a18636",category:"input"},temporalInput:{allowedChild
 category:"input"},selectInput:{allowedChildTypes:[],icon:"arrow_drop_down_circle",color:"#ac4d39",category:"input"},variable:{
 allowedChildTypes:[],icon:"data_object",color:"#5c8599",category:"special"},function:{allowedChildTypes:[],icon:"functio\
 n",color:"#7b1fa2",category:"special"},const:{allowedChildTypes:[],icon:"pin",color:"#455a64",category:"special"},...r}},
-ZD=e=>Hb({t:Wb({rootType:"app",nodeTypes:e,iterationLabel:"@(value.label || value.name || 'New ' + (value.variant || val\
+ZD=e=>Wb({t:Hb({rootType:"app",nodeTypes:e,iterationLabel:"@(value.label || value.name || 'New ' + (value.variant || val\
 ue.type)) + (value.isRepeating ? '[...]' : '')",nounLabel:"@value.variant || value.type",label:"App Config"})}),Lv={anonOnly:"\
 public",hybrid:"public",userOnly:"private"},XD="data-degraded-node",QD=`<div ${XD}="true" role="alert" style="margin:8px\
  0;padding:8px 12px;border:1px solid #e6b800;border-radius:6px;background:#fff8e1;color:#8a6d00;font-size:0.875rem;">\u26A0\uFE0F \
@@ -3160,8 +3161,8 @@ This part of the page couldn't be displayed.</div>`,eM=e=>({type:oa,name:e,htmlT
 {value:Sc}),Un]),rM=pP(tM),nM=e=>typeof e=="string"&&e.length>0?`unnamed_${e.replace(/[^A-Za-z0-9_]/g,"_")}`:"unnamed",aM=(e,t,r={})=>{
 let n=(h,v=!1)=>{var b;let{t:T=[],value:k}=h,S=T.length>0?T.map(_=>n(_)):void 0,$;try{$=a(k)}catch(_){if(!r.lenient)throw _;
 return eM((b=k.name)!=null?b:"unnamed")}let N={...$,...v||$.name?{}:{name:nM(k.id)},children:S};return N.submitObjectType&&
-(N.children||(N.children=[]),N.children=[...N.children,...Bb()]),N},a=h=>{let v=i(h),b=A_.decode(v);if(HA(b))return b.right;
-let T=WA(b.left),k=mp(b.left),S=b.left.some(N=>N.context.some(_=>_.key==="columnBreaks")),$='Check that your node has a \
+(N.children||(N.children=[]),N.children=[...N.children,...Bb()]),N},a=h=>{let v=i(h),b=A_.decode(v);if(WA(b))return b.right;
+let T=HA(b.left),k=mp(b.left),S=b.left.some(N=>N.context.some(_=>_.key==="columnBreaks")),$='Check that your node has a \
 valid "type" property.';throw S&&($="columnBreaks format mismatch. System expects number[] (e.g., [2, 5, 7]) but you pro\
 vided responsive objects. Convert to legacy format or update types."),new Error(`\u{1F6A8} Design Node Error - ${T}
 \u{1F4CD} Location: ${k||"root"}
@@ -3175,7 +3176,7 @@ return _&&Lv[_]&&(N={...N,authMode:Lv[_]}),N}return h},s={def:ZD(JD(t)),instance
 id design node: ${l.left}`);let c=l.right,{value:u={type:"app",name:""},...d}=c,f={value:{...u,name:""},...d};try{return R(
 n(f,!0))}catch(h){return Pe(wA(h))}},iM=e=>e!==void 0&&!(typeof e=="object"&&e!==null&&!Array.isArray(e)&&Object.keys(e).
 length===0),ns=e=>{var t;if(!e||!e.data||e.data.length===0)return;let r=(t=e.data.find(o=>o.pointer==="value"))==null?void 0:
-t.value,n=iM(r),i={def:Hb({t:Wb({rootType:"app",nodeTypes:{}})}),instance:e};if(n){let o=q(i,"t");return Dp(i,o)}else{let o=q(
+t.value,n=iM(r),i={def:Wb({t:Hb({rootType:"app",nodeTypes:{}})}),instance:e};if(n){let o=q(i,"t");return Dp(i,o)}else{let o=q(
 i,"t"),s=Kc(i,o.key);if(s.length===0)return{type:"folder",name:""};let l=[];for(let c of s){let u=Dp(i,c);u&&l.push(u)}return{
 type:"folder",_children:l}}},kT=e=>({versionId:e.versionId,apiVersion:e.apiVersion,minClientVersion:e.minClientVersion,appConfig:ns(
 e.appConfig),users:ns(e.users),objectTypes:ns(e.objectTypes),objectInstances:ns(e.objectInstances),plugins:ns(e.plugins)}),
@@ -3186,7 +3187,7 @@ value",value:o}),i&&i.length>0&&(n.push({pointer:"expanded",value:!0}),a.push({p
 ST(c,`t[${u}]`,n,a)}));let l={data:n,lengths:a};return t&&(l.cursor=t),r&&(l.navStack=r),l},oM=e=>({versionId:e.versionId,
 apiVersion:e.apiVersion,minClientVersion:e.minClientVersion,appConfig:as(e.appConfig,e.appConfig?"t[0]":void 0),users:as(
 e.users,e.users?"t[0]":void 0),objectTypes:as(e.objectTypes,e.objectTypes?"t[0]":void 0),objectInstances:as(e.objectInstances,
-e.objectInstances?"t[0].t[0]":void 0),plugins:as(e.plugins,e.plugins?"t[0]":void 0)});var sM="\0ORGIGGLY_SANDBOXED_WIDGET\0",w4=kt.intersection([kt.type({kind:kt.literal("sandboxed-widget"),pluginName:kt.string,
+e.objectInstances?"t[0].t[0]":void 0),plugins:as(e.plugins,e.plugins?"t[0]":void 0)});var sM="\0ORGIGGLY_SANDBOXED_WIDGET\0",T4=kt.intersection([kt.type({kind:kt.literal("sandboxed-widget"),pluginName:kt.string,
 params:kt.UnknownRecord}),kt.partial({embedsThirdPartyMedia:kt.boolean,connections:kt.array(Ub),widgetOwner:kt.string,widgetVersion:kt.number,
 frameSize:Fb})]),lM=(e,t,{embedsThirdPartyMedia:r,connections:n,widgetOwner:a,widgetVersion:i,frameSize:o}={})=>{let s={
 kind:"sandboxed-widget",pluginName:e,params:t,...r?{embedsThirdPartyMedia:!0}:{},...n?.length?{connections:n}:{},...a!==
@@ -3194,27 +3195,27 @@ void 0?{widgetOwner:a}:{},...a!==void 0&&i!==void 0?{widgetVersion:i}:{},...o!==
 stringify(s)};var cM=({name:e,htmlTemplate:t,parameters:r,runtime:n,embedsThirdPartyMedia:a,connections:i,widgetOwner:o,widgetVersion:s,
 frameSize:l})=>(...c)=>{let u=r.reduce((d,f,h)=>(d[f.name||`param${h}`]=c[h],d),{});return n==="sandboxed"?lM(e,u,{embedsThirdPartyMedia:a,
 connections:i,widgetOwner:o,widgetVersion:s,frameSize:l}):String(OI(rf(t),u))},uM=e=>e.reduce((t,r)=>(t[r.name]=cM(r),t),
-{});var dM=ee.intersection([ee.type({name:ee.string}),Sc]),pM=ee.intersection([Sc,Un]),fM=ee.union([ee.literal("text"),ee.literal(
-"number"),ee.literal("boolean"),ee.literal("temporal")]),T4=fM.types.map(e=>e.value);var hM=ee.type({pointer:ee.string,value:ee.unknown}),mM=ee.type({pointer:ee.string,length:ee.number}),is=ee.partial({cursor:ee.string,
-navStack:ee.array(ee.string),data:ee.array(hM),lengths:ee.array(mM)}),k4=ee.intersection([ee.type({versionId:ee.string,appConfig:is,
-users:is,objectTypes:is,objectInstances:is,plugins:is}),ee.partial({apiVersion:ee.string,minClientVersion:ee.number})]),
-gM=ee.intersection([ee.type({id:ee.string,pointer:ee.string,type:ee.union([ee.literal("user"),ee.literal("group")])}),ee.partial(
-{name:ee.string,email:ee.string,isAdmin:ee.boolean,usernames:ee.string})]);var yM=e=>e,ET=V(yM,e=>e.fields.filter(t=>g$.is(t))),xT=V(ET,e=>Wt(e,t=>t.name)),x4=V(xT,st,(e,t)=>e[t]),vM=e=>{let t=e.
+{});var dM=te.intersection([te.type({name:te.string}),Sc]),pM=te.intersection([Sc,Un]),fM=te.union([te.literal("text"),te.literal(
+"number"),te.literal("boolean"),te.literal("temporal")]),k4=fM.types.map(e=>e.value);var hM=te.type({pointer:te.string,value:te.unknown}),mM=te.type({pointer:te.string,length:te.number}),is=te.partial({cursor:te.string,
+navStack:te.array(te.string),data:te.array(hM),lengths:te.array(mM)}),S4=te.intersection([te.type({versionId:te.string,appConfig:is,
+users:is,objectTypes:is,objectInstances:is,plugins:is}),te.partial({apiVersion:te.string,minClientVersion:te.number})]),
+gM=te.intersection([te.type({id:te.string,pointer:te.string,type:te.union([te.literal("user"),te.literal("group")])}),te.partial(
+{name:te.string,email:te.string,isAdmin:te.boolean,usernames:te.string})]);var yM=e=>e,ET=V(yM,e=>e.fields.filter(t=>g$.is(t))),xT=V(ET,e=>Ht(e,t=>t.name)),A4=V(xT,st,(e,t)=>e[t]),vM=e=>{let t=e.
 map(AT).filter(ro);return ya(["name",...t]).map(n=>`value.${n}`).join(" || ")},AT=e=>{let t=xT(e),r=t.name||t.Name;if(r)
-return r.name;let n=ET(e)[0];return n&&(n.type==="text"||n.type==="number")?n.name:"id"};var _T=["type","_scope","_groupKey"],A4=new Set(_T);var bM=e=>ro(e.type)&&ro(e.id),wM=e=>e,$T=V(wM,e=>e.types),_4=V($T,vM),TM=V($T,e=>Wt(e,t=>t.name)),kM=V(TM,st,(e,t)=>e[t]),
-$4=V(kM,e=>e&&AT(e));var RT=e=>e,SM=V(RT,e=>e.nodes),EM=V(RT,e=>e.plugins),I4=V(SM,EM,(e,t)=>ya([...e.map(r=>r.name),...t.map(r=>r.name)]));var xM=(e,t)=>({metaModel:e,repo:{objects:t}}),AM=e=>e,zs=e=>V(AM,t=>{let{data:r=[]}=t??{};return r.map(n=>Au(n.value)?{
-...n.value,pointer:n.pointer}:n.value).filter(e.is)}),_M=zs(S_),$M=zs(pM),RM=zs(m$),N4=zs(dM),Qf=zs(gM),IT=e=>e,OT=(e,{lenient:t}={})=>{
+return r.name;let n=ET(e)[0];return n&&(n.type==="text"||n.type==="number")?n.name:"id"};var _T=["type","_scope","_groupKey"],_4=new Set(_T);var bM=e=>ro(e.type)&&ro(e.id),wM=e=>e,$T=V(wM,e=>e.types),$4=V($T,vM),TM=V($T,e=>Ht(e,t=>t.name)),kM=V(TM,st,(e,t)=>e[t]),
+R4=V(kM,e=>e&&AT(e));var RT=e=>e,SM=V(RT,e=>e.nodes),EM=V(RT,e=>e.plugins),O4=V(SM,EM,(e,t)=>ya([...e.map(r=>r.name),...t.map(r=>r.name)]));var xM=(e,t)=>({metaModel:e,repo:{objects:t}}),AM=e=>e,zs=e=>V(AM,t=>{let{data:r=[]}=t??{};return r.map(n=>Au(n.value)?{
+...n.value,pointer:n.pointer}:n.value).filter(e.is)}),_M=zs(S_),$M=zs(pM),RM=zs(m$),P4=zs(dM),Qf=zs(gM),IT=e=>e,OT=(e,{lenient:t}={})=>{
 let r=e.versionId,n=e.apiVersion,a=RM(e.plugins),i=$M(e.objectInstances).filter(bM),o=aM(e.appConfig,a,{lenient:t});return P(
 o)?o:R({appConfig:o.right,users:e.users,objectTypes:_M(e.objectTypes),objectInstances:i,plugins:a,versionId:r,apiVersion:n})},
-IM=V(IT,e=>OT(e)),P4=V(IT,e=>OT(e,{lenient:!0})),CT=e=>e,OM=V(CT,e=>({types:e.objectTypes})),D4=V(CT,OM,(e,t)=>xM(t,e.objectInstances)),
-Zc=e=>e,NT=e=>{let[t]=Ic(e);return t},eh=e=>e.replace(/\.?value$/,""),PT=V(Qf,e=>Wt(e,t=>eh(t.pointer)));var th=V(Zc,PT,st,(e,t,r)=>{let n=t[r];if(!n)return;let{id:a,name:i=a,type:o,isAdmin:s}=n;if(o!=="group")return;let l=r?
+IM=V(IT,e=>OT(e)),D4=V(IT,e=>OT(e,{lenient:!0})),CT=e=>e,OM=V(CT,e=>({types:e.objectTypes})),M4=V(CT,OM,(e,t)=>xM(t,e.objectInstances)),
+Zc=e=>e,NT=e=>{let[t]=Ic(e);return t},eh=e=>e.replace(/\.?value$/,""),PT=V(Qf,e=>Ht(e,t=>eh(t.pointer)));var th=V(Zc,PT,st,(e,t,r)=>{let n=t[r];if(!n)return;let{id:a,name:i=a,type:o,isAdmin:s}=n;if(o!=="group")return;let l=r?
 th(e,NT(r)):void 0;return{id:a,name:i,parent:l,isAdmin:s}}),CM=V(Zc,PT,st,(e,t,r)=>{let n=t[r];if(!n)return;let{id:a,name:i=a,
 email:o,type:s,isAdmin:l}=n;if(s!=="user"||!o)return;let c=th(e,NT(r));return{id:a,name:i,email:o,parent:c,isAdmin:l}}),
 DT=V(Qf,e=>Sn(e,t=>t.type)),MT=V(Zc,DT,(e,t)=>(t.user||[]).flatMap(({pointer:a})=>{let i=CM(e,eh(a));return i?[i]:[]})),
-M4=V(Zc,DT,(e,t)=>t.group.flatMap(({pointer:n})=>{let a=th(e,eh(n));return a?[a]:[]})),NM=V(MT,e=>Wt(e,t=>t.email)),PM=V(
-MT,e=>Wt(e,t=>t.name)),j4=V(PM,st,(e,t)=>e[t]),L4=V(NM,st,(e,t)=>e[t]),Uv=e=>(e??"").split(/[\s,]+/).map(t=>t.trim().toLowerCase()).
-filter(t=>t&&t!=="anon"),U4=V(Qf,st,(e,t)=>{var r;let n=t.trim().toLowerCase();if(!n||n==="anon")return;let a=e.find(i=>i.
-type==="user"&&Uv(i.usernames).includes(n));if(a)return{id:a.id,name:(r=a.name)!=null?r:a.id,usernames:Uv(a.usernames)}});var F4=29*24*60*60*1e3;var jT=["flowStep:script","content:data-script","content:action"],Ys=[{name:"publishData",async:!0,signature:'publishDat\
+j4=V(Zc,DT,(e,t)=>t.group.flatMap(({pointer:n})=>{let a=th(e,eh(n));return a?[a]:[]})),NM=V(MT,e=>Ht(e,t=>t.email)),PM=V(
+MT,e=>Ht(e,t=>t.name)),L4=V(PM,st,(e,t)=>e[t]),U4=V(NM,st,(e,t)=>e[t]),Uv=e=>(e??"").split(/[\s,]+/).map(t=>t.trim().toLowerCase()).
+filter(t=>t&&t!=="anon"),F4=V(Qf,st,(e,t)=>{var r;let n=t.trim().toLowerCase();if(!n||n==="anon")return;let a=e.find(i=>i.
+type==="user"&&Uv(i.usernames).includes(n));if(a)return{id:a.id,name:(r=a.name)!=null?r:a.id,usernames:Uv(a.usernames)}});var B4=29*24*60*60*1e3;var jT=["flowStep:script","content:data-script","content:action"],Ys=[{name:"publishData",async:!0,signature:'publishDat\
 a({type: string, data: object | object[], scope?: "global" | "user" | "variant" | "group", variant?: string, groupKey?: \
 string}): {id: string, ...} | [{id: string, ...}, ...]',description:'Publishes one record (when `data` is an object) or \
 N records (when `data` is an array of objects) of the given object type. Returns the created record(s) with server-stamp\
@@ -3464,7 +3465,7 @@ it as a record, then writes the server-stamped `id`/`createdAt`/`createdBy` back
 ess snackbar. Returns the published record. Throws when there is no submit context or the publish fails \u2014 so a failing `\
 submit()` aborts the action's `navigate` step.",availableIn:["content:action"],examples:["submit()"],status:"legacy",use:"\
 a declared action or a flow `script` step that calls `publishData({type, data: {...}})` with the inputs named explicitly"}],
-DM=Ys.filter(e=>e.async).map(e=>e.name),B4=Ys.filter(e=>!e.async).map(e=>e.name),MM=e=>jT.some(t=>t===e),jM=e=>MM(e)?Ys.
+DM=Ys.filter(e=>e.async).map(e=>e.name),W4=Ys.filter(e=>!e.async).map(e=>e.name),MM=e=>jT.some(t=>t===e),jM=e=>MM(e)?Ys.
 filter(t=>t.availableIn.includes(e)).map(t=>t.name):[],LM=Object.fromEntries(Ys.map(e=>[e.name,async()=>{throw new Error(
 `${e.name} isn't available in a test pack: stub it in hosts.asyncHosts`)}])),UM=e=>{if(!P(e))return e;let t=e.left;return{
 left:"failingExpression"in t?{message:t.message,expression:t$(t.failingExpression)}:{message:t.message,expression:t.source}}},
@@ -3477,7 +3478,7 @@ urce by any node in this config \u2014 the live app would never load them. Decla
 {dataType, source: "storage"}) or remove the fixture records.`);let u=(n=t.records)!=null?n:[],d=u.filter(_=>_.isDeleted!==
 !0),f=aO(o.right.objectTypes),h=u.filter(_=>_.isDeleted===!0&&f.has(_.type)),v={objects:[...o.right.objectInstances,...d],
 ...h.length?{deleted:h}:{}},b=FM(t.plugins?{...uM(o.right.plugins),...t.context}:(a=t.context)!=null?a:{}),T=OD(s,b,v);CD(
-T,(i=t.init)!=null?i:{});let k=()=>T.getState(),S=[],$=_=>{let L=Wa(k(),_);return Ee(L)&&L.right===!0},N=_=>{let L=q(k(),
+T,(i=t.init)!=null?i:{});let k=()=>T.getState(),S=[],$=_=>{let L=Ha(k(),_);return Ee(L)&&L.right===!0},N=_=>{let L=q(k(),
 _);for(;L;){if($(L.key))return!1;L=Zr(k(),L.key)}return!0};return{...T,evalAt:(_,L="")=>Ke(br(k(),_.startsWith("@")?_:`@${_}`,
 L)),value:_=>Ke(cr(k(),_)),lengthOf:_=>Ke(Ba(k(),_)),setValue:(_,L)=>{T.api.updateValue(_,L)},clearValue:_=>{T.api.clearSubtree(
 _)},setCursor:(_,L)=>{T.api.setCursor(_,L)},isVisible:N,visibleChildren:_=>N(_)?Bi(k(),_).map(L=>L.key):[],runningSlot:_=>{
@@ -3487,15 +3488,15 @@ k(),_).map(L=>L.key),renderHtml:_=>{let L=q(k(),_).node.htmlTemplate;if(typeof L
 ate at pointer "${_}"`);let B=rf(L);if(!B.startsWith("@"))return B;let G=Ke(br(k(),B,_));if(G!==void 0&&typeof G!="strin\
 g")throw new Error(`htmlTemplate at "${_}" evaluated to a non-string (${JSON.stringify(G)}); the renderer rejects it. Wr\
 ap a html\`\u2026\` result in a template: @\`\${html\`\u2026\`}\``);return String(G)},widgetCommands:S,nodeAt:_=>q(k(),_).
-node,runScriptAt:(_,L,B,G)=>{let H=B??q(k(),_).node.script;if(typeof H!="string"||H.length===0)throw new Error(`no scrip\
+node,runScriptAt:(_,L,B,G)=>{let W=B??q(k(),_).node.script;if(typeof W!="string"||W.length===0)throw new Error(`no scrip\
 t found at pointer "${_}"`);let he=async(...Te)=>{(Te.length===1&&Array.isArray(Te[0])?Te[0]:Te).map(tt=>{let Bt=ss(k(),
 _,String(tt));if(Bt===void 0)throw new Error(`clearValues: no node named "${String(tt)}" is in scope here`);return Bt}).
 forEach(tt=>T.api.clearSubtree(tt))},ne=async(Te,Je,Ze)=>{let tt=ss(k(),_,String(Te));if(tt===void 0)throw new Error(`se\
 ndToWidget: no node named "${String(Te)}" is in scope here`);if(!q(k(),tt).node.pluginName)throw new Error(`sendToWidget\
 : "${String(Te)}" is not a widget node`);S.push({widget:String(Te),key:tt,command:String(Je),...Ze===void 0?{}:{args:Ze}})},
-Z=async Te=>{T.api.updateValue(q(k(),_).key,Te)},Ie=async Te=>{T.api.bulkAction(MR(k(),_,Te))};return FO(k(),_,H,{...L,asyncHosts:{
-...LM,clearValues:he,sendToWidget:ne,setValue:Z,setValues:Ie,...L.asyncHosts}},G).then(UM)}}},HM=["id",..._T],Fv=e=>Object.
-fromEntries(Object.entries(e).filter(([t])=>!HM.includes(t))),Bv=e=>typeof e=="object"&&e!==null&&!Array.isArray(e),WM=(e=[])=>{
+Z=async Te=>{T.api.updateValue(q(k(),_).key,Te)},Ie=async Te=>{T.api.bulkAction(MR(k(),_,Te))};return FO(k(),_,W,{...L,asyncHosts:{
+...LM,clearValues:he,sendToWidget:ne,setValue:Z,setValues:Ie,...L.asyncHosts}},G).then(UM)}}},WM=["id",..._T],Fv=e=>Object.
+fromEntries(Object.entries(e).filter(([t])=>!WM.includes(t))),Bv=e=>typeof e=="object"&&e!==null&&!Array.isArray(e),HM=(e=[])=>{
 let t=new Map(e.map(({id:o,type:s,...l})=>[`${s}/${o}`,l])),r=[],n=(o,s)=>{let l=String(s);if(typeof s!="string"||l.split(
 "/").some(c=>c.length===0))throw new Error(`${o}: path "${l}" has an empty segment`);return l};return{writes:r,record:o=>t.
 get(o),asyncHosts:{setRealtime:async(o,s)=>{if(n("setRealtime",o),!Bv(s))throw new Error("setRealtime: `value` must be a\
@@ -3531,15 +3532,15 @@ tack entry.",fixHint:"Use `back()`; to go to a specific screen use `navigate('sc
 if(!ia(e)||e.type!=="ObjectExpression")return;let r=Array.isArray(e.properties)?e.properties:[];for(let n of r){if(!ia(n)||
 n.type!=="Property"||n.computed===!0)continue;let a=n.key;if((ia(a)?a.type==="Identifier"&&typeof a.name=="string"?a.name:
 nh(a):void 0)===t)return n.value}},XM=e=>ia(e)?e.type==="ObjectExpression"?[e]:e.type==="ArrayExpression"&&Array.isArray(
-e.elements)?e.elements.filter(t=>ia(t)&&t.type==="ObjectExpression"):[]:[],Hv=(e,t)=>(r,n)=>{var a;let i=n.objectTypeFieldTypes,
+e.elements)?e.elements.filter(t=>ia(t)&&t.type==="ObjectExpression"):[]:[],Wv=(e,t)=>(r,n)=>{var a;let i=n.objectTypeFieldTypes,
 [o]=rh(r),s=nh(dp(o,"type"));if(i===void 0||s===void 0)return[];let l=i.get(s);if(l===void 0)return[];let c=(a=[...l].find(
 ([,u])=>u.kind==="builtin"&&u.name==="parentRef"))==null?void 0:a[0];return c===void 0?[]:XM(dp(o,t)).filter(u=>dp(u,"_p\
 arent")!==void 0).map(()=>({path:n.path,kind:"tree-mixed-parent-spellings",message:`${e} writes \`_parent\` on a \`${s}\`\
 , but \`${s}\` declares the \`parentRef\` field \`${c}\`, so the tree reads only \`${c}\` and ignores \`_parent\`.`,fixHint:`\
 Write the parent's id to \`${c}\` instead (\`${c}: <parent id>\`), or remove the \`parentRef\` field from \`${s}\` to use\
- the implicit \`_parent\` link everywhere.`,severity:"error"}))},W4=new Map([...[...LT].map(e=>[e,JM(e)]),["back",ZM],["\
-publishData",Hv("publishData","data")],["updateData",Hv("updateData","patch")]]),q4=new RegExp(`\\b(?:${[...LT].join("|")}\
-)\\(`);var UT=1024*1024,QM=1024*UT;var V4={free:250*UT,paid:5*QM};var ej=FT.keyof({Person:null});var tj=D.intersection([D.type({name:D.string}),D.partial({type:D.string})]),BT=D.intersection([D.type({name:D.string,fields:D.array(
+ the implicit \`_parent\` link everywhere.`,severity:"error"}))},q4=new Map([...[...LT].map(e=>[e,JM(e)]),["back",ZM],["\
+publishData",Wv("publishData","data")],["updateData",Wv("updateData","patch")]]),V4=new RegExp(`\\b(?:${[...LT].join("|")}\
+)\\(`);var UT=1024*1024,QM=1024*UT;var z4={free:250*UT,paid:5*QM};var ej=FT.keyof({Person:null});var tj=D.intersection([D.type({name:D.string}),D.partial({type:D.string})]),BT=D.intersection([D.type({name:D.string,fields:D.array(
 tj)}),D.partial({description:D.string,wellKnown:ej})]),rj=D.keyof({appFeature:null,none:null}),nj=D.keyof({host:null,global:null,
 user:null,group:null}),aj=D.partial({types:D.array(BT),scope:nj,nav:rj,plugins:D.array(D.string)}),ij=D.intersection([D.type(
 {screen:D.string,title:D.string}),D.partial({pic:D.string})]),oj=D.intersection([D.type({name:D.string,shape:D.union([D.string,
@@ -3549,12 +3550,12 @@ slots:D.array(oj)})]),lj=D.partial({entities:D.array(D.string),seedSlots:D.array
 uj=D.intersection([D.type({id:D.string,version:D.number,description:D.string,requires:aj,provides:sj}),D.partial({params:lj,
 seams:D.array(cj)})]),dj=D.partial({nav:D.array(D.unknown),navFolder:D.string,notifications:D.array(D.unknown)}),pj=D.partial(
 {appConfig:D.array(D.unknown),objectTypes:D.array(D.unknown),objectInstances:D.array(D.unknown),plugins:D.array(D.unknown),
-shell:dj}),z4=D.type({manifest:uj,body:pj});var Y4=new Uint32Array([1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,
+shell:dj}),Y4=D.type({manifest:uj,body:pj});var K4=new Uint32Array([1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,
 310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,
 1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,
 773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,
 3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,
-1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298]);var K4=[...y$];var fj={if:{min:3,max:3},and:{min:0,max:null},or:{min:0,max:null},length:{min:1,max:1},sum:{min:1,max:1},avg:{min:1,max:1},
+1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298]);var G4=[...y$];var fj={if:{min:3,max:3},and:{min:0,max:null},or:{min:0,max:null},length:{min:1,max:1},sum:{min:1,max:1},avg:{min:1,max:1},
 min:{min:0,max:null},max:{min:0,max:null},first:{min:1,max:1},last:{min:1,max:1},flatten:{min:1,max:1},clamp:{min:3,max:3},
 split:{min:1,max:2},join:{min:1,max:2},concat:{min:0,max:null},upper:{min:1,max:1},lower:{min:1,max:1},floor:{min:1,max:1},
 ceil:{min:1,max:1},round:{min:1,max:1},abs:{min:1,max:1},pow:{min:2,max:2},exp:{min:1,max:1},log:{min:1,max:2},sqrt:{min:1,
@@ -3566,7 +3567,7 @@ min:1,max:1},escapeHtml:{min:1,max:1},safeCssColor:{min:1,max:2},urlEncode:{min:
 min:1,max:2},progressRing:{min:1,max:2},sparkline:{min:1,max:2},now:{min:0,max:0},nextOccurrence:{min:3,max:4},byId:{min:2,
 max:2},forEach:{min:2,max:2},filter:{min:2,max:2},map:{min:2,max:2},reduce:{min:2,max:3},times:{min:2,max:2},every:{min:2,
 max:2},some:{min:2,max:2},find:{min:2,max:2},findIndex:{min:2,max:2},count:{min:1,max:2},groupBy:{min:2,max:2},sumBy:{min:2,
-max:2}};var G4=new Set(Ys.map(e=>e.name));var J4=new Map(jT.map(e=>[e,new Set(jM(e))])),Z4=new Set(DM);var X4=new Map(Object.entries(fj));var hj=[{attribute:"data-action",label:"Declared action",html:'<button data-action="openTab" data-param-id="${id}">Open<\
+max:2}};var J4=new Set(Ys.map(e=>e.name));var Z4=new Map(jT.map(e=>[e,new Set(jM(e))])),X4=new Set(DM);var Q4=new Map(Object.entries(fj));var hj=[{attribute:"data-action",label:"Declared action",html:'<button data-action="openTab" data-param-id="${id}">Open<\
 /button>',purpose:"Invoke a named action declared in the node's `actions` field \u2014 a `script`; to move screens it calls `\
 navigate('screen')`, usually as the last line. `data-param-*` values are render-time interpolated literals, read into `$\
 params` with no click-time evaluation. If the action declares `confirm`, the click asks first and the script runs only o\
@@ -3596,7 +3597,7 @@ s on `rel=` too",status:"legacy"},{attribute:"rel",label:"Navigate from list ite
 From a repeating section \u2014 the destination inherits the current item's scope. Resolves *relative to the clicked row*, so\
  it can only reach a screen nested inside that same subsection",status:"legacy"},{attribute:"rel",label:"Seed a form tar\
 get",html:'<a rel="formScreen" param="expression">Edit</a>',purpose:"Writes the evaluated value at the destination point\
-er before navigating. **Forms only** \u2014 a flow reads `data-args`/`$args`, never `param`",status:"legacy"}],Q4=hj.map(
+er before navigating. **Forms only** \u2014 a flow reads `data-args`/`$args`, never `param`",status:"legacy"}],eB=hj.map(
 e=>e.attribute).filter((e,t,r)=>r.indexOf(e)===t),Xc=[{id:"rel",tokens:["rel="],attributes:["rel"],fixHint:'Declare an a\
 ction whose script ends with navigate("screen") and reference it via data-action instead.',prompt:{order:1,line:'`rel="s\
 creen"` / `href="screen" data-args=\u2026` \u2192 an action whose script calls `navigate(\'screen\', {id: $params.id})`'}},
@@ -3615,11 +3616,11 @@ ead.",prompt:{order:4,line:'`data-speak=\u2026` \u2192 an action whose `script` 
 ion="stop"` \u2192 `stopSpeech()`'}},{id:"href-pop",tokens:['href="@pop"'],attributes:[],prompt:{order:6,line:'`href="@p\
 op"` \u2192 an action whose script is `back()`'}},{id:"href-submit",tokens:['href="@submit"'],attributes:[],prompt:{order:5,
 line:'`href="@submit"` \u2192 an action whose `script` calls `publishData({type, data: {\u2026}})`, naming each input'}}],
-mj=Object.fromEntries(Xc.map(e=>[e.id,e]));var eB=Xc.flatMap(e=>[...e.tokens]),tB=Xc.filter(e=>e.prompt!==void 0).sort((e,t)=>e.prompt.order-t.prompt.order).map(e=>e.
-prompt.line);var rB=mj.rel,nB=Xc.filter(e=>e.id!=="rel"&&e.attributes.length>0);var gj=["versionId","apiVersion","appConfig","objectTypes","objectInstances","plugins","users"],yj=["orgSummary","minCli\
-entVersion"],aB=[...gj,...yj];var iB=new Map(Object.entries(D_));var oB=new Map(Object.entries(M_)),sB=new Map(Object.entries(j_).map(([e,t])=>[e,Object.entries(t)])),Wv,lB=Object.entries(
-(Wv=L_.objectTypeField)!=null?Wv:{});var vj=["archiveData","archiveId"],cB=["archiveType",...vj];var uB=bc.Allow.OBJ|bc.Allow.ARR;var dB=[...wb].filter(e=>e!=="variable");var bj="| `customize` | `feature`, `reason` | declares that you are changing an installed feature's own nodes. Without i\
-t, the closing gate refuses any change inside a `feature-\u2026` folder |",pB=`
+mj=Object.fromEntries(Xc.map(e=>[e.id,e]));var tB=Xc.flatMap(e=>[...e.tokens]),rB=Xc.filter(e=>e.prompt!==void 0).sort((e,t)=>e.prompt.order-t.prompt.order).map(e=>e.
+prompt.line);var nB=mj.rel,aB=Xc.filter(e=>e.id!=="rel"&&e.attributes.length>0);var gj=["versionId","apiVersion","appConfig","objectTypes","objectInstances","plugins","users"],yj=["orgSummary","minCli\
+entVersion"],iB=[...gj,...yj];var oB=new Map(Object.entries(D_));var sB=new Map(Object.entries(M_)),lB=new Map(Object.entries(j_).map(([e,t])=>[e,Object.entries(t)])),Hv,cB=Object.entries(
+(Hv=L_.objectTypeField)!=null?Hv:{});var vj=["archiveData","archiveId"],uB=["archiveType",...vj];var dB=bc.Allow.OBJ|bc.Allow.ARR;var pB=[...wb].filter(e=>e!=="variable");var bj="| `customize` | `feature`, `reason` | declares that you are changing an installed feature's own nodes. Without i\
+t, the closing gate refuses any change inside a `feature-\u2026` folder |",fB=`
 
 ## Installed features
 
@@ -3628,7 +3629,7 @@ inside one only when the request needs it, and declare the change first:
 
 | op | fields | what it does |
 |---|---|---|
-${bj}`;var fB=new Set("a an the and or for of to in on with my our your me i we it its this that app apps application something\
+${bj}`;var hB=new Set("a an the and or for of to in on with my our your me i we it its this that app apps application something\
  some thing things help keep can like want make build create need would should could be is are was let lets using use si\
 mple new tool tools just also all any".split(" ")),wj=e=>e.length>4&&e.endsWith("ies")?`${e.slice(0,-3)}y`:e.length>3&&e.
 endsWith("s")&&!e.endsWith("ss")?e.slice(0,-1):e;var Tj=[[["chat","tutor","talk","conversation","speak","spoken","voice"],["ai-chat"]],[["ai","generate","generated","gen\
@@ -3639,36 +3640,37 @@ vise","revision","flashcard","exam","study","learn","lesson"],["flows","tabs"]],
 ["push"]],[["video","call","youtube"],["video"]],[["music","song","audio","jingle","playlist","podcast"],["audio"]],[["m\
 ap","trip","travel","holiday","itinerary","route"],["maps"]],[["login","member","private","pin"],["org-login","auth-priv\
 ate"]],[["team","group","share","shared","friend"],["group-scoped","realtime"]],[["personal","journal","diary"],["user-s\
-coped"]]],hB=new Map(Tj.flatMap(([e,t])=>e.map(r=>[wj(r),t])));var Ti=1024*1024,mB={flat:[{type:/^image\//,maxBytes:10*Ti},{type:/^audio\//,maxBytes:10*Ti},{type:/^video\//,maxBytes:30*
-Ti}],images:[{type:/^image\//,maxBytes:10*Ti}],audio:[{type:/^audio\//,maxBytes:5*Ti}]},gB=30*Ti;var kj=Ge.intersection([Ge.type({name:Ge.string}),Ge.partial({parent:Ge.union([Ge.string,Ge.null])})]),Sj=Ge.type({orgIds:Ge.array(
-Ge.string)}),yB=Ge.partial({folders:Ge.record(Ge.string,kj),containers:Ge.record(Ge.string,Sj),folderOrder:Ge.array(Ge.string)});var WT=C.keyof({new:null,claimed:null,"fixed-draft":null,published:null,closed:null});var Ej=C.keyof({fixed:null,"wont-fix":null,duplicate:null,"not-a-bug":null,forwarded:null});var xj=C.keyof({problem:null,idea:null}),re=e=>C.union([e,C.null]),Aj=C.intersection([C.type({qualifiedOrgId:C.string}),
-C.partial({configSource:re(C.string),versionId:re(C.string),previewDraft:re(C.boolean),variant:re(C.string)})]),_j=C.intersection(
-[C.type({name:C.string,captured:C.boolean}),C.partial({owner:re(C.string),hostKey:re(C.string),fullscreen:re(C.boolean)})]),
-$j=C.intersection([C.type({pathname:C.string}),C.partial({search:re(C.string),pointerKey:re(C.string),screenLabel:re(C.string),
-widgets:re(C.array(_j))})]),Rj=C.partial({buildCommit:C.string,buildTimestamp:C.string,capabilityVersion:C.number,userAgent:C.string,
-platform:C.string,language:C.string,timezone:C.string,viewport:C.type({w:C.number,h:C.number}),dpr:C.number,standalone:C.boolean,
-online:C.boolean,touch:C.boolean});var Ij=C.keyof({gap:null,friction:null,bug:null,docs:null}),Oj=C.intersection([C.type({kind:Ij}),C.partial({model:re(C.string),
-ogVersion:re(C.string),pluginVersion:re(C.string),app:re(C.string)})]),Cj=C.intersection([C.type({idea:C.string,firstName:C.string}),
-C.partial({audience:re(C.string),tracks:re(C.string),privacy:re(C.string),feel:re(C.string),extra:re(C.string)})]),Nj=C.intersection(
-[C.type({at:C.string}),C.partial({choice:re(C.number),text:re(C.string)})]),Pj=C.intersection([C.type({text:C.string,askedAt:C.string,
-askedBy:C.string}),C.partial({choices:re(C.array(C.string)),answer:re(Nj)})]);var qT=C.keyof({reporter:null,builder:null}),Dj=C.partial({screenshot:C.type({path:C.string,bytes:C.number,w:C.number,h:C.number}),
-state:C.type({path:C.string,bytes:C.number})}),VT={statusNote:re(C.string),branch:re(C.string),prUrl:re(C.string),resolution:re(
-Ej),forwardedTo:re(C.string),publicTitle:re(C.string),publicLine:re(C.string),creditName:re(C.string),app:re(C.string)},
-vB=C.intersection([C.type({id:C.string,createdAt:C.string,reporterUid:C.string,description:C.string,target:Aj,location:$j,
-status:WT}),C.partial({reporterUsername:re(C.string),reporterIsOwner:re(C.boolean),emailUpdates:re(C.boolean),kind:re(xj),
-forwardedFrom:re(C.string),platform:re(Oj),wish:re(Cj),noQuestions:re(C.boolean),questions:re(C.array(Pj)),waiting:re(qT),
-client:re(Rj),attachments:re(Dj),...VT,statusUpdatedAt:re(C.string),statusUpdatedBy:re(C.string)})]),bB=C.intersection([
-C.type({status:WT,statusUpdatedAt:C.string,statusUpdatedBy:C.string}),C.partial({...VT,waiting:re(qT)})]);var Mj=[{key:"idea",label:"What's your idea, in a sentence a stranger would understand?",short:"your idea",required:!0},
+coped"]]],mB=new Map(Tj.flatMap(([e,t])=>e.map(r=>[wj(r),t])));var Ti=1024*1024,gB={flat:[{type:/^image\//,maxBytes:10*Ti},{type:/^audio\//,maxBytes:10*Ti},{type:/^video\//,maxBytes:30*
+Ti}],images:[{type:/^image\//,maxBytes:10*Ti}],audio:[{type:/^audio\//,maxBytes:5*Ti}]},yB=30*Ti;var kj=Ge.intersection([Ge.type({name:Ge.string}),Ge.partial({parent:Ge.union([Ge.string,Ge.null])})]),Sj=Ge.type({orgIds:Ge.array(
+Ge.string)}),vB=Ge.partial({folders:Ge.record(Ge.string,kj),containers:Ge.record(Ge.string,Sj),folderOrder:Ge.array(Ge.string)});var HT=C.keyof({new:null,claimed:null,"fixed-draft":null,published:null,closed:null});var Ej=C.keyof({fixed:null,"wont-fix":null,duplicate:null,"not-a-bug":null,forwarded:null});var xj=C.keyof({problem:null,idea:null}),Q=e=>C.union([e,C.null]),Aj=C.intersection([C.type({qualifiedOrgId:C.string}),C.partial(
+{configSource:Q(C.string),versionId:Q(C.string),previewDraft:Q(C.boolean),variant:Q(C.string)})]),_j=C.intersection([C.type(
+{name:C.string,captured:C.boolean}),C.partial({owner:Q(C.string),hostKey:Q(C.string),fullscreen:Q(C.boolean)})]),$j=C.intersection(
+[C.type({pathname:C.string}),C.partial({search:Q(C.string),pointerKey:Q(C.string),screenLabel:Q(C.string),widgets:Q(C.array(
+_j))})]),Rj=C.partial({buildCommit:C.string,buildTimestamp:C.string,capabilityVersion:C.number,userAgent:C.string,platform:C.string,
+language:C.string,timezone:C.string,viewport:C.type({w:C.number,h:C.number}),dpr:C.number,standalone:C.boolean,online:C.boolean,
+touch:C.boolean});var Ij=C.keyof({gap:null,friction:null,bug:null,docs:null}),Oj=C.intersection([C.type({kind:Ij}),C.partial({model:Q(C.string),
+ogVersion:Q(C.string),pluginVersion:Q(C.string),app:Q(C.string)})]),Cj=C.intersection([C.type({idea:C.string,firstName:C.string}),
+C.partial({audience:Q(C.string),tracks:Q(C.string),privacy:Q(C.string),feel:Q(C.string),extra:Q(C.string)})]),Nj=C.intersection(
+[C.type({sentAt:C.string,expiresAt:C.string}),C.partial({name:Q(C.string),declinedAt:Q(C.string)})]),Pj=C.intersection([
+C.type({at:C.string}),C.partial({choice:Q(C.number),text:Q(C.string)})]),Dj=C.intersection([C.type({text:C.string,askedAt:C.string,
+askedBy:C.string}),C.partial({choices:Q(C.array(C.string)),answer:Q(Pj)})]);var qT=C.keyof({reporter:null,builder:null}),Mj=C.partial({screenshot:C.type({path:C.string,bytes:C.number,w:C.number,h:C.number}),
+state:C.type({path:C.string,bytes:C.number})}),VT={statusNote:Q(C.string),branch:Q(C.string),prUrl:Q(C.string),resolution:Q(
+Ej),forwardedTo:Q(C.string),publicTitle:Q(C.string),publicLine:Q(C.string),creditName:Q(C.string),app:Q(C.string)},bB=C.intersection(
+[C.type({id:C.string,createdAt:C.string,reporterUid:C.string,description:C.string,target:Aj,location:$j,status:HT}),C.partial(
+{reporterUsername:Q(C.string),reporterIsOwner:Q(C.boolean),emailUpdates:Q(C.boolean),kind:Q(xj),forwardedFrom:Q(C.string),
+platform:Q(Oj),wish:Q(Cj),invite:Q(Nj),builderUid:Q(C.string),noQuestions:Q(C.boolean),questions:Q(C.array(Dj)),waiting:Q(
+qT),client:Q(Rj),attachments:Q(Mj),...VT,statusUpdatedAt:Q(C.string),statusUpdatedBy:Q(C.string)})]),wB=C.intersection([
+C.type({status:HT,statusUpdatedAt:C.string,statusUpdatedBy:C.string}),C.partial({...VT,waiting:Q(qT)})]);var jj=[{key:"idea",label:"What's your idea, in a sentence a stranger would understand?",short:"your idea",required:!0},
 {key:"audience",label:"Who will use it, and what's the one thing they'll come to do?",short:"who will use it",required:!1},
 {key:"tracks",label:"What does it need to keep track of? (members, fixtures, recipes, \u2026)",short:"what it keeps trac\
 k of",required:!1},{key:"privacy",label:"Does anything need to be private, or different for each person?",short:"what's \
 private",required:!1},{key:"feel",label:"What should it be called, and how should it feel?",short:"its name and feel",required:!1},
-{key:"extra",label:"Anything else we should know?",short:"anything else",required:!1}];var wB=Mj.map(e=>e.key).filter(e=>e!=="idea");var TB=24*60*60*1e3;var jj=e=>`orgiggly/appFacets/${e}`;var kB=jj("").replace(/\/$/,"");import Lj from"node:fs";var Uj=e=>{if(e===null||typeof e!="object")return!1;let t=e.appConfig;if(!t||typeof t!="object")return!1;let r=t;return Array.
+{key:"extra",label:"Anything else we should know?",short:"anything else",required:!1}];var TB=jj.map(e=>e.key).filter(e=>e!=="idea");var kB=24*60*60*1e3;var Lj=e=>`orgiggly/appFacets/${e}`;var SB=Lj("").replace(/\/$/,"");import Uj from"node:fs";var Fj=e=>{if(e===null||typeof e!="object")return!1;let t=e.appConfig;if(!t||typeof t!="object")return!1;let r=t;return Array.
 isArray(r.data)&&Array.isArray(r.lengths)?!1:!!(Array.isArray(r._children)||r.type==="app")},zT=e=>e instanceof Error?e.
-message:String(e),ah=e=>typeof e=="object"&&e!==null&&!Array.isArray(e),Fj=e=>ah(e)&&Uj(e),Bj=e=>ah(e)&&ah(e.appConfig)&&
-Array.isArray(e.appConfig.data)&&Array.isArray(e.appConfig.lengths),YT=e=>{let t;try{t=Lj.readFileSync(e,"utf8")}catch(n){
+message:String(e),ah=e=>typeof e=="object"&&e!==null&&!Array.isArray(e),Bj=e=>ah(e)&&Fj(e),Wj=e=>ah(e)&&ah(e.appConfig)&&
+Array.isArray(e.appConfig.data)&&Array.isArray(e.appConfig.lengths),YT=e=>{let t;try{t=Uj.readFileSync(e,"utf8")}catch(n){
 return Pe(`cannot read ${e}: ${zT(n)}`)}let r;try{r=JSON.parse(t)}catch(n){return Pe(`${e} is not valid JSON: ${zT(n)}`)}
-return Fj(r)?R(r):Bj(r)?R(kT(r)):Pe(`${e} is not an org config (no appConfig in tree or pointer format)`)};var DB=e=>{let t=typeof e=="string"&&!e.startsWith("file:")?e:Hj(e),r=YT(t);if(P(r))throw new Error(r.left);return r.right};export{BM as createOrgPackApi,WM as createRealtimeStore,DB as loadOrgTree};
+return Bj(r)?R(r):Wj(r)?R(kT(r)):Pe(`${e} is not an org config (no appConfig in tree or pointer format)`)};var MB=e=>{let t=typeof e=="string"&&!e.startsWith("file:")?e:Hj(e),r=YT(t);if(P(r))throw new Error(r.left);return r.right};export{BM as createOrgPackApi,HM as createRealtimeStore,MB as loadOrgTree};
 /*! Bundled license information:
 
 react/cjs/react.production.js:

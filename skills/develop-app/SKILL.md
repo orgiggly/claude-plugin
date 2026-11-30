@@ -906,8 +906,19 @@ own; `2>&1` mixes the summary into the JSON and it no longer parses.
 
 A live / multiplayer app's rules run on the server. A **new** app's draft runs
 them too, so until its first promote the preview is a real, playable game. Once
-an app is live, its draft doesn't: a changed rule only runs after
-`promote-draft`, so the preview can't show whether it fires. Either way, a rule
+an app is live, its own draft doesn't (it shares the live game's data), so to
+play a change before it goes live, save the draft and then make a test copy:
+
+```bash
+og test-copy {appname}
+```
+
+It copies the draft into `{appname}-test`, an app that is never published: its
+draft runs the rules on its own data, so live players are never touched, and it
+takes none of the user's app slots. Give the user its `?preview=draft` link
+(with a friend, for a multiplayer game). `og transition-rules {appname}-test`
+shows which rules fired. Running it again refreshes the copy. When the change
+works, promote the real app, then `og delete-org {appname}-test`. Either way, a rule
 whose `condition` is subtly wrong validates clean and then **silently never
 fires**. So whenever the config has `app.transitions`, run them through the real
 engine on your machine before every publish:

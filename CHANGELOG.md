@@ -3,6 +3,10 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.58.0
+
+- **Play a change to a live game before it goes live.** A live multiplayer app's own draft can't run its game rules, because it shares the live game's data. `og test-copy <app>` copies the draft into `<app>-test`, an app that's never published: its draft runs the rules on its own data, so you and a friend can play the change without touching anyone's real game. It takes none of your app slots, running it again refreshes it, and it can't be published. When the change works, promote the real app and delete the copy.
+
 ## 0.57.0
 
 - **Build a wish someone sent you by name.** A friend or family member can send you a link to their wish. Once you say yes on it, `og report watch` hands you that wish (and nobody else's watch sees it), and you build it as you would any wish. Change requests on an app you build reach your watch only, and stop reaching you if someone else becomes its builder.
