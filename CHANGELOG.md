@@ -3,6 +3,10 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.55.0
+
+- **An app you build for someone's wish belongs to them.** It's made with `og create-org … --for-wish <ref>`, lives in your namespace, and counts against the wish owner's plan, never yours. You stay its builder and an admin.
+
 ## 0.54.0
 
 - **Widgets can start at the right size.** Give a widget's plugin a `frameSize` (an aspect ratio, a fixed extra height, min and max, and extra height for touch-only controls) and a first-time visitor's frame starts at that height instead of 150px, so nothing below it jumps when the widget loads. `og reference widgets` shows how to work out the numbers.

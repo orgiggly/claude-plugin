@@ -1019,7 +1019,10 @@ og update-org {username}/{appname} --data "{appname}/config.json" --draft
 ```
 
 (The creator identity and org association come from the signed-in session — no
-extra step.) **Then check the draft yourself, every time** — don't ask the user
+extra step.) **Building a wish** (watch-reports sent you here with a wish's ref)? Add
+`--for-wish <ref>` to the CREATE line: the app goes in your namespace as usual but
+belongs to the wisher, and counts against their plan, not yours. You stay its builder
+and an admin, so every later step here works the same. **Then check the draft yourself, every time** — don't ask the user
 to click around to find out whether it works:
 
 ```bash

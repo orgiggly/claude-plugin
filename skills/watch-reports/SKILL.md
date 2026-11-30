@@ -239,8 +239,12 @@ line, except the short summary at step 6.
    ```
 
 5. **Build** one new app under `{username}` with `develop-app`, from the approved brief,
-   in its own folder (`{newapp}/`). Pick the app name yourself. Don't touch the wishes
-   app, any other app, or any file outside that folder.
+   in its own folder (`{newapp}/`). Pick the app name yourself. Create it **for the wish**:
+   `og create-org {username} {newapp} --data "{newapp}/config.json" --draft --for-wish <ref>`.
+   It lives in your namespace but belongs to the wish owner, so it counts against their
+   plan, never yours; you stay its builder. If it's refused because the wish owner has no
+   free app slot, say so in one `AskUserQuestion` and stop: don't build it as your own app.
+   Don't touch the wishes app, any other app, or any file outside that folder.
 6. **First version saved.** Once develop-app's draft is created and `og check-draft`
    passes, record the app and send the wish owner a **short summary of what you built**:
    2 to 5 short lines, written for them, not a developer. Say what the app does and what to

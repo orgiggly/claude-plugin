@@ -580,6 +580,9 @@ The `transitionRulesMirror` CF triggers on a config publish (`latestVersion`), e
 
 - **Wish** — stored as an issue report on the wishes org carrying a write-once `wish` block (the six answers and the first name to credit), which only the `postWish` callable can write. It walks the ordinary report statuses: posted (`new`), accepted (`claimed`), ready to try (`fixed-draft`), live (`published`), or `closed`.
 - **Wish owner** — the signed-in person who posted it (the report's `reporterUid`). Deliberately not bare "owner": a report's owners are the target org's creator and admins, and a wish owner is not an admin of their app unless it is handed over. In user-facing copy say "your wish" and "your app".
+- **Wisher** — the wish owner, in everything people read (UI copy, emails, docs for builders). Code and these docs keep "wish owner". Since #3346 the wisher owns the app built for their wish from day one (`creatorUid`), so it counts against their plan.
+- **Builder (of a wish)** — whoever builds an app for someone else, with Claude and the plugin. The app lives in the builder's namespace for good (`sam/trainset`); the builder is an admin and the app's `builderUid`. See **"builder"** below for the code sense.
+- **Us / our builders** — the team that works the open queue, kept as a list (`wishTeam/{uid}`) that only Orgiggly changes. A wish one of them builds reads "built by us"; anyone else is named.
 - **Wishes org** — the system org `mock/wishes`, aliased to `orgiggly.com/wishes`: the public page (only words the builder wrote), the make-a-wish flow and the wish owner's own list.
 
 *How we say it:* "Jean posted a wish; david accepted it and built it as `david/choir-rota`." • "The wish owner tries the first version before it goes live."
@@ -634,7 +637,7 @@ Always say which.
 
 Two different things:
 - **The builder API** — the fluent `b.app({...})` declaration API (see **Builder**).
-- **A builder (person)** — whoever accepts and builds a wish: an admin of the wishes org running the watcher. "Builder alert email" uses this sense.
+- **A builder (person)** — whoever accepts and builds a wish: one of our builders (on `wishTeam` and an admin of the wishes org, running the watcher), or later a wisher's named builder (#3347). "Builder alert email" uses this sense.
 
 Say "the builder API" for the code.
 
