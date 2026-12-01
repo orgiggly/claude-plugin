@@ -3,6 +3,11 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.60.0
+
+- **Hand a wish back.** If you can't build a wish someone sent you, or no longer want to build an app's changes, `og report hand-back <ref>` gives it back: a wish with no app yet goes to Orgiggly's queue, and an app stays where it is while Orgiggly's team builds its changes. The wish owner is told by email.
+- **Invites by username or email.** Someone can now send you their wish through your Orgiggly username or your email, not only a link. `og report watch` says when an invite is waiting for your answer. An invite can also ask you to build the changes to an app that already exists.
+
 ## 0.59.0
 
 - **Every app goes live with a description.** It's the line under your app's name on the orgiggly.com home page, your own page and link previews. A new app's first publish now needs one: `og promote-draft <app> --description "<what someone does with it>"` (or `--description` on `create-org` and `update-org`). Claude writes it from what you asked for and shows it to you first. Later publishes keep it; pass `--description` again to change it.

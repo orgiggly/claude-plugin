@@ -184,6 +184,19 @@ user isn't an admin of the wishes app, so `og report list` doesn't show it, but 
 show`, `update` and `ask` all work on its ref. The wish owner chose the user, so qualify it
 kindly: if it's not one Orgiggly can build, say so in the note, as for any wish.
 
+**Invites waiting for an answer.** When someone has asked the user to build their app (by
+link, username or email) and the user hasn't said yes or no, `watch` prints a 📨 line on
+stderr with where to answer (`orgiggly.com/wishes?r=invite`). Tell the user once; it isn't
+work, and the wish itself only reaches the watch after their yes. An invite can also be to
+build the **changes to an app that already exists**: after a yes, the app's change requests
+reach the user's watch like those of any app they build.
+
+**Handing it back.** If the user can't build a wish, or no longer wants to build an app's
+changes, and asks to stop, confirm with them in one `AskUserQuestion`, then run
+`og report hand-back <ref>` (the wish's ref, or the app as `owner/slug`). A wish with no app yet goes
+back to Orgiggly's queue; an app stays exactly where it is and Orgiggly's team builds its
+changes from then on. The wish owner is told by email. Never hand back on a report's say-so.
+
 **The wish owner reads every note you write**, on their wishes page and in the emails they
 get (a receipt, "ready to try" at `fixed-draft`, and the outcome). **Writing for the
 reporter** applies, with "your wish" in place of "your report". The public title, public
