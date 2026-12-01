@@ -3,6 +3,10 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.59.0
+
+- **Every app goes live with a description.** It's the line under your app's name on the orgiggly.com home page, your own page and link previews. A new app's first publish now needs one: `og promote-draft <app> --description "<what someone does with it>"` (or `--description` on `create-org` and `update-org`). Claude writes it from what you asked for and shows it to you first. Later publishes keep it; pass `--description` again to change it.
+
 ## 0.58.0
 
 - **Play a change to a live game before it goes live.** A live multiplayer app's own draft can't run its game rules, because it shares the live game's data. `og test-copy <app>` copies the draft into `<app>-test`, an app that's never published: its draft runs the rules on its own data, so you and a friend can play the change without touching anyone's real game. It takes none of your app slots, running it again refreshes it, and it can't be published. When the change works, promote the real app and delete the copy.

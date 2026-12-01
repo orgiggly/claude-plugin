@@ -267,7 +267,9 @@ line, except the short summary at step 6.
    ```
 
 7. **Make it live** on the user's yes to one `AskUserQuestion`, as in **Ask, then
-   publish** below: `og promote-draft {username}/{newapp}`, give it a logo (develop-app's **Logo**), then
+   publish** below: `og promote-draft {username}/{newapp} --description "<what someone does with it>"`
+   (a new app can't go live without one: write it from the wish, as develop-app's Step 6
+   says, and put it in the same question), give it a logo (develop-app's **Logo**), then
    `og report update <ref> --status published --resolution fixed --note "<it's live, and thanks>"`,
    again with no link. The public wishes page then shows it with its logo, built for their
    first name.
@@ -363,6 +365,9 @@ Ask with **one** `AskUserQuestion`: "Publish the fix for <ref> (<one line>)? Pre
   og report update <ref> --status published --resolution fixed \
     --note "<one line for the reporter: what's fixed, and thanks>"
   ```
+
+  If `promote-draft` refuses because the app has no description (older apps may not),
+  write one as develop-app's Step 6 says and run it again with `--description`.
 
   Then do develop-app's after-steps: the git commit if the folder is in a repo, and one
   line under **Changes** in `{appname}/CLAUDE.md` naming the report it fixed.

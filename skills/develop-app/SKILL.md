@@ -1150,6 +1150,20 @@ When the user is happy with the draft, run `og test {appname}` once more (Step
 og promote-draft {username}/{appname}
 ```
 
+**An app can't go live without a description.** It's the line under the app's
+name on the orgiggly.com home page, the user's own page and link previews, so
+`promote-draft` refuses an app that has none. On the first publish, write one
+from what the user asked for: one or two plain sentences on what someone *does*
+with the app, under 150 characters, no "An app that…". Show it to the user,
+then pass it:
+
+```bash
+og promote-draft {username}/{appname} --description "Log every set, see last time's numbers, and track your progress on each lift."
+```
+
+Later publishes keep it. If the app has changed enough that it no longer fits,
+pass `--description` again with the new wording.
+
 ### Undo a publish
 
 Every publish is kept, so a change the user regrets can be put back, with or
@@ -1320,18 +1334,19 @@ It's uploaded as-is, not resized, so get the shape right first: a non-square
 or oversized file is refused with a one-line reason saying what to fix. An SVG
 is rendered to a 512×512 PNG first, as above.
 
-### Link-preview title and description (optional)
+### Link-preview title (optional) and description
 
-When someone shares the app's link, the preview card shows a title and a
-one-line description. Check what it says now, then offer to set both:
+When someone shares the app's link, the preview card shows a title and the
+app's description (set at its first publish, above). Check what they say now,
+then offer to change either:
 
 ```bash
 og set-org-meta {username}/{appname}
 og set-org-meta {username}/{appname} --display-name "World Tracker" --description "Mark the countries you've visited and see them on a map."
 ```
 
-Unset, the title falls back to the app's name and the description to a generic
-Orgiggly line. It takes effect straight away; no publish needed.
+Unset, the title falls back to the app's name. Either change takes effect
+straight away; no publish needed.
 
 ### Short address (optional)
 
