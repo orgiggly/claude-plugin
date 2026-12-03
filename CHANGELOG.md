@@ -3,6 +3,10 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.61.0
+
+- **Widgets open at the right height on a first visit.** Checking an app now warns about any widget that doesn't say how tall it will be (`frameSize`), because without it the widget starts small and jumps, pushing the page down. Claude measures the widget and adds it, and `og widget deploy` now reminds you to. If the widget's height follows its content, `"frameSize": {}` says so.
+
 ## 0.60.0
 
 - **Hand a wish back.** If you can't build a wish someone sent you, or no longer want to build an app's changes, `og report hand-back <ref>` gives it back: a wish with no app yet goes to Orgiggly's queue, and an app stays where it is while Orgiggly's team builds its changes. The wish owner is told by email.

@@ -131,6 +131,9 @@ The height is `width / aspectRatio + extraHeight`, kept between `minHeight` and
 - A square board under a fixed header or controls: `aspectRatio: 1`, plus the
   controls' height as `extraHeight`.
 - A fixed-height launcher or card: `{ "minHeight": 120, "maxHeight": 120 }`.
+- A height that follows the content (a list that grows, a page of text): `{}`.
+  The app then uses the height the widget reports, and the validator knows you
+  chose that. A sandboxed widget with no `frameSize` at all draws a warning.
 - Controls shown only on a touch screen (an on-screen d-pad, when the page checks
   `matchMedia('(pointer: coarse)')`): add their height as `touchExtraHeight`. It's
   added after `maxHeight`, so the cap stays the board's.
