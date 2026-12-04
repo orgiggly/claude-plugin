@@ -383,7 +383,7 @@ w.UnknownRecord;var Rm=function(e){Me(t,e);function t(){var r=e.call(this,"objec
 "object"},function(n,a){return r.is(n)?(0,w.success)(n):(0,w.failure)(n,a)},w.identity)||this;return r._tag="ObjectType",
 r}return t}(De);w.ObjectType=Rm;w.object=new Rm;w.dictionary=vm;var c1=function(e){Me(t,e);function t(r,n,a,i,o){var s=e.
 call(this,r,n,a,i)||this;return s.props=o,s._tag="StrictType",s}return t}(De);w.StrictType=c1;function u1(e){return e}w.
-clean=u1;function d1(e){return function(){return e}}w.alias=d1});var Pm=qe((d6,Nm)=>{"use strict";var lt=class e extends Array{constructor(t,r){if(super(t),this.sign=r,Object.setPrototypeOf(
+clean=u1;function d1(e){return function(){return e}}w.alias=d1});var Pm=qe((f6,Nm)=>{"use strict";var lt=class e extends Array{constructor(t,r){if(super(t),this.sign=r,Object.setPrototypeOf(
 this,e.prototype),t>e.__kMaxLength)throw new RangeError("Maximum BigInt size exceeded")}static BigInt(t){var r=Math.floor,
 n=Number.isFinite;if(typeof t=="number"){if(t===0)return e.__zero();if(e.__isOneDigitInt(t))return 0>t?e.__oneDigit(-t,!0):
 e.__oneDigit(t,!1);if(!n(t)||r(t)!==t)throw new RangeError("The number "+t+" cannot be converted to BigInt because it is\
@@ -605,27 +605,27 @@ return(1073741823&t)===t}};lt.__kMaxLength=33554432,lt.__kMaxLengthBits=lt.__kMa
 "u","v","w","x","y","z"],lt.__kBitConversionBuffer=new ArrayBuffer(8),lt.__kBitConversionDouble=new Float64Array(lt.__kBitConversionBuffer),
 lt.__kBitConversionInts=new Int32Array(lt.__kBitConversionBuffer),lt.__kBitConversionIntHigh=lt.__detectBigEndian()?0:1,
 lt.__kBitConversionIntLow=lt.__detectBigEndian()?1:0,lt.__clz30=Math.clz32?function(e){return Math.clz32(e)-2}:function(e){
-return e===0?30:0|29-(0|Math.log(e>>>0)/Math.LN2)},lt.__imul=Math.imul||function(e,t){return 0|e*t},Nm.exports=lt});var yy=qe((g6,gy)=>{"use strict";var my="ArrowFunctionExpression",px={name:"arrow",init(e){e.addBinaryOp("=>",.1,!0),e.hooks.
+return e===0?30:0|29-(0|Math.log(e>>>0)/Math.LN2)},lt.__imul=Math.imul||function(e,t){return 0|e*t},Nm.exports=lt});var yy=qe((v6,gy)=>{"use strict";var my="ArrowFunctionExpression",px={name:"arrow",init(e){e.addBinaryOp("=>",.1,!0),e.hooks.
 add("gobble-expression",function(n){if(this.gobbleSpaces(),this.code===e.OPAREN_CODE){let a=this.index;if(this.index++,this.
 gobbleSpaces(),this.code===e.CPAREN_CODE){this.index++;let i=this.gobbleBinaryOp();if(i==="=>"){let o=this.gobbleBinaryExpression();
 o||this.throwError("Expected expression after "+i),n.node={type:my,params:null,body:o};return}}this.index=a}}),e.hooks.add(
 "after-expression",function(n){t(n.node)});function t(r){r&&(Object.values(r).forEach(n=>{n&&typeof n=="object"&&t(n)}),
 r.operator==="=>"&&(r.type=my,r.params=r.left?[r.left]:null,r.body=r.right,r.params&&r.params[0].type===e.SEQUENCE_EXP&&
-(r.params=r.params[0].expressions),delete r.left,delete r.right,delete r.operator))}}};gy.exports=px});var wy=qe((y6,by)=>{"use strict";var fx="ObjectExpression",vy="Property",hx={name:"object",init(e){function t(r){if(this.
+(r.params=r.params[0].expressions),delete r.left,delete r.right,delete r.operator))}}};gy.exports=px});var wy=qe((b6,by)=>{"use strict";var fx="ObjectExpression",vy="Property",hx={name:"object",init(e){function t(r){if(this.
 code===123){this.index++;let n=[];for(;!isNaN(this.code);){if(this.gobbleSpaces(),this.code===125){this.index++,r.node=this.
 gobbleTokenProperty({type:fx,properties:n});return}let a=this.gobbleExpression();if(!a)break;if(this.gobbleSpaces(),a.type===
 e.IDENTIFIER&&(this.code===e.COMMA_CODE||this.code===125))n.push({type:vy,computed:!1,key:a,value:a,shorthand:!0});else if(this.
 code===e.COLON_CODE){this.index++;let i=this.gobbleExpression();i||this.throwError("unexpected object property");let o=a.
 type===e.ARRAY_EXP;n.push({type:vy,computed:o,key:o?a.elements[0]:a,value:i,shorthand:!1}),this.gobbleSpaces()}else a&&n.
 push(a);this.code===e.COMMA_CODE&&this.index++}this.throwError("missing }")}}e.hooks.add("gobble-token",t)}};by.exports=
-hx});var ky=qe((v6,Ty)=>{"use strict";var mx={name:"regex",init(e){e.hooks.add("gobble-token",function(r){if(this.code===47){
+hx});var ky=qe((w6,Ty)=>{"use strict";var mx={name:"regex",init(e){e.hooks.add("gobble-token",function(r){if(this.code===47){
 let n=++this.index,a=!1;for(;this.index<this.expr.length;){if(this.code===47&&!a){let i=this.expr.slice(n,this.index),o="";
 for(;++this.index<this.expr.length;){let l=this.code;if(l>=97&&l<=122||l>=65&&l<=90||l>=48&&l<=57)o+=this.char;else break}
 let s;try{s=new RegExp(i,o)}catch(l){this.throwError(l.message)}return r.node={type:e.LITERAL,value:s,raw:this.expr.slice(
 n-1,this.index)},r.node=this.gobbleTokenProperty(r.node),r.node}this.code===e.OBRACK_CODE?a=!0:a&&this.code===e.CBRACK_CODE&&
-(a=!1),this.index+=this.code===92?2:1}this.throwError("Unclosed Regex")}})}};Ty.exports=mx});var Ey=qe((b6,Sy)=>{"use strict";var gx={name:"jsepSpread",init(e){e.hooks.add("gobble-token",function(r){[0,1,2].every(
+(a=!1),this.index+=this.code===92?2:1}this.throwError("Unclosed Regex")}})}};Ty.exports=mx});var Ey=qe((T6,Sy)=>{"use strict";var gx={name:"jsepSpread",init(e){e.hooks.add("gobble-token",function(r){[0,1,2].every(
 n=>this.expr.charCodeAt(this.index+n)===e.PERIOD_CODE)&&(this.index+=3,r.node={type:"SpreadElement",argument:this.gobbleExpression()})})}};
-Sy.exports=gx});var _y=qe((w6,xy)=>{"use strict";var yx="TaggedTemplateExpression",vx="TemplateLiteral",bx="TemplateElement",wx={name:"j\
+Sy.exports=gx});var _y=qe((k6,xy)=>{"use strict";var yx="TaggedTemplateExpression",vx="TemplateLiteral",bx="TemplateElement",wx={name:"j\
 sepTemplateLiteral",init(e){function t(r,n=!0){if(this.code===96){let a={type:vx,quasis:[],expressions:[]},i="",o="",s=!1,
 l=this.expr.length,c=()=>a.quasis.push({type:bx,value:{raw:o,cooked:i},tail:s});for(;this.index<l;){let u=this.expr.charAt(
 ++this.index);if(u==="`")return this.index+=1,s=!0,c(),r.node=a,n&&(r.node=this.gobbleTokenProperty(r.node)),r.node;if(u===
@@ -769,7 +769,7 @@ if(Zs===null)try{var _=("require"+Math.random()).slice(0,7);Zs=(ql&&ql[_]).call(
 mh===!1&&(mh=!0,typeof MessageChannel>"u"&&console.error("This browser does not have a MessageChannel implementation, so\
  enqueuing tasks via await act(async () => ...) will fail. Please file an issue at https://github.com/facebook/react/iss\
 ues if you encounter this warning."));var Q=new MessageChannel;Q.port1.onmessage=W,Q.port2.postMessage(void 0)}}return Zs(
-y)}function X(y){return 1<y.length&&typeof AggregateError=="function"?new AggregateError(y):y[0]}function Oe(y,_){_!==Xs-
+y)}function X(y){return 1<y.length&&typeof AggregateError=="function"?new AggregateError(y):y[0]}function Ie(y,_){_!==Xs-
 1&&console.error("You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls\
  before making a new one. "),Xs=_}function Te(y,_,U){var W=xe.actQueue;if(W!==null)if(W.length!==0)try{Je(W),ae(function(){
 return Te(y,_,U)});return}catch(Q){xe.thrownErrors.push(Q)}else xe.actQueue=null;0<xe.thrownErrors.length?(W=X(xe.thrownErrors),
@@ -803,13 +803,13 @@ var _=0;return B(y,function(){_++}),_},toArray:function(y){return B(y,function(_
 y))throw Error("React.Children.only expected to receive a single React element child.");return y}},fe.Component=n,fe.Fragment=
 Bt,fe.Profiler=D,fe.PureComponent=i,fe.StrictMode=da,fe.Suspense=zr,fe.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE=
 xe,fe.__COMPILER_RUNTIME=Cr,fe.act=function(y){var _=xe.actQueue,U=Xs;Xs++;var W=xe.actQueue=_!==null?_:[],Q=!1;try{var _e=y()}catch(ke){
-xe.thrownErrors.push(ke)}if(0<xe.thrownErrors.length)throw Oe(_,U),y=X(xe.thrownErrors),xe.thrownErrors.length=0,y;if(_e!==
+xe.thrownErrors.push(ke)}if(0<xe.thrownErrors.length)throw Ie(_,U),y=X(xe.thrownErrors),xe.thrownErrors.length=0,y;if(_e!==
 null&&typeof _e=="object"&&typeof _e.then=="function"){var ve=_e;return gh(function(){Q||Qs||(Qs=!0,console.error("You c\
 alled act(async () => ...) without await. This could lead to unexpected testing behaviour, interleaving multiple act cal\
 ls and mixing their scopes. You should - await act(async () => ...);"))}),{then:function(ke,Wn){Q=!0,ve.then(function(Va){
-if(Oe(_,U),U===0){try{Je(W),ae(function(){return Te(Va,ke,Wn)})}catch(tk){xe.thrownErrors.push(tk)}if(0<xe.thrownErrors.
-length){var ek=X(xe.thrownErrors);xe.thrownErrors.length=0,Wn(ek)}}else ke(Va)},function(Va){Oe(_,U),0<xe.thrownErrors.length&&
-(Va=X(xe.thrownErrors),xe.thrownErrors.length=0),Wn(Va)})}}}var Fe=_e;if(Oe(_,U),U===0&&(Je(W),W.length!==0&&gh(function(){
+if(Ie(_,U),U===0){try{Je(W),ae(function(){return Te(Va,ke,Wn)})}catch(tk){xe.thrownErrors.push(tk)}if(0<xe.thrownErrors.
+length){var ek=X(xe.thrownErrors);xe.thrownErrors.length=0,Wn(ek)}}else ke(Va)},function(Va){Ie(_,U),0<xe.thrownErrors.length&&
+(Va=X(xe.thrownErrors),xe.thrownErrors.length=0),Wn(Va)})}}}var Fe=_e;if(Ie(_,U),U===0&&(Je(W),W.length!==0&&gh(function(){
 Q||Qs||(Qs=!0,console.error("A component suspended inside an `act` scope, but the `act` call was not awaited. When testi\
 ng React components that depend on asynchronous data, you must await the result:\n\nawait act(() => ...)"))}),xe.actQueue=
 null),0<xe.thrownErrors.length)throw y=X(xe.thrownErrors),xe.thrownErrors.length=0,y;return{then:function(ke,Wn){Q=!0,U===
@@ -862,7 +862,7 @@ fe.useMemo=function(y,_){return H().useMemo(y,_)},fe.useOptimistic=function(y,_)
 function(y,_,U){return H().useReducer(y,_,U)},fe.useRef=function(y){return H().useRef(y)},fe.useState=function(y){return H().
 useState(y)},fe.useSyncExternalStore=function(y,_,U){return H().useSyncExternalStore(y,_,U)},fe.useTransition=function(){
 return H().useTransition()},fe.version="19.1.0",typeof __REACT_DEVTOOLS_GLOBAL_HOOK__<"u"&&typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.
-registerInternalModuleStop=="function"&&__REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error())}()});var Ln=qe(($6,zd)=>{"use strict";process.env.NODE_ENV==="production"?zd.exports=By():zd.exports=Hy()});var qy=qe(Vl=>{"use strict";var Xx=Symbol.for("react.transitional.element"),Qx=Symbol.for("react.fragment");function Wy(e,t,r){
+registerInternalModuleStop=="function"&&__REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error())}()});var Ln=qe((O6,zd)=>{"use strict";process.env.NODE_ENV==="production"?zd.exports=By():zd.exports=Hy()});var qy=qe(Vl=>{"use strict";var Xx=Symbol.for("react.transitional.element"),Qx=Symbol.for("react.fragment");function Wy(e,t,r){
 var n=null;if(r!==void 0&&(n=""+r),t.key!==void 0&&(n=""+t.key),"key"in t){r={};for(var a in t)a!=="key"&&(r[a]=t[a])}else
 r=t;return t=r.ref,{$$typeof:Xx,type:e,key:n,ref:t!==void 0?t:null,props:r}}Vl.Fragment=Qx;Vl.jsx=Wy;Vl.jsxs=Wy});var Vy=qe(zl=>{"use strict";process.env.NODE_ENV!=="production"&&function(){function e(D){if(D==null)return null;if(typeof D==
 "function")return D.$$typeof===he?null:D.displayName||D.name||null;if(typeof D=="string")return D;switch(D){case b:return"\
@@ -889,7 +889,7 @@ D,"ref",{enumerable:!1,value:null}),D._store={},Object.defineProperty(D._store,"
 writable:!0,value:0}),Object.defineProperty(D,"_debugInfo",{configurable:!1,enumerable:!1,writable:!0,value:null}),Object.
 defineProperty(D,"_debugStack",{configurable:!1,enumerable:!1,writable:!0,value:pa}),Object.defineProperty(D,"_debugTask",
 {configurable:!1,enumerable:!1,writable:!0,value:Hn}),Object.freeze&&(Object.freeze(D.props),Object.freeze(D)),D}function u(D,pe,We,gt,zr,Ir,pa,Hn){
-var St=pe.children;if(St!==void 0)if(gt)if(Oe(St)){for(gt=0;gt<St.length;gt++)d(St[gt]);Object.freeze&&Object.freeze(St)}else
+var St=pe.children;if(St!==void 0)if(gt)if(Ie(St)){for(gt=0;gt<St.length;gt++)d(St[gt]);Object.freeze&&Object.freeze(St)}else
 console.error("React.jsx: Static children should always be an array. You are likely explicitly calling React.jsxs or Rea\
 ct.jsxDEV. Use the Babel transform instead.");else d(St);if(X.call(pe,"key")){St=e(D);var yn=Object.keys(pe).filter(function(Ks){
 return Ks!=="key"});gt=0<yn.length?"{key: someKey, "+yn.join(": ..., ")+": ...}":"{key: someKey}",da[St+gt]||(yn=0<yn.length?
@@ -906,11 +906,11 @@ for("react.fragment"),T=Symbol.for("react.strict_mode"),k=Symbol.for("react.prof
 for("react.consumer"),$=Symbol.for("react.context"),N=Symbol.for("react.forward_ref"),A=Symbol.for("react.suspense"),L=Symbol.
 for("react.suspense_list"),B=Symbol.for("react.memo"),G=Symbol.for("react.lazy"),H=Symbol.for("react.activity"),he=Symbol.
 for("react.client.reference"),ae=f.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE,X=Object.prototype.hasOwnProperty,
-Oe=Array.isArray,Te=console.createTask?console.createTask:function(){return null};f={"react-stack-bottom-frame":function(D){
+Ie=Array.isArray,Te=console.createTask?console.createTask:function(){return null};f={"react-stack-bottom-frame":function(D){
 return D()}};var Je,Ze={},tt=f["react-stack-bottom-frame"].bind(f,i)(),Bt=Te(n(i)),da={};zl.Fragment=b,zl.jsx=function(D,pe,We,gt,zr){
 var Ir=1e4>ae.recentlyCreatedOwnerStacks++;return u(D,pe,We,!1,gt,zr,Ir?Error("react-stack-top-frame"):tt,Ir?Te(n(D)):Bt)},
 zl.jsxs=function(D,pe,We,gt,zr){var Ir=1e4>ae.recentlyCreatedOwnerStacks++;return u(D,pe,We,!0,gt,zr,Ir?Error("react-sta\
-ck-top-frame"):tt,Ir?Te(n(D)):Bt)}}()});var Yl=qe((I6,Yd)=>{"use strict";process.env.NODE_ENV==="production"?Yd.exports=qy():Yd.exports=Vy()});var Kd=qe(z=>{"use strict";Object.defineProperty(z,"__esModule",{value:!0});z.Allow=z.ALL=z.COLLECTION=z.ATOM=z.SPECIAL=
+ck-top-frame"):tt,Ir?Te(n(D)):Bt)}}()});var Yl=qe((N6,Yd)=>{"use strict";process.env.NODE_ENV==="production"?Yd.exports=qy():Yd.exports=Vy()});var Kd=qe(z=>{"use strict";Object.defineProperty(z,"__esModule",{value:!0});z.Allow=z.ALL=z.COLLECTION=z.ATOM=z.SPECIAL=
 z.INF=z._INFINITY=z.INFINITY=z.NAN=z.BOOL=z.NULL=z.OBJ=z.ARR=z.NUM=z.STR=void 0;z.STR=1;z.NUM=2;z.ARR=4;z.OBJ=8;z.NULL=16;
 z.BOOL=32;z.NAN=64;z.INFINITY=128;z._INFINITY=256;z.INF=z.INFINITY|z._INFINITY;z.SPECIAL=z.NULL|z.BOOL|z.INF|z.NAN;z.ATOM=
 z.STR|z.NUM|z.SPECIAL;z.COLLECTION=z.ARR|z.OBJ;z.ALL=z.ATOM|z.COLLECTION;z.Allow={STR:z.STR,NUM:z.NUM,ARR:z.ARR,OBJ:z.OBJ,
@@ -941,7 +941,7 @@ substring(0,e.lastIndexOf("e")))}catch{}i(String(h))}}let f=n;for(e[n]==="-"&&n+
 r&&!(sr.Allow.NUM&t)&&a("Unterminated number literal");try{return JSON.parse(e.substring(f,n))}catch{e.substring(f,n)===
 "-"&&a("Not sure what '-' is");try{return JSON.parse(e.substring(f,e.lastIndexOf("e")))}catch(v){i(String(v))}}},d=()=>{
 for(;n<r&&` 
-\r	`.includes(e[n]);)n++};return o()},n_=zy;It.parse=n_});import{fileURLToPath as Yj}from"node:url";var Ue=ie(je(),1),ot=ie(je(),1);var sl={done:!1,hasNext:!1};function ku(e,...t){let r=e,n=t.map(i=>"lazy"in i?p1(i):void 0),a=0;for(;a<t.length;){if(n[a]===void 0||!f1(r)){let l=t[a];
+\r	`.includes(e[n]);)n++};return o()},n_=zy;It.parse=n_});import{fileURLToPath as Gj}from"node:url";var Ue=ie(je(),1),ot=ie(je(),1);var sl={done:!1,hasNext:!1};function ku(e,...t){let r=e,n=t.map(i=>"lazy"in i?p1(i):void 0),a=0;for(;a<t.length;){if(n[a]===void 0||!f1(r)){let l=t[a];
 r=l(r),a+=1;continue}let i=[];for(let l=a;l<t.length;l++){let c=n[l];if(c===void 0||(i.push(c),c.isSingle))break}let o=[];
 for(let l of r)if(Om(l,o,i))break;let{isSingle:s}=i.at(-1);r=s?o[0]:o,a+=i.length}return r}function Om(e,t,r){if(r.length===
 0)return t.push(e),!1;let n=e,a=sl,i=!1;for(let[o,s]of r.entries()){let{index:l,items:c}=s;if(c.push(n),a=s(n,l,c),s.index+=
@@ -966,8 +966,8 @@ multiply(O.default.BigInt(3600),go),O1=O.default.multiply($1,go),Zn=O.default.mu
 return O.default.lessThan(e,Sr)?O.default.unaryMinus(e):e}function dl(e,t){return O.default.lessThan(e,t)?-1:O.default.greaterThan(
 e,t)?1:0}function so(e,t){return{quotient:O.default.divide(e,t),remainder:O.default.remainder(e,t)}}var Mm,Dm,oe="slot-e\
 pochNanoSeconds",se="slot-iso-date",Ye="slot-iso-date-time",at="slot-time",j="slot-calendar",yg="slot-date-brand",vg="sl\
-ot-year-month-brand",bg="slot-month-day-brand",Ne="slot-time-zone",Yt="slot-years",Kt="slot-months",ur="slot-weeks",Gt="\
-slot-days",Jt="slot-hours",Zt="slot-minutes",Xt="slot-seconds",Qt="slot-milliseconds",er="slot-microseconds",dr="slot-na\
+ot-year-month-brand",bg="slot-month-day-brand",Ne="slot-time-zone",Yt="slot-years",Kt="slot-months",dr="slot-weeks",Gt="\
+slot-days",Jt="slot-hours",Zt="slot-minutes",Xt="slot-seconds",Qt="slot-milliseconds",er="slot-microseconds",pr="slot-na\
 noseconds",wg="date",Tg="ym",kg="md",Sg="time",Eg="datetime",xg="instant",Ra="original",Za="timezone-canonical",Lu="time\
 zone-original",lo="calendar-id",_g="locale",Uu="options",Ag=new WeakMap,Fu=Symbol.for("@@Temporal__GetSlots");(Mm=globalThis)[Fu]||
 (Mm[Fu]=function(e){return Ag.get(e)});var Al=globalThis[Fu],Bu=Symbol.for("@@Temporal__CreateSlots");(Dm=globalThis)[Bu]||
@@ -1047,7 +1047,7 @@ map(([e,t])=>[t,e])),vo=ii.map(([,e])=>e),oi={day:fl,hour:36e11,minute:6e10,seco
 hl=["days","hours","microseconds","milliseconds","minutes","months","nanoseconds","seconds","weeks","years"],Y1=Intl.DateTimeFormat,
 Hm=new Map;function Ng(e){let t=Ro(e),r=Hm.get(t);return r===void 0&&(r=new Y1("en-us",{timeZone:t,hour12:!1,era:"short",
 year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"}),Hm.set(t,r)),r}function At(e){
-return ir(e,oe)&&!ir(e,Ne,j)}function rt(e){return ir(e,Yt,Kt,Gt,Jt,Zt,Xt,Qt,er,dr)}function nt(e){return ir(e,yg)}function ct(e){
+return ir(e,oe)&&!ir(e,Ne,j)}function rt(e){return ir(e,Yt,Kt,Gt,Jt,Zt,Xt,Qt,er,pr)}function nt(e){return ir(e,yg)}function ct(e){
 return ir(e,at)}function Ve(e){return ir(e,Ye)}function $t(e){return ir(e,vg)}function kr(e){return ir(e,bg)}function be(e){
 return ir(e,oe,Ne,j)}function C(e,t){if(!t(e))throw new TypeError("invalid receiver: method called with the wrong type o\
 f this-object")}function ui(e){if(ir(e,j)||ir(e,Ne))throw new TypeError("with() does not support a calendar or timeZone \
@@ -1085,7 +1085,7 @@ c,0,59),u=tr(u,0,999),d=tr(d,0,999),f=tr(f,0,999)}return{hour:s,minute:l,second:
 function Lg(e){if(!it(e))throw new TypeError("invalid duration-like");let t={years:void 0,months:void 0,weeks:void 0,days:void 0,
 hours:void 0,minutes:void 0,seconds:void 0,milliseconds:void 0,microseconds:void 0,nanoseconds:void 0},r=!1;for(let n=0;n<
 hl.length;n++){let a=hl[n],i=e[a];i!==void 0&&(r=!0,t[a]=Kr(i))}if(!r)throw new TypeError("invalid duration-like");return t}
-function jt({years:e,months:t,weeks:r,days:n},a,i,o){return{years:e,months:o??t,weeks:i??r,days:a??n}}function Ie(e,t){return{
+function jt({years:e,months:t,weeks:r,days:n},a,i,o){return{years:e,months:o??t,weeks:i??r,days:a??n}}function Ce(e,t){return{
 isoDate:e,time:t}}function Re(e){return Cn(e,"overflow",["constrain","reject"],"constrain")}function wo(e){return Cn(e,"\
 disambiguation",["compatible","earlier","later","reject"],"compatible")}function Zr(e,t){return Cn(e,"roundingMode",["ce\
 il","floor","expand","trunc","halfCeil","halfFloor","halfExpand","halfTrunc","halfEven"],t)}function ul(e,t){return Cn(e,
@@ -1102,7 +1102,7 @@ microsecond":return{precision:6,unit:"microsecond",increment:1};case"nanosecond"
 switch(t){case"auto":return{precision:t,unit:"nanosecond",increment:1};case 0:return{precision:t,unit:"second",increment:1};case 1:case 2:case 3:
 return{precision:t,unit:"millisecond",increment:10**(3-t)};case 4:case 5:case 6:return{precision:t,unit:"microsecond",increment:10**
 (6-t)};case 7:case 8:case 9:return{precision:t,unit:"nanosecond",increment:10**(9-t)};default:throw new RangeError(`frac\
-tionalSecondDigits must be 'auto' or 0 through 9, not ${t}`)}}var Pn=Symbol("~required~");function fr(e,t,r,n,a=[]){let i=[];
+tionalSecondDigits must be 'auto' or 0 through 9, not ${t}`)}}var Pn=Symbol("~required~");function hr(e,t,r,n,a=[]){let i=[];
 for(let c=0;c<ii.length;c++){let u=ii[c],d=u[1],f=u[2];r!=="datetime"&&r!==f||i.push(d)}i=i.concat(a);let o=n;o===Pn?o=void 0:
 o!==void 0&&i.push(o);let s=[];s=s.concat(i);for(let c=0;c<i.length;c++){let u=i[c],d=z1[u];d!==void 0&&s.push(d)}let l=Cn(
 e,t,s,o);if(l===void 0&&n===Pn)throw new RangeError(`${t} is required`);return l&&l in Bm?Bm[l]:l}function Mu(e){let t=e.
@@ -1113,7 +1113,7 @@ Yo(a,c,"constrain")),{offset:o,timeZone:i}=c,o===void 0&&(s="wall")}else{let c,u
 tzAnnotation:c,offset:o,z:u}=un(yt(t)),c)i=nr(c),u?s="exact":o||(s="wall"),l=!0;else if(u)throw new RangeError("Z design\
 ator not supported for PlainDate relativeTo; either remove the Z or add a bracketed time zone");a||(a="iso8601"),a=or(a),
 r={year:d,month:f,day:h}}return i===void 0?{plainRelativeTo:rr(r,a)}:{zonedRelativeTo:Dt(ml(r,n,s,s==="option"?fi(o):0,i,
-"compatible","reject",l),i,a)}}function _n(e){return g(e,Yt)!==0?"year":g(e,Kt)!==0?"month":g(e,ur)!==0?"week":g(e,Gt)!==
+"compatible","reject",l),i,a)}}function _n(e){return g(e,Yt)!==0?"year":g(e,Kt)!==0?"month":g(e,dr)!==0?"week":g(e,Gt)!==
 0?"day":g(e,Jt)!==0?"hour":g(e,Zt)!==0?"minute":g(e,Xt)!==0?"second":g(e,Qt)!==0?"millisecond":g(e,er)!==0?"microsecond":
 "nanosecond"}function On(e,t){return vo.indexOf(e)>vo.indexOf(t)?t:e}function rn(e){return e==="year"||e==="month"||e===
 "week"}function An(e){return rn(e)||e==="day"?"date":"time"}function ta(e){return Ot("%calendarImpl%")(e)}function zo(e){
@@ -1128,25 +1128,25 @@ e"&&(a[o]=0)}if(!n)throw new TypeError("invalid time-like");return a}function co
 rr(g(e,se),g(e,j));if(be(e)){let l=jr(g(e,Ne),g(e,oe));return Re(J(t)),rr(l.isoDate,g(e,j))}if(Ve(e))return Re(J(t)),rr(
 g(e,Ye).isoDate,g(e,j));let s=Jo(e);return rr(Qn(s,Ar(s,e,["year","month","monthCode","day"],[],[]),Re(J(t))),s)}let{year:r,
 month:n,day:a,calendar:i,z:o}=un(yt(e));if(o)throw new RangeError("Z designator not supported for PlainDate");return i||
-(i="iso8601"),i=or(i),Re(J(t)),rr({year:r,month:n,day:a},i)}function Yo(e,t,r){return Ie(Qn(e,t,r),Nl(t.hour,t.minute,t.
+(i="iso8601"),i=or(i),Re(J(t)),rr({year:r,month:n,day:a},i)}function Yo(e,t,r){return Ce(Qn(e,t,r),Nl(t.hour,t.minute,t.
 second,t.millisecond,t.microsecond,t.nanosecond,r))}function uo(e,t){let r,n,a;if(it(e)){if(Ve(e))return Re(J(t)),Pr(g(e,
-Ye),g(e,j));if(be(e)){let s=jr(g(e,Ne),g(e,oe));return Re(J(t)),Pr(s,g(e,j))}if(nt(e))return Re(J(t)),Pr(Ie(g(e,se),{deltaDays:0,
+Ye),g(e,j));if(be(e)){let s=jr(g(e,Ne),g(e,oe));return Re(J(t)),Pr(s,g(e,j))}if(nt(e))return Re(J(t)),Pr(Ce(g(e,se),{deltaDays:0,
 hour:0,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0}),g(e,j));a=Jo(e);let i=Ar(a,e,["year","month","monthC\
 ode","day"],["hour","minute","second","millisecond","microsecond","nanosecond"],[]),o=Re(J(t));({isoDate:r,time:n}=Yo(a,
 i,o))}else{let i,o,s,l;if({year:o,month:s,day:l,time:n,calendar:a,z:i}=un(yt(e)),i)throw new RangeError("Z designator no\
 t supported for PlainDateTime");n==="start-of-day"&&(n={deltaDays:0,hour:0,minute:0,second:0,millisecond:0,microsecond:0,
 nanosecond:0}),Od(o,s,l,n.hour,n.minute,n.second,n.millisecond,n.microsecond,n.nanosecond),a||(a="iso8601"),a=or(a),Re(J(
-t)),r={year:o,month:s,day:l}}return Pr(Ie(r,n),a)}function Dr(e){let t=Ot("%Temporal.Duration%");if(rt(e))return new t(g(
-e,Yt),g(e,Kt),g(e,ur),g(e,Gt),g(e,Jt),g(e,Zt),g(e,Xt),g(e,Qt),g(e,er),g(e,dr));if(!it(e))return function(a){let{years:i,
+t)),r={year:o,month:s,day:l}}return Pr(Ce(r,n),a)}function Dr(e){let t=Ot("%Temporal.Duration%");if(rt(e))return new t(g(
+e,Yt),g(e,Kt),g(e,dr),g(e,Gt),g(e,Jt),g(e,Zt),g(e,Xt),g(e,Qt),g(e,er),g(e,pr));if(!it(e))return function(a){let{years:i,
 months:o,weeks:s,days:l,hours:c,minutes:u,seconds:d,milliseconds:f,microseconds:h,nanoseconds:v}=function(b){let T=j1.exec(
 b);if(!T)throw new RangeError(`invalid duration: ${b}`);if(T.every((Bt,da)=>da<2||Bt===void 0))throw new RangeError(`inv\
 alid duration: ${b}`);let k=T[1]==="-"?-1:1,S=T[2]===void 0?0:ce(T[2])*k,$=T[3]===void 0?0:ce(T[3])*k,N=T[4]===void 0?0:
-ce(T[4])*k,A=T[5]===void 0?0:ce(T[5])*k,L=T[6]===void 0?0:ce(T[6])*k,B=T[7],G=T[8],H=T[9],he=T[10],ae=T[11],X=0,Oe=0,Te=0;
+ce(T[4])*k,A=T[5]===void 0?0:ce(T[5])*k,L=T[6]===void 0?0:ce(T[6])*k,B=T[7],G=T[8],H=T[9],he=T[10],ae=T[11],X=0,Ie=0,Te=0;
 if(B!==void 0){if(G??H??he??ae)throw new RangeError("only the smallest unit can be fractional");Te=3600*ce((B+"000000000").
 slice(0,9))*k}else if(X=G===void 0?0:ce(G)*k,H!==void 0){if(he??ae)throw new RangeError("only the smallest unit can be f\
-ractional");Te=60*ce((H+"000000000").slice(0,9))*k}else Oe=he===void 0?0:ce(he)*k,ae!==void 0&&(Te=ce((ae+"000000000").slice(
-0,9))*k);let Je=Te%1e3,Ze=Math.trunc(Te/1e3)%1e3,tt=Math.trunc(Te/1e6)%1e3;return Oe+=Math.trunc(Te/1e9)%60,X+=Math.trunc(
-Te/6e10),jl(S,$,N,A,L,X,Oe,tt,Ze,Je),{years:S,months:$,weeks:N,days:A,hours:L,minutes:X,seconds:Oe,milliseconds:tt,microseconds:Ze,
+ractional");Te=60*ce((H+"000000000").slice(0,9))*k}else Ie=he===void 0?0:ce(he)*k,ae!==void 0&&(Te=ce((ae+"000000000").slice(
+0,9))*k);let Je=Te%1e3,Ze=Math.trunc(Te/1e3)%1e3,tt=Math.trunc(Te/1e6)%1e3;return Ie+=Math.trunc(Te/1e9)%60,X+=Math.trunc(
+Te/6e10),jl(S,$,N,A,L,X,Ie,tt,Ze,Je),{years:S,months:$,weeks:N,days:A,hours:L,minutes:X,seconds:Ie,milliseconds:tt,microseconds:Ze,
 nanoseconds:Je}}(a);return new(Ot("%Temporal.Duration%"))(i,o,s,l,c,u,d,f,h,v)}(yt(e));let r={years:0,months:0,weeks:0,days:0,
 hours:0,minutes:0,seconds:0,milliseconds:0,microseconds:0,nanoseconds:0},n=Lg(e);for(let a=0;a<hl.length;a++){let i=hl[a],
 o=n[i];o!==void 0&&(r[i]=o)}return new t(r.years,r.months,r.weeks,r.days,r.hours,r.minutes,r.seconds,r.milliseconds,r.microseconds,
@@ -1164,7 +1164,7 @@ r)}function Ug(e){return e===void 0?{deltaDays:0,hour:0,minute:0,second:0,millis
 e),at)}function fo(e,t){if(it(e)){if($t(e))return Re(J(t)),ti(g(e,se),g(e,j));let s=Jo(e);return ti(xo(s,Ar(s,e,["year",
 "month","monthCode"],[],[]),Re(J(t))),s)}let{year:r,month:n,referenceISODay:a,calendar:i}=xd(yt(e));i===void 0&&(i="iso8\
 601"),i=or(i),Re(J(t));let o={year:r,month:n,day:a};return Id(o),o=xo(i,ar(i,o,"year-month"),"constrain"),ti(o,i)}function ml(e,t,r,n,a,i,o,s){
-if(t==="start-of-day")return zn(a,e);let l=Ie(e,t);if(r==="wall"||o==="ignore")return Lt(a,l,i);if(r==="exact"||o==="use"){
+if(t==="start-of-day")return zn(a,e);let l=Ce(e,t);if(r==="wall"||o==="ignore")return Lt(a,l,i);if(r==="exact"||o==="use"){
 let d=$o(e.year,e.month,e.day,t.hour,t.minute,t.second,t.millisecond,t.microsecond,t.nanosecond-n);ri(d.isoDate);let f=Rt(
 d);return ln(f),f}ri(e);let c=Rt(l),u=_o(a,l);for(let d=0;d<u.length;d++){let f=u[d],h=O.default.toNumber(O.default.subtract(
 c,f)),v=Gn(h,6e10,"halfExpand");if(h===n||s&&v===n)return f}if(o==="reject"){let d=Ku(n),f=Ao(l,"iso8601","auto");throw new RangeError(
@@ -1206,24 +1206,24 @@ t);return $o(n,a,i,o,s,l,c,u,d+r)}function Lt(e,t,r){return Kg(_o(e,t),e,t,r)}fu
 1)return e[0];if(a)switch(n){case"compatible":case"earlier":return e[0];case"later":return e[a-1];case"reject":throw new RangeError(
 "multiple instants found")}if(n==="reject")throw new RangeError("multiple instants found");let i=Rt(r),o=O.default.subtract(
 i,Zn);ln(o);let s=Rn(t,o),l=O.default.add(i,Zn);ln(l);let c=Rn(t,l)-s;switch(n){case"earlier":{let u=Be.fromComponents(0,
-0,0,0,0,-c),d=si(r.time,u);return _o(t,Ie(hr(r.isoDate.year,r.isoDate.month,r.isoDate.day+d.deltaDays),d))[0]}case"compa\
-tible":case"later":{let u=Be.fromComponents(0,0,0,0,0,c),d=si(r.time,u),f=_o(t,Ie(hr(r.isoDate.year,r.isoDate.month,r.isoDate.
+0,0,0,0,-c),d=si(r.time,u);return _o(t,Ce(mr(r.isoDate.year,r.isoDate.month,r.isoDate.day+d.deltaDays),d))[0]}case"compa\
+tible":case"later":{let u=Be.fromComponents(0,0,0,0,0,c),d=si(r.time,u),f=_o(t,Ce(mr(r.isoDate.year,r.isoDate.month,r.isoDate.
 day+d.deltaDays),d));return f[f.length-1]}}}function _o(e,t){if(e==="UTC")return ri(t.isoDate),[Rt(t)];let r=Jn(e).offsetMinutes;
 if(r!==void 0){let n=$o(t.isoDate.year,t.isoDate.month,t.isoDate.day,t.time.hour,t.time.minute-r,t.time.second,t.time.millisecond,
 t.time.microsecond,t.time.nanosecond);ri(n.isoDate);let a=Rt(n);return ln(a),[a]}return ri(t.isoDate),function(n,a){let i=Rt(
 a),o=O.default.subtract(i,Zn);O.default.lessThan(o,So)&&(o=i);let s=O.default.add(i,Zn);O.default.greaterThan(s,ai)&&(s=
 i);let l=Gu(n,o),c=Gu(n,s);return(l===c?[l]:[l,c]).map(d=>{let f=O.default.subtract(i,O.default.BigInt(d)),h=function(v,b){
 let{epochMilliseconds:T,time:{millisecond:k,microsecond:S,nanosecond:$}}=Zg(b),{year:N,month:A,day:L,hour:B,minute:G,second:H}=Xg(
-v,T);return $o(N,A,L,B,G,H,k,S,$)}(n,f);if(li(a,h)===0)return ln(f),f}).filter(d=>d!==void 0)}(e,t)}function zn(e,t){let r=Ie(
+v,T);return $o(N,A,L,B,G,H,k,S,$)}(n,f);if(li(a,h)===0)return ln(f),f}).filter(d=>d!==void 0)}(e,t)}function zn(e,t){let r=Ce(
 t,{deltaDays:0,hour:0,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0}),n=_o(e,r);if(n.length)return n[0];let a=Rt(
 r),i=O.default.subtract(a,Zn);return ln(i),Rd(e,i)}function Zo(e){let t;return t=e<0||e>9999?(e<0?"-":"+")+Eo(Math.abs(e),
 6):Eo(e,4),t}function _r(e){return Eo(e,2)}function Gg(e,t){let r;if(t==="auto"){if(e===0)return"";r=Eo(e,9).replace(/0+$/,
 "")}else{if(t===0)return"";r=Eo(e,9).slice(0,t)}return`.${r}`}function Pl(e,t,r,n,a){let i=`${_r(e)}:${_r(t)}`;return a===
 "minute"||(i+=`:${_r(r)}`,i+=Gg(n,a)),i}function Vm(e,t,r){let n=t;n===void 0&&(n="UTC");let a=g(e,oe),i=Ao(jr(n,a),"iso\
-8601",r,"never"),o="Z";return t!==void 0&&(o=Jg(Rn(n,a))),`${i}${o}`}function cl(e,t){let r=g(e,Yt),n=g(e,Kt),a=g(e,ur),
+8601",r,"never"),o="Z";return t!==void 0&&(o=Jg(Rn(n,a))),`${i}${o}`}function cl(e,t){let r=g(e,Yt),n=g(e,Kt),a=g(e,dr),
 i=g(e,Gt),o=g(e,Jt),s=g(e,Zt),l=bl(e),c="";r!==0&&(c+=`${Math.abs(r)}Y`),n!==0&&(c+=`${Math.abs(n)}M`),a!==0&&(c+=`${Math.
 abs(a)}W`),i!==0&&(c+=`${Math.abs(i)}D`);let u="";o!==0&&(u+=`${Math.abs(o)}H`),s!==0&&(u+=`${Math.abs(s)}M`);let d=Be.fromComponents(
-0,0,g(e,Xt),g(e,Qt),g(e,er),g(e,dr));d.isZero()&&!["second","millisecond","microsecond","nanosecond"].includes(_n(e))&&t===
+0,0,g(e,Xt),g(e,Qt),g(e,er),g(e,pr));d.isZero()&&!["second","millisecond","microsecond","nanosecond"].includes(_n(e))&&t===
 "auto"||(u+=`${Math.abs(d.sec)}${Gg(Math.abs(d.subsec),t)}S`);let f=`${l<0?"-":""}P${c}`;return u&&(f=`${f}T${u}`),f}function zm(e,t="\
 auto"){let{year:r,month:n,day:a}=g(e,se);return`${Zo(r)}-${_r(n)}-${_r(a)}${Ho(g(e,j),t)}`}function Ym({hour:e,minute:t,
 second:r,millisecond:n,microsecond:a,nanosecond:i},o){return Pl(e,t,r,1e6*n+1e3*a+i,o)}function Ao(e,t,r,n="auto"){let{isoDate:{
@@ -1269,24 +1269,24 @@ split(/[^\w]+/);if(n.length!==7)throw new RangeError(`expected 7 parts in "${r}`
 c)&&Number.isFinite(u)))throw new RangeError(`Invalid number in "${r}`);return{year:o,month:a,day:i,hour:l,minute:c,second:u}}(
 Ng(e).format(t))}function vl(e){return e!==void 0&&!(e%4!=0||e%100==0&&e%400!=0)}function Ta(e,t){return{standard:[31,28,
 31,30,31,30,31,31,30,31,30,31],leapyear:[31,29,31,30,31,30,31,31,30,31,30,31]}[vl(e)?"leapyear":"standard"][t-1]}function bl(e){
-let t=[g(e,Yt),g(e,Kt),g(e,ur),g(e,Gt),g(e,Jt),g(e,Zt),g(e,Xt),g(e,Qt),g(e,er),g(e,dr)];for(let r=0;r<t.length;r++){let n=t[r];
+let t=[g(e,Yt),g(e,Kt),g(e,dr),g(e,Gt),g(e,Jt),g(e,Zt),g(e,Xt),g(e,Qt),g(e,er),g(e,pr)];for(let r=0;r<t.length;r++){let n=t[r];
 if(n!==0)return n<0?-1:1}return 0}function Ml(e){let t=["years","months","weeks","days"];for(let r=0;r<t.length;r++){let n=e[t[r]];
 if(n!==0)return n<0?-1:1}return 0}function Qg(e){let t=Ml(e.date);return t!==0?t:e.time.sign()}function ba(e,t){let r=e,
 n=t;if(!Number.isFinite(r)||!Number.isFinite(n))throw new RangeError("infinity is out of range");return n-=1,r+=Math.floor(
-n/12),n%=12,n<0&&(n+=12),n+=1,{year:r,month:n}}function hr(e,t,r){let n=e,a=t,i=r;if(!Number.isFinite(i))throw new RangeError(
+n/12),n%=12,n<0&&(n+=12),n+=1,{year:r,month:n}}function mr(e,t,r){let n=e,a=t,i=r;if(!Number.isFinite(i))throw new RangeError(
 "infinity is out of range");({year:n,month:a}=ba(n,a));let o=146097;if(Math.abs(i)>o){let c=Math.trunc(i/o);n+=400*c,i-=
 c*o}let s=0,l=a>2?n:n-1;for(;s=vl(l)?366:365,i<-s;)n-=1,l-=1,i+=s;for(l+=1;s=vl(l)?366:365,i>s;)n+=1,l+=1,i-=s;for(;i<1;)
 ({year:n,month:a}=ba(n,a-1)),i+=Ta(n,a);for(;i>Ta(n,a);)i-=Ta(n,a),{year:n,month:a}=ba(n,a+1);return{year:n,month:a,day:i}}
-function $o(e,t,r,n,a,i,o,s,l){let c=Yn(n,a,i,o,s,l);return Ie(hr(e,t,r+c.deltaDays),c)}function Yn(e,t,r,n,a,i){let o,s=e,
+function $o(e,t,r,n,a,i,o,s,l){let c=Yn(n,a,i,o,s,l);return Ce(mr(e,t,r+c.deltaDays),c)}function Yn(e,t,r,n,a,i){let o,s=e,
 l=t,c=r,u=n,d=a,f=i;({div:o,mod:f}=Qa(f,3)),d+=o,f<0&&(d-=1,f+=1e3),{div:o,mod:d}=Qa(d,3),u+=o,d<0&&(u-=1,d+=1e3),c+=Math.
 trunc(u/1e3),u%=1e3,u<0&&(c-=1,u+=1e3),l+=Math.trunc(c/60),c%=60,c<0&&(l-=1,c+=60),s+=Math.trunc(l/60),l%=60,l<0&&(s-=1,
 l+=60);let h=Math.trunc(s/24);return s%=24,s<0&&(h-=1,s+=24),h+=0,s+=0,l+=0,c+=0,u+=0,d+=0,f+=0,{deltaDays:h,hour:s,minute:l,
 second:c,millisecond:u,microsecond:d,nanosecond:f}}function Xm(e,t){let r=jt(e,0);if(Ml(r)===0)return e.days;let n=g(t,se),
-a=xr(g(t,j),n,r,"constrain"),i=xa(n.year,n.month-1,n.day),o=xa(a.year,a.month-1,a.day)-i;return e.days+o}function mr(e){
-return new(Ot("%Temporal.Duration%"))(-g(e,Yt),-g(e,Kt),-g(e,ur),-g(e,Gt),-g(e,Jt),-g(e,Zt),-g(e,Xt),-g(e,Qt),-g(e,er),-g(
-e,dr))}function tr(e,t,r){return Math.min(r,Math.max(t,e))}function ey(e,t,r){let n=tr(t,1,12);return{year:e,month:n,day:tr(
+a=xr(g(t,j),n,r,"constrain"),i=xa(n.year,n.month-1,n.day),o=xa(a.year,a.month-1,a.day)-i;return e.days+o}function gr(e){
+return new(Ot("%Temporal.Duration%"))(-g(e,Yt),-g(e,Kt),-g(e,dr),-g(e,Gt),-g(e,Jt),-g(e,Zt),-g(e,Xt),-g(e,Qt),-g(e,er),-g(
+e,pr))}function tr(e,t,r){return Math.min(r,Math.max(t,e))}function ey(e,t,r){let n=tr(t,1,12);return{year:e,month:n,day:tr(
 r,1,Ta(e,n))}}function Et(e,t,r){if(e<t||e>r)throw new RangeError(`value out of range: ${t} <= ${e} <= ${r}`)}function Sa(e,t,r){
-Et(t,1,12),Et(r,1,Ta(e,t))}function Oa(e){Ea(Ie(e,{deltaDays:0,hour:12,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0}))}
+Et(t,1,12),Et(r,1,Ta(e,t))}function Oa(e){Ea(Ce(e,{deltaDays:0,hour:12,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0}))}
 function Dl(e,t,r,n,a,i){Et(e,0,23),Et(t,0,59),Et(r,0,59),Et(n,0,999),Et(a,0,999),Et(i,0,999)}function Od(e,t,r,n,a,i,o,s,l){
 Sa(e,t,r),Dl(n,a,i,o,s,l)}function Ea(e){let t=Rt(e);(O.default.lessThan(t,U1)||O.default.greaterThan(t,F1))&&ln(t)}function Zu(e){
 Rt(e)}function ln(e){if(O.default.lessThan(e,So)||O.default.greaterThan(e,ai))throw new RangeError("date/time value is o\
@@ -1296,10 +1296,10 @@ te values not allowed as duration fields");if(S!==0){let $=S<0?-1:1;if(u!==0&&$!
 ues not allowed as duration fields");u=$}}if(Math.abs(e)>=2**32||Math.abs(t)>=2**32||Math.abs(r)>=2**32)throw new RangeError(
 "years, months, and weeks must be < 2\xB3\xB2");let f=Qa(s,3),h=Qa(l,6),v=Qa(c,9),b=Qa(1e6*f.mod+1e3*h.mod+v.mod,9).div,
 T=86400*n+3600*a+60*i+o+f.div+h.div+v.div+b;if(!Number.isSafeInteger(T))throw new RangeError("total of duration time uni\
-ts cannot exceed 9007199254740991.999999999 s")}function Xa(e){return{date:{years:g(e,Yt),months:g(e,Kt),weeks:g(e,ur),days:g(
-e,Gt)},time:Be.fromComponents(g(e,Jt),g(e,Zt),g(e,Xt),g(e,Qt),g(e,er),g(e,dr))}}function an(e){let t=Be.fromComponents(g(
-e,Jt),g(e,Zt),g(e,Xt),g(e,Qt),g(e,er),g(e,dr)).add24HourDays(g(e,Gt));return{date:{years:g(e,Yt),months:g(e,Kt),weeks:g(
-e,ur),days:0},time:t}}function ty(e){let t=an(e),r=Math.trunc(t.time.sec/86400);return jl(t.date.years,t.date.months,t.date.
+ts cannot exceed 9007199254740991.999999999 s")}function Xa(e){return{date:{years:g(e,Yt),months:g(e,Kt),weeks:g(e,dr),days:g(
+e,Gt)},time:Be.fromComponents(g(e,Jt),g(e,Zt),g(e,Xt),g(e,Qt),g(e,er),g(e,pr))}}function an(e){let t=Be.fromComponents(g(
+e,Jt),g(e,Zt),g(e,Xt),g(e,Qt),g(e,er),g(e,pr)).add24HourDays(g(e,Gt));return{date:{years:g(e,Yt),months:g(e,Kt),weeks:g(
+e,dr),days:0},time:t}}function ty(e){let t=an(e),r=Math.trunc(t.time.sec/86400);return jl(t.date.years,t.date.months,t.date.
 weeks,r,0,0,0,0,0,0),{...t.date,days:r}}function Mr(e,t){let r=e.time.sign(),n=e.time.abs().subsec,a=0,i=0,o=e.time.abs().
 sec,s=0,l=0,c=0;switch(t){case"year":case"month":case"week":case"day":a=Math.trunc(n/1e3),n%=1e3,i=Math.trunc(a/1e3),a%=
 1e3,o+=Math.trunc(i/1e3),i%=1e3,s=Math.trunc(o/60),o%=60,l=Math.trunc(s/60),s%=60,c=Math.trunc(l/24),l%=24;break;case"ho\
@@ -1314,94 +1314,94 @@ day:r}){if(Math.abs(xa(e,t-1,r))>1e8)throw new RangeError("date/time value is ou
 let r=t.hour-e.hour,n=t.minute-e.minute,a=t.second-e.second,i=t.millisecond-e.millisecond,o=t.microsecond-e.microsecond,
 s=t.nanosecond-e.nanosecond;return Be.fromComponents(r,n,a,i,o,s)}function Nd(e,t,r,n,a){let i=Be.fromEpochNsDiff(t,e);return i=
 wl(i,r,n,a),In({years:0,months:0,weeks:0,days:0},i)}function ry(e,t,r,n){Zu(e),Zu(t);let a=Cd(e.time,t.time),i=a.sign(),
-o=cn(e.isoDate,t.isoDate),s=t.isoDate;o===i&&(s=hr(s.year,s.month,s.day+i),a=a.add24HourDays(-i));let l=On("day",n),c=Ko(
+o=cn(e.isoDate,t.isoDate),s=t.isoDate;o===i&&(s=mr(s.year,s.month,s.day+i),a=a.add24HourDays(-i));let l=On("day",n),c=Ko(
 r,e.isoDate,s,l);return n!==l&&(a=a.add24HourDays(c.days),c.days=0),In(c,a)}function ny(e,t,r,n,a){let i=O.default.subtract(
 t,e);if(O.default.equal(i,Sr))return{date:{years:0,months:0,weeks:0,days:0},time:Be.ZERO};let o=O.default.lessThan(i,Sr)?
--1:1,s=jr(r,e),l=jr(r,t),c,u=0,d=o===1?2:1,f=Cd(s.time,l.time);for(f.sign()===-o&&u++;u<=d;u++){c=Ie(hr(l.isoDate.year,l.
+-1:1,s=jr(r,e),l=jr(r,t),c,u=0,d=o===1?2:1,f=Cd(s.time,l.time);for(f.sign()===-o&&u++;u<=d;u++){c=Ce(mr(l.isoDate.year,l.
 isoDate.month,l.isoDate.day-u*o),s.time);let v=Lt(r,c,"compatible");if(f=Be.fromEpochNsDiff(t,v),f.sign()!==-o)break}let h=On(
 "day",a);return In(Ko(n,s.isoDate,c.isoDate,h),f)}function ay(e,t,r,n,a,i,o,s,l){let c,u,d,f,h=t;switch(s){case"year":{let X=Gn(
 h.date.years,o,"trunc");c=X,u=X+o*e,d={years:c,months:0,weeks:0,days:0},f={...d,years:u};break}case"month":{let X=Gn(h.date.
-months,o,"trunc");c=X,u=X+o*e,d=jt(h.date,0,0,c),f=jt(h.date,0,0,u);break}case"week":{let X=jt(h.date,0,0),Oe=xr(i,n.isoDate,
-X,"constrain"),Te=Ko(i,Oe,hr(Oe.year,Oe.month,Oe.day+h.date.days),"week"),Je=Gn(h.date.weeks+Te.weeks,o,"trunc");c=Je,u=
+months,o,"trunc");c=X,u=X+o*e,d=jt(h.date,0,0,c),f=jt(h.date,0,0,u);break}case"week":{let X=jt(h.date,0,0),Ie=xr(i,n.isoDate,
+X,"constrain"),Te=Ko(i,Ie,mr(Ie.year,Ie.month,Ie.day+h.date.days),"week"),Je=Gn(h.date.weeks+Te.weeks,o,"trunc");c=Je,u=
 Je+o*e,d=jt(h.date,0,c),f=jt(h.date,0,u);break}case"day":{let X=Gn(h.date.days,o,"trunc");c=X,u=X+o*e,d=jt(h.date,c),f=jt(
-h.date,u);break}}let v=xr(i,n.isoDate,d,"constrain"),b=xr(i,n.isoDate,f,"constrain"),T,k,S=Ie(v,n.time),$=Ie(b,n.time);a?
+h.date,u);break}}let v=xr(i,n.isoDate,d,"constrain"),b=xr(i,n.isoDate,f,"constrain"),T,k,S=Ce(v,n.time),$=Ce(b,n.time);a?
 (T=Lt(a,S,"compatible"),k=Lt(a,$,"compatible")):(T=Rt(S),k=Rt($));let N=Be.fromEpochNsDiff(r,T),A=Be.fromEpochNsDiff(k,T),
 L=$l(l,e<0?"negative":"positive"),B=N.add(N).abs().subtract(A.abs()).sign(),G=Math.abs(c)/o%2==0,H=N.isZero()?Math.abs(c):
 N.cmp(A)?Rl(Math.abs(c),Math.abs(u),B,G,L):Math.abs(u),he=new Be(O.default.add(O.default.multiply(A.totalNs,O.default.BigInt(
 c)),O.default.multiply(N.totalNs,O.default.BigInt(o*e)))).fdiv(A.totalNs),ae=H===Math.abs(u);return h={date:ae?f:d,time:Be.
 ZERO},{nudgeResult:{duration:h,nudgedEpochNs:ae?k:T,didExpandCalendarUnit:ae},total:he}}function Ll(e,t,r,n,a,i,o,s,l){let c=e,
 u=rn(s)||n&&s==="day",d=Qg(c)<0?-1:1,f;return u?{nudgeResult:f}=ay(d,c,t,r,n,a,o,s,l):f=n?function(h,v,b,T,k,S,$,N){let A=v,
-L=xr(k,b.isoDate,A.date,"constrain"),B=Ie(L,b.time),G=Ie(hr(L.year,L.month,L.day+h),b.time),H=Lt(T,B,"compatible"),he=Lt(
+L=xr(k,b.isoDate,A.date,"constrain"),B=Ce(L,b.time),G=Ce(mr(L.year,L.month,L.day+h),b.time),H=Lt(T,B,"compatible"),he=Lt(
 T,G,"compatible"),ae=Be.fromEpochNsDiff(he,H);if(ae.sign()!==h)throw new RangeError("time zone returned inconsistent Ins\
-tants");let X=O.default.BigInt(oi[$]*S),Oe=A.time.round(X,N),Te=Oe.subtract(ae),Je=Te.sign()!==-h,Ze,tt;return Je?(Ze=h,
-Oe=Te.round(X,N),tt=Oe.addToEpochNs(he)):(Ze=0,tt=Oe.addToEpochNs(H)),{duration:In(jt(A.date,A.date.days+Ze),Oe),nudgedEpochNs:tt,
+tants");let X=O.default.BigInt(oi[$]*S),Ie=A.time.round(X,N),Te=Ie.subtract(ae),Je=Te.sign()!==-h,Ze,tt;return Je?(Ze=h,
+Ie=Te.round(X,N),tt=Ie.addToEpochNs(he)):(Ze=0,tt=Ie.addToEpochNs(H)),{duration:In(jt(A.date,A.date.days+Ze),Ie),nudgedEpochNs:tt,
 didExpandCalendarUnit:Je}}(d,c,r,n,a,o,s,l):function(h,v,b,T,k,S){let $=h,N=$.time.add24HourDays($.date.days),A=N.round(
 O.default.BigInt(T*oi[k]),S),L=A.subtract(N),{quotient:B}=N.divmod(fl),{quotient:G}=A.divmod(fl),H=Math.sign(G-B)===N.sign(),
 he=L.addToEpochNs(v),ae=0,X=A;return An(b)==="date"&&(ae=G,X=A.add(Be.fromComponents(24*-G,0,0,0,0,0))),{duration:{date:jt(
 $.date,ae),time:X},nudgedEpochNs:he,didExpandCalendarUnit:H}}(c,t,i,o,s,l),c=f.duration,f.didExpandCalendarUnit&&s!=="we\
 ek"&&(c=function(h,v,b,T,k,S,$,N){let A=v;if(N===$)return A;let L=vo.indexOf($);for(let B=vo.indexOf(N)-1;B>=L;B--){let G=vo[B];
 if(G==="week"&&$!=="week")continue;let H;switch(G){case"year":H={years:A.date.years+h,months:0,weeks:0,days:0};break;case"\
-month":{let X=A.date.months+h;H=jt(A.date,0,0,X);break}case"week":{let X=A.date.weeks+h;H=jt(A.date,0,X);break}}let he=Ie(
+month":{let X=A.date.months+h;H=jt(A.date,0,0,X);break}case"week":{let X=A.date.weeks+h;H=jt(A.date,0,X);break}}let he=Ce(
 xr(S,T.isoDate,H,"constrain"),T.time),ae;if(ae=k?Lt(k,he,"compatible"):Rt(he),dl(b,ae)===-h)break;A={date:H,time:Be.ZERO}}
 return A}(d,c,f.nudgedEpochNs,r,n,a,i,On(s,"day"))),c}function Qm(e,t,r,n,a,i){return rn(i)||n&&i==="day"?ay(Qg(e)<0?-1:
 1,e,t,r,n,a,1,i,"trunc").total:To(e.time.add24HourDays(e.date.days),i)}function iy(e,t,r,n,a,i,o){if(li(e,t)==0)return{date:{
 years:0,months:0,weeks:0,days:0},time:Be.ZERO};Ea(e),Ea(t);let s=ry(e,t,r,n);return i==="nanosecond"&&a===1?s:Ll(s,Rt(t),
 e,null,r,n,a,i,o)}function oy(e,t,r,n,a,i,o,s){if(An(a)==="time")return Nd(e,t,i,o,s);let l=ny(e,t,r,n,a);return o==="na\
 nosecond"&&i===1?l:Ll(l,t,jr(r,e),r,n,a,i,o,s)}function hi(e,t,r,n,a,i){let o=ii.reduce((h,v)=>{let b=v[0],T=v[1],k=v[2];
-return r!=="datetime"&&k!==r||n.includes(T)||h.push(T,b),h},[]),s=fr(t,"largestUnit",r,"auto");if(n.includes(s))throw new RangeError(
+return r!=="datetime"&&k!==r||n.includes(T)||h.push(T,b),h},[]),s=hr(t,"largestUnit",r,"auto");if(n.includes(s))throw new RangeError(
 `largestUnit must be one of ${o.join(", ")}, not ${s}`);let l=di(t),c=Zr(t,"trunc");e==="since"&&(c=function(h){switch(h){case"\
 ceil":return"floor";case"floor":return"ceil";case"halfCeil":return"halfFloor";case"halfFloor":return"halfCeil";default:return h}}(
-c));let u=fr(t,"smallestUnit",r,a);if(n.includes(u))throw new RangeError(`smallestUnit must be one of ${o.join(", ")}, n\
+c));let u=hr(t,"smallestUnit",r,a);if(n.includes(u))throw new RangeError(`smallestUnit must be one of ${o.join(", ")}, n\
 ot ${u}`);let d=On(i,u);if(s==="auto"&&(s=d),On(s,u)!==s)throw new RangeError(`largestUnit ${s} cannot be smaller than s\
 mallestUnit ${u}`);let f={hour:24,minute:60,second:60,millisecond:1e3,microsecond:1e3,nanosecond:1e3}[u];return f!==void 0&&
 pi(l,f,!1),{largestUnit:s,roundingIncrement:l,roundingMode:c,smallestUnit:u}}function eg(e,t,r,n){let a=po(r),i=hi(e,J(n),
 "time",[],"nanosecond","second"),o=Mr(Nd(g(t,oe),g(a,oe),i.roundingIncrement,i.smallestUnit,i.roundingMode),i.largestUnit);
-return e==="since"&&(o=mr(o)),o}function tg(e,t,r,n){let a=co(r),i=g(t,j),o=g(a,j);if(!sn(i,o))throw new RangeError(`can\
+return e==="since"&&(o=gr(o)),o}function tg(e,t,r,n){let a=co(r),i=g(t,j),o=g(a,j);if(!sn(i,o))throw new RangeError(`can\
 not compute difference between dates of ${i} and ${o} calendars`);let s=hi(e,J(n),"date",[],"day","day"),l=Ot("%Temporal\
 .Duration%"),c=g(t,se),u=g(a,se);if(cn(c,u)===0)return new l;let d={date:Ko(i,c,u,s.largestUnit),time:Be.ZERO};if(s.smallestUnit!==
-"day"||s.roundingIncrement!==1){let h=Ie(c,{deltaDays:0,hour:0,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0});
-d=Ll(d,Rt(Ie(u,{deltaDays:0,hour:0,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0})),h,null,i,s.largestUnit,
-s.roundingIncrement,s.smallestUnit,s.roundingMode)}let f=Mr(d,"day");return e==="since"&&(f=mr(f)),f}function rg(e,t,r,n){
+"day"||s.roundingIncrement!==1){let h=Ce(c,{deltaDays:0,hour:0,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0});
+d=Ll(d,Rt(Ce(u,{deltaDays:0,hour:0,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0})),h,null,i,s.largestUnit,
+s.roundingIncrement,s.smallestUnit,s.roundingMode)}let f=Mr(d,"day");return e==="since"&&(f=gr(f)),f}function rg(e,t,r,n){
 let a=uo(r),i=g(t,j),o=g(a,j);if(!sn(i,o))throw new RangeError(`cannot compute difference between dates of ${i} and ${o}\
  calendars`);let s=hi(e,J(n),"datetime",[],"nanosecond","day"),l=Ot("%Temporal.Duration%"),c=g(t,Ye),u=g(a,Ye);if(li(c,u)===
 0)return new l;let d=Mr(iy(c,u,i,s.largestUnit,s.roundingIncrement,s.smallestUnit,s.roundingMode),s.largestUnit);return e===
-"since"&&(d=mr(d)),d}function ng(e,t,r,n){let a=Kn(r),i=hi(e,J(n),"time",[],"nanosecond","hour"),o=Cd(g(t,at),g(a,at));o=
+"since"&&(d=gr(d)),d}function ng(e,t,r,n){let a=Kn(r),i=hi(e,J(n),"time",[],"nanosecond","hour"),o=Cd(g(t,at),g(a,at));o=
 wl(o,i.roundingIncrement,i.smallestUnit,i.roundingMode);let s=Mr(In({years:0,months:0,weeks:0,days:0},o),i.largestUnit);
-return e==="since"&&(s=mr(s)),s}function ag(e,t,r,n){let a=fo(r),i=g(t,j),o=g(a,j);if(!sn(i,o))throw new RangeError(`can\
+return e==="since"&&(s=gr(s)),s}function ag(e,t,r,n){let a=fo(r),i=g(t,j),o=g(a,j);if(!sn(i,o))throw new RangeError(`can\
 not compute difference between months of ${i} and ${o} calendars`);let s=hi(e,J(n),"date",["week","day"],"month","year"),
 l=Ot("%Temporal.Duration%");if(cn(g(t,se),g(a,se))==0)return new l;let c=ar(i,g(t,se),"year-month");c.day=1;let u=Qn(i,c,
 "constrain"),d=ar(i,g(a,se),"year-month");d.day=1;let f=Qn(i,d,"constrain"),h={date:jt(Ko(i,u,f,s.largestUnit),0,0),time:Be.
-ZERO};if(s.smallestUnit!=="month"||s.roundingIncrement!==1){let b=Ie(u,{deltaDays:0,hour:0,minute:0,second:0,millisecond:0,
-microsecond:0,nanosecond:0});h=Ll(h,Rt(Ie(f,{deltaDays:0,hour:0,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0})),
-b,null,i,s.largestUnit,s.roundingIncrement,s.smallestUnit,s.roundingMode)}let v=Mr(h,"day");return e==="since"&&(v=mr(v)),
+ZERO};if(s.smallestUnit!=="month"||s.roundingIncrement!==1){let b=Ce(u,{deltaDays:0,hour:0,minute:0,second:0,millisecond:0,
+microsecond:0,nanosecond:0});h=Ll(h,Rt(Ce(f,{deltaDays:0,hour:0,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0})),
+b,null,i,s.largestUnit,s.roundingIncrement,s.smallestUnit,s.roundingMode)}let v=Mr(h,"day");return e==="since"&&(v=gr(v)),
 v}function ig(e,t,r,n){let a=ho(r),i=g(t,j),o=g(a,j);if(!sn(i,o))throw new RangeError(`cannot compute difference between\
  dates of ${i} and ${o} calendars`);let s=hi(e,J(n),"datetime",[],"nanosecond","hour"),l=g(t,oe),c=g(a,oe),u=Ot("%Tempor\
 al.Duration%"),d;if(An(s.largestUnit)!=="date")d=Mr(Nd(l,c,s.roundingIncrement,s.smallestUnit,s.roundingMode),s.largestUnit);else{
 let f=g(t,Ne);if(!Yg(f,g(a,Ne)))throw new RangeError("When calculating difference between time zones, largestUnit must b\
 e 'hours' or smaller because day lengths can vary between time zones due to DST or time zone offset changes.");if(O.default.
 equal(l,c))return new u;d=Mr(oy(l,c,f,i,s.largestUnit,s.roundingIncrement,s.smallestUnit,s.roundingMode),"hour")}return e===
-"since"&&(d=mr(d)),d}function si({hour:e,minute:t,second:r,millisecond:n,microsecond:a,nanosecond:i},o){let s=r,l=i;return s+=
+"since"&&(d=gr(d)),d}function si({hour:e,minute:t,second:r,millisecond:n,microsecond:a,nanosecond:i},o){let s=r,l=i;return s+=
 o.sec,l+=o.subsec,Yn(e,t,s,n,a,l)}function Xu(e,t){let r=t.addToEpochNs(e);return ln(r),r}function mo(e,t,r,n,a="constra\
-in"){if(Ml(n.date)===0)return Xu(e,n.time);let i=jr(t,e);return Xu(Lt(t,Ie(xr(r,i.isoDate,n.date,a),i.time),"compatible"),
-n.time)}function og(e,t,r){let n=Dr(r);e==="subtract"&&(n=mr(n));let a=On(_n(t),_n(n));if(rn(a))throw new RangeError("Fo\
+in"){if(Ml(n.date)===0)return Xu(e,n.time);let i=jr(t,e);return Xu(Lt(t,Ce(xr(r,i.isoDate,n.date,a),i.time),"compatible"),
+n.time)}function og(e,t,r){let n=Dr(r);e==="subtract"&&(n=gr(n));let a=On(_n(t),_n(n));if(rn(a))throw new RangeError("Fo\
 r years, months, or weeks arithmetic, use date arithmetic relative to a starting point");let i=an(t),o=an(n);return Mr(In(
-{years:0,months:0,weeks:0,days:0},i.time.add(o.time)),a)}function sg(e,t,r){let n=Dr(r);e==="subtract"&&(n=mr(n));let a=_n(
+{years:0,months:0,weeks:0,days:0},i.time.add(o.time)),a)}function sg(e,t,r){let n=Dr(r);e==="subtract"&&(n=gr(n));let a=_n(
 n);if(An(a)==="date")throw new RangeError(`Duration field ${a} not supported by Temporal.Instant. Try Temporal.ZonedDate\
-Time instead.`);let i=an(n);return Gr(Xu(g(t,oe),i.time))}function lg(e,t,r,n){let a=g(t,j),i=Dr(r);e==="subtract"&&(i=mr(
-i));let o=ty(i),s=Re(J(n));return rr(xr(a,g(t,se),o,s),a)}function cg(e,t,r,n){let a=Dr(r);e==="subtract"&&(a=mr(a));let i=Re(
+Time instead.`);let i=an(n);return Gr(Xu(g(t,oe),i.time))}function lg(e,t,r,n){let a=g(t,j),i=Dr(r);e==="subtract"&&(i=gr(
+i));let o=ty(i),s=Re(J(n));return rr(xr(a,g(t,se),o,s),a)}function cg(e,t,r,n){let a=Dr(r);e==="subtract"&&(a=gr(a));let i=Re(
 J(n)),o=g(t,j),s=an(a),l=g(t,Ye),c=si(l.time,s.time),u=jt(s.date,c.deltaDays);return jl(u.years,u.months,u.weeks,u.days,
-0,0,0,0,0,0),Pr(Ie(xr(o,l.isoDate,u,i),c),o)}function ug(e,t,r){let n=Dr(r);e==="subtract"&&(n=mr(n));let a=an(n),{hour:i,
+0,0,0,0,0,0),Pr(Ce(xr(o,l.isoDate,u,i),c),o)}function ug(e,t,r){let n=Dr(r);e==="subtract"&&(n=gr(n));let a=an(n),{hour:i,
 minute:o,second:s,millisecond:l,microsecond:c,nanosecond:u}=si(g(t,at),a.time);return $n(Nl(i,o,s,l,c,u,"reject"))}function dg(e,t,r,n){
-let a=Dr(r);e==="subtract"&&(a=mr(a));let i=Re(J(n)),o=bl(a),s=g(t,j),l=ar(s,g(t,se),"year-month");l.day=1;let c=Qn(s,l,
-"constrain");if(o<0){let d=xr(s,c,{months:1},"constrain");c=hr(d.year,d.month,d.day-1)}let u=ty(a);return Oa(c),ti(xo(s,
-ar(s,xr(s,c,u,i),"year-month"),i),s)}function pg(e,t,r,n){let a=Dr(r);e==="subtract"&&(a=mr(a));let i=Re(J(n)),o=g(t,Ne),
+let a=Dr(r);e==="subtract"&&(a=gr(a));let i=Re(J(n)),o=bl(a),s=g(t,j),l=ar(s,g(t,se),"year-month");l.day=1;let c=Qn(s,l,
+"constrain");if(o<0){let d=xr(s,c,{months:1},"constrain");c=mr(d.year,d.month,d.day-1)}let u=ty(a);return Oa(c),ti(xo(s,
+ar(s,xr(s,c,u,i),"year-month"),i),s)}function pg(e,t,r,n){let a=Dr(r);e==="subtract"&&(a=gr(a));let i=Re(J(n)),o=g(t,Ne),
 s=g(t,j),l=Xa(a);return Dt(mo(g(t,oe),o,s,l,i),o,s)}function Gn(e,t,r){let n=Math.trunc(e/t),a=e%t,i=e<0?"negative":"pos\
-itive",o=Math.abs(n),s=o+1,l=pr(Math.abs(2*a)-t),c=o%2==0,u=$l(r,i),d=a===0?o:Rl(o,s,l,c,u);return t*(i==="positive"?d:-d)}
+itive",o=Math.abs(n),s=o+1,l=fr(Math.abs(2*a)-t),c=o%2==0,u=$l(r,i),d=a===0?o:Rl(o,s,l,c,u);return t*(i==="positive"?d:-d)}
 function Qu(e,t,r,n){let a=oi[r]*t;return function(i,o,s){let l=xn(i),c=xn(o),u=O.default.divide(l,c),d=O.default.remainder(
 l,c),f=$l(s,"positive"),h,v;O.default.lessThan(l,Sr)?(h=O.default.subtract(u,ko),v=u):(h=u,v=O.default.add(u,ko));let b=dl(
 va(O.default.multiply(d,Ed)),c)*(O.default.lessThan(l,Sr)?-1:1)+0,T=O.default.equal(d,Sr)?u:Rl(h,v,b,gg(h),f);return O.default.
 multiply(T,c)}(e,O.default.BigInt(a),n)}function ed(e,t,r,n){Zu(e);let{year:a,month:i,day:o}=e.isoDate,s=td(e.time,t,r,n);
-return Ie(hr(a,i,o+s.deltaDays),s)}function td({hour:e,minute:t,second:r,millisecond:n,microsecond:a,nanosecond:i},o,s,l){
+return Ce(mr(a,i,o+s.deltaDays),s)}function td({hour:e,minute:t,second:r,millisecond:n,microsecond:a,nanosecond:i},o,s,l){
 let c;switch(s){case"day":case"hour":c=1e3*(1e3*(1e3*(60*(60*e+t)+r)+n)+a)+i;break;case"minute":c=1e3*(1e3*(1e3*(60*t+r)+
 n)+a)+i;break;case"second":c=1e3*(1e3*(1e3*r+n)+a)+i;break;case"millisecond":c=1e3*(1e3*n+a)+i;break;case"microsecond":c=
 1e3*a+i;break;case"nanosecond":c=i}let u=oi[s],d=Gn(c,u*o,l)/u;switch(s){case"day":return{deltaDays:d,hour:0,minute:0,second:0,
@@ -1409,10 +1409,10 @@ millisecond:0,microsecond:0,nanosecond:0};case"hour":return Yn(d,0,0,0,0,0);case
 ond":return Yn(e,t,d,0,0,0);case"millisecond":return Yn(e,t,r,d,0,0);case"microsecond":return Yn(e,t,r,n,d,0);case"nanos\
 econd":return Yn(e,t,r,n,a,d);default:throw new Error(`Invalid unit ${s}`)}}function wl(e,t,r,n){let a=oi[r];return e.round(
 O.default.BigInt(a*t),n)}function To(e,t){let r=oi[t];return e.fdiv(O.default.BigInt(r))}function cn(e,t){return e.year!==
-t.year?pr(e.year-t.year):e.month!==t.month?pr(e.month-t.month):e.day!==t.day?pr(e.day-t.day):0}function rd(e,t){return e.
-hour!==t.hour?pr(e.hour-t.hour):e.minute!==t.minute?pr(e.minute-t.minute):e.second!==t.second?pr(e.second-t.second):e.millisecond!==
-t.millisecond?pr(e.millisecond-t.millisecond):e.microsecond!==t.microsecond?pr(e.microsecond-t.microsecond):e.nanosecond!==
-t.nanosecond?pr(e.nanosecond-t.nanosecond):0}function li(e,t){let r=cn(e.isoDate,t.isoDate);return r!==0?r:rd(e.time,t.time)}
+t.year?fr(e.year-t.year):e.month!==t.month?fr(e.month-t.month):e.day!==t.day?fr(e.day-t.day):0}function rd(e,t){return e.
+hour!==t.hour?fr(e.hour-t.hour):e.minute!==t.minute?fr(e.minute-t.minute):e.second!==t.second?fr(e.second-t.second):e.millisecond!==
+t.millisecond?fr(e.millisecond-t.millisecond):e.microsecond!==t.microsecond?fr(e.microsecond-t.microsecond):e.nanosecond!==
+t.nanosecond?fr(e.nanosecond-t.nanosecond):0}function li(e,t){let r=cn(e.isoDate,t.isoDate);return r!==0?r:rd(e.time,t.time)}
 function sy(e){let t=Tl(e);return globalThis.BigInt!==void 0?globalThis.BigInt(t.toString(10)):t}function Lr(e,t){let r=xn(
 e),{quotient:n,remainder:a}=so(r,Fo),i=O.default.toNumber(n);return t==="floor"&&O.default.toNumber(a)<0&&(i-=1),t==="ce\
 il"&&O.default.toNumber(a)>0&&(i+=1),i}function Jr(e){if(!Number.isInteger(e))throw new RangeError("epoch milliseconds m\
@@ -1421,7 +1421,7 @@ toPrimitive];r&&typeof r=="function"&&(t=r.call(e,"number"))}if(typeof t=="numbe
 umber to bigint");return typeof t=="bigint"?O.default.BigInt(t.toString(10)):O.default.BigInt(t)}var nd=(()=>{let e=O.default.
 BigInt(Date.now()%1e6);return()=>{let t=Date.now(),r=O.default.BigInt(t),n=O.default.add(Jr(t),e);return e=O.default.remainder(
 r,Fo),O.default.greaterThan(n,ai)?ai:O.default.lessThan(n,So)?So:n}})();function io(){return new Intl.DateTimeFormat().resolvedOptions().
-timeZone}function pr(e){return e<0?-1:e>0?1:e}function J(e){if(e===void 0)return Object.create(null);if(it(e)&&e!==null)
+timeZone}function fr(e){return e<0?-1:e>0?1:e}function J(e){if(e===void 0)return Object.create(null);if(it(e)&&e!==null)
 return e;throw new TypeError("Options parameter must be an object, not "+(e===null?"null":typeof e))}function _a(e,t){let r=Object.
 create(null);return r[e]=t,r}function Cn(e,t,r,n){let a=e[t];if(a!==void 0){if(a=Il(a),!r.includes(a))throw new RangeError(
 `${t} must be one of ${r.join(", ")}, not ${a}`);return a}if(n===Pn)throw new RangeError(`${t} option is required`);return n}
@@ -1453,7 +1453,7 @@ th")&&e.year===void 0)throw new TypeError("year is required");if((t==="date"||t=
 month:r,day:n}=bo(e.year??1972,e.month,e.day,t);return{month:r,day:n,year:1972}},extraFields:()=>[],fieldKeysToIgnore(e){
 let t=new Set;for(let r=0;r<e.length;r++){let n=e[r];t.add(n),n==="month"?t.add("monthCode"):n==="monthCode"&&t.add("mon\
 th")}return cy(t)},dateAdd(e,{years:t=0,months:r=0,weeks:n=0,days:a=0},i){let{year:o,month:s,day:l}=e;return o+=t,s+=r,{
-year:o,month:s}=ba(o,s),{year:o,month:s,day:l}=bo(o,s,l,i),l+=a+7*n,hr(o,s,l)},dateUntil(e,t,r){let n=-cn(e,t);if(n===0)
+year:o,month:s}=ba(o,s),{year:o,month:s,day:l}=bo(o,s,l,i),l+=a+7*n,mr(o,s,l)},dateUntil(e,t,r){let n=-cn(e,t);if(n===0)
 return{years:0,months:0,weeks:0,days:0};let a,i=0,o=0;if(r==="year"||r==="month"){let u=t.year-e.year;for(u!==0&&(u-=n);!fg(
 n,e.year+u,e.month,e.day,t);)i=u,u+=n;let d=n;for(a=ba(e.year+i,e.month+d);!fg(n,a.year,a.month,e.day,t);)o=d,d+=n,a=ba(
 a.year,a.month+n);r==="month"&&(o+=12*i,i=0)}a=ba(e.year+i,e.month+o);let s=ey(a.year,a.month,e.day),l=0,c=xa(t.year,t.month-
@@ -1512,9 +1512,9 @@ f,n);let $=v;if(v=this.compareCalendarDates(i,b),v){if(T=Du(i,b),T.years===0&&T.
 $)if(k>1)k/=2;else{if(r==="reject")throw new RangeError(`Can't find ISO date from calendar date: ${JSON.stringify({...a})}`);
 this.compareCalendarDates(b,S)>0&&(f=this.addDaysIso(f,-1)),v=0}}}if(n.set(c,f),u&&n.set(u,f),i.year===void 0||i.month===
 void 0||i.day===void 0||i.monthCode===void 0||this.hasEra&&(i.era===void 0||i.eraYear===void 0))throw new RangeError("Un\
-expected missing property");return f}compareCalendarDates(t,r){return t.year!==r.year?pr(t.year-r.year):t.month!==r.month?
-pr(t.month-r.month):t.day!==r.day?pr(t.day-r.day):0}regulateDate(t,r="constrain",n){let a=this.calendarToIsoDate(t,r,n);
-return this.isoToCalendarDate(a,n)}addDaysIso(t,r){return hr(t.year,t.month,t.day+r)}addDaysCalendar(t,r,n){let a=this.calendarToIsoDate(
+expected missing property");return f}compareCalendarDates(t,r){return t.year!==r.year?fr(t.year-r.year):t.month!==r.month?
+fr(t.month-r.month):t.day!==r.day?fr(t.day-r.day):0}regulateDate(t,r="constrain",n){let a=this.calendarToIsoDate(t,r,n);
+return this.isoToCalendarDate(a,n)}addDaysIso(t,r){return mr(t.year,t.month,t.day+r)}addDaysCalendar(t,r,n){let a=this.calendarToIsoDate(
 t,"constrain",n),i=this.addDaysIso(a,r);return this.isoToCalendarDate(i,n)}addMonthsCalendar(t,r,n,a){let i=t,{day:o}=i;
 for(let s=0,l=Math.abs(r);s<l;s++){let{month:c}=i,u=i,d=r<0?-Math.max(o,this.daysInPreviousMonth(i,a)):this.daysInMonth(
 i,a),f=this.calendarToIsoDate(i,"constrain",a),h=this.addDaysIso(f,d);if(i=this.isoToCalendarDate(h,a),r>0){let v=this.monthsInYear(
@@ -1587,7 +1587,7 @@ vulnerableToBceBug=new Date("0000-01-01T00:00Z").toLocaleDateString("en-US-u-ca-
 aka"}inLeapYear(t){return Md(t.year+78)}monthsInYear(){return 12}minimumMonthLength(t){return this.getMonthInfo(t).length}maximumMonthLength(t){
 return this.getMonthInfo(t).length}maxLengthOfMonthCodeInAnyYear(t){let r=Aa(t),n=this.months[r];return n=n.leap??n,n.length}getMonthInfo(t){
 let{month:r}=t,n=this.months[r];if(n===void 0)throw new RangeError(`Invalid month: ${r}`);return this.inLeapYear(t)&&n.leap&&
-(n=n.leap),n}estimateIsoDate(t){let r=this.adjustCalendarDate(t),n=this.getMonthInfo(r);return hr(r.year+78+(n.nextYear?
+(n=n.leap),n}estimateIsoDate(t){let r=this.adjustCalendarDate(t),n=this.getMonthInfo(r);return mr(r.year+78+(n.nextYear?
 1:0),n.month,n.day+r.day-1)}checkIcuBugs(t){if(this.vulnerableToBceBug&&t.year<1)throw new RangeError(`calendar '${this.
 id}' is broken for ISO dates before 0001-01-01 (see https://bugs.chromium.org/p/v8/issues/detail?id=10529)`)}};function Md(e){
 return e%4==0&&(e%100!=0||e%400==0)}var kl=class extends Mn{constructor(t,r){super(),this.calendarType="solar",this.id=t,
@@ -1752,32 +1752,32 @@ e||"timeZoneName"in e}function Nn(e){return nt(e)||ct(e)||Ve(e)||be(e)||$t(e)||k
 e:Ol(e)}function py(e,t){return!(!Nn(e)||!Nn(t)||ct(e)&&!ct(t)||nt(e)&&!nt(t)||Ve(e)&&!Ve(t)||be(e)&&!be(t)||$t(e)&&!$t(
 t)||kr(e)&&!kr(t)||At(e)&&!At(t))}function ci(e,t){if(ct(e)){let r={isoDate:{year:1970,month:1,day:1},time:g(e,at)};return{
 epochNs:Lt(g(t,Za),r,"compatible"),formatter:Ka(t,Sg)}}if($t(e)){let r=g(e,j),n=g(t,lo);if(r!==n)throw new RangeError(`c\
-annot format PlainYearMonth with calendar ${r} in locale with calendar ${n}`);let a=Ie(g(e,se),{deltaDays:0,hour:12,minute:0,
+annot format PlainYearMonth with calendar ${r} in locale with calendar ${n}`);let a=Ce(g(e,se),{deltaDays:0,hour:12,minute:0,
 second:0,millisecond:0,microsecond:0,nanosecond:0});return{epochNs:Lt(g(t,Za),a,"compatible"),formatter:Ka(t,Tg)}}if(kr(
 e)){let r=g(e,j),n=g(t,lo);if(r!==n)throw new RangeError(`cannot format PlainMonthDay with calendar ${r} in locale with \
-calendar ${n}`);let a=Ie(g(e,se),{deltaDays:0,hour:12,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0});return{
+calendar ${n}`);let a=Ce(g(e,se),{deltaDays:0,hour:12,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0});return{
 epochNs:Lt(g(t,Za),a,"compatible"),formatter:Ka(t,kg)}}if(nt(e)){let r=g(e,j),n=g(t,lo);if(r!=="iso8601"&&r!==n)throw new RangeError(
-`cannot format PlainDate with calendar ${r} in locale with calendar ${n}`);let a=Ie(g(e,se),{deltaDays:0,hour:12,minute:0,
+`cannot format PlainDate with calendar ${r} in locale with calendar ${n}`);let a=Ce(g(e,se),{deltaDays:0,hour:12,minute:0,
 second:0,millisecond:0,microsecond:0,nanosecond:0});return{epochNs:Lt(g(t,Za),a,"compatible"),formatter:Ka(t,wg)}}if(Ve(
 e)){let r=g(e,j),n=g(t,lo);if(r!=="iso8601"&&r!==n)throw new RangeError(`cannot format PlainDateTime with calendar ${r} \
 in locale with calendar ${n}`);let a=g(e,Ye);return{epochNs:Lt(g(t,Za),a,"compatible"),formatter:Ka(t,Eg)}}if(be(e))throw new TypeError(
 "Temporal.ZonedDateTime not supported in DateTimeFormat methods. Use toLocaleString() instead.");return At(e)?{epochNs:g(
 e,oe),formatter:Ka(t,xg)}:{}}function fy(e){let t=Object.create(null);return t.years=g(e,Yt),t.months=g(e,Kt),t.weeks=g(
-e,ur),t.days=g(e,Gt),t.hours=g(e,Jt),t.minutes=g(e,Zt),t.seconds=g(e,Xt),t.milliseconds=g(e,Qt),t.microseconds=g(e,er),t.
-nanoseconds=g(e,dr),t}$a.prototype.constructor=Er,Object.defineProperty(Er,"prototype",{value:$a.prototype,writable:!1,enumerable:!1,
+e,dr),t.days=g(e,Gt),t.hours=g(e,Jt),t.minutes=g(e,Zt),t.seconds=g(e,Xt),t.milliseconds=g(e,Qt),t.microseconds=g(e,er),t.
+nanoseconds=g(e,pr),t}$a.prototype.constructor=Er,Object.defineProperty(Er,"prototype",{value:$a.prototype,writable:!1,enumerable:!1,
 configurable:!1}),Er.supportedLocalesOf=Io.supportedLocalesOf,jn(Er,"Intl.DateTimeFormat");var{format:lx,formatToParts:cx}=Intl.
 DurationFormat?.prototype??Object.create(null);function Dd(e){Intl.DurationFormat.prototype.resolvedOptions.call(this);let t=fy(
 Dr(e));return lx.call(this,t)}Intl.DurationFormat?.prototype&&(Intl.DurationFormat.prototype.format=Dd,Intl.DurationFormat.
 prototype.formatToParts=function(e){Intl.DurationFormat.prototype.resolvedOptions.call(this);let t=fy(Dr(e));return cx.call(
-this,t)});var p6=Object.freeze({__proto__:null,DateTimeFormat:Er,ModifiedIntlDurationFormatPrototypeFormat:Dd}),Co=class{constructor(t){
+this,t)});var h6=Object.freeze({__proto__:null,DateTimeFormat:Er,ModifiedIntlDurationFormatPrototypeFormat:Dd}),Co=class{constructor(t){
 if(arguments.length<1)throw new TypeError("missing argument: epochNanoseconds is required");Vg(this,Tl(t))}get epochMilliseconds(){
 return C(this,At),Lr(g(this,oe),"floor")}get epochNanoseconds(){return C(this,At),sy(O.default.BigInt(g(this,oe)))}add(t){
 return C(this,At),sg("add",this,t)}subtract(t){return C(this,At),sg("subtract",this,t)}until(t,r=void 0){return C(this,At),
 eg("until",this,t,r)}since(t,r=void 0){return C(this,At),eg("since",this,t,r)}round(t){if(C(this,At),t===void 0)throw new TypeError(
-"options parameter is required");let r=typeof t=="string"?_a("smallestUnit",t):J(t),n=di(r),a=Zr(r,"halfExpand"),i=fr(r,
+"options parameter is required");let r=typeof t=="string"?_a("smallestUnit",t):J(t),n=di(r),a=Zr(r,"halfExpand"),i=hr(r,
 "smallestUnit","time",Pn);return pi(n,{hour:24,minute:1440,second:86400,millisecond:864e5,microsecond:864e8,nanosecond:864e11}[i],
 !0),Gr(Qu(g(this,oe),n,i,a))}equals(t){C(this,At);let r=po(t),n=g(this,oe),a=g(r,oe);return O.default.equal(O.default.BigInt(
-n),O.default.BigInt(a))}toString(t=void 0){C(this,At);let r=J(t),n=qo(r),a=Zr(r,"trunc"),i=fr(r,"smallestUnit","time",void 0);
+n),O.default.BigInt(a))}toString(t=void 0){C(this,At);let r=J(t),n=qo(r),a=Zr(r,"trunc"),i=hr(r,"smallestUnit","time",void 0);
 if(i==="hour")throw new RangeError('smallestUnit must be a time unit other than "hour"');let o=r.timeZone;o!==void 0&&(o=
 nr(o));let{precision:s,unit:l,increment:c}=Vo(i,n);return Vm(Gr(Qu(g(this,oe),c,l,a)),o,s)}toJSON(){return C(this,At),Vm(
 this,void 0,"auto")}toLocaleString(t=void 0,r=void 0){return C(this,At),new Er(t,r).format(this)}valueOf(){ra("Instant")}toZonedDateTimeISO(t){
@@ -1797,8 +1797,8 @@ lg("add",this,t,r)}subtract(t,r=void 0){return C(this,nt),lg("subtract",this,t,r
 "until",this,t,r)}since(t,r=void 0){return C(this,nt),tg("since",this,t,r)}equals(t){C(this,nt);let r=co(t);return cn(g(
 this,se),g(r,se))===0&&sn(g(this,j),g(r,j))}toString(t=void 0){return C(this,nt),zm(this,Wo(J(t)))}toJSON(){return C(this,
 nt),zm(this)}toLocaleString(t=void 0,r=void 0){return C(this,nt),new Er(t,r).format(this)}valueOf(){ra("PlainDate")}toPlainDateTime(t=void 0){
-C(this,nt);let r=Ug(t);return Pr(Ie(g(this,se),r),g(this,j))}toZonedDateTime(t){let r,n;if(C(this,nt),it(t)){let o=t.timeZone;
-o===void 0?r=nr(t):(r=nr(o),n=t.plainTime)}else r=nr(t);let a=g(this,se),i;return n===void 0?i=zn(r,a):(n=Kn(n),i=Lt(r,Ie(
+C(this,nt);let r=Ug(t);return Pr(Ce(g(this,se),r),g(this,j))}toZonedDateTime(t){let r,n;if(C(this,nt),it(t)){let o=t.timeZone;
+o===void 0?r=nr(t):(r=nr(o),n=t.plainTime)}else r=nr(t);let a=g(this,se),i;return n===void 0?i=zn(r,a):(n=Kn(n),i=Lt(r,Ce(
 a,g(n,at)),"compatible")),Dt(i,r,g(this,j))}toPlainYearMonth(){C(this,nt);let t=g(this,j);return ti(xo(t,ar(t,g(this,se)),
 "constrain"),t)}toPlainMonthDay(){C(this,nt);let t=g(this,j);return ei(gl(t,ar(t,g(this,se)),"constrain"),t)}static from(t,r=void 0){
 return co(t,r)}static compare(t,r){let n=co(t),a=co(r);return cn(g(n,se),g(a,se))}};function qt(e,t){C(e,nt);let r=g(e,se);
@@ -1816,14 +1816,14 @@ Year")}get daysInMonth(){return Vt(this,"daysInMonth")}get monthsInYear(){return
 return Vt(this,"inLeapYear")}with(t,r=void 0){if(C(this,Ve),!it(t))throw new TypeError("invalid argument");ui(t);let n=g(
 this,j),a=g(this,Ye),i={...ar(n,a.isoDate),...a.time};return i=ka(n,i,Ar(n,t,["year","month","monthCode","day"],["hour",
 "minute","second","millisecond","microsecond","nanosecond"],"partial")),Pr(Yo(n,i,Re(J(r))),n)}withPlainTime(t=void 0){C(
-this,Ve);let r=Ug(t);return Pr(Ie(g(this,Ye).isoDate,r),g(this,j))}withCalendar(t){C(this,Ve);let r=Go(t);return Pr(g(this,
+this,Ve);let r=Ug(t);return Pr(Ce(g(this,Ye).isoDate,r),g(this,j))}withCalendar(t){C(this,Ve);let r=Go(t);return Pr(g(this,
 Ye),r)}add(t,r=void 0){return C(this,Ve),cg("add",this,t,r)}subtract(t,r=void 0){return C(this,Ve),cg("subtract",this,t,
 r)}until(t,r=void 0){return C(this,Ve),rg("until",this,t,r)}since(t,r=void 0){return C(this,Ve),rg("since",this,t,r)}round(t){
 if(C(this,Ve),t===void 0)throw new TypeError("options parameter is required");let r=typeof t=="string"?_a("smallestUnit",
-t):J(t),n=di(r),a=Zr(r,"halfExpand"),i=fr(r,"smallestUnit","time",Pn,["day"]),o={day:1,hour:24,minute:60,second:60,millisecond:1e3,
+t):J(t),n=di(r),a=Zr(r,"halfExpand"),i=hr(r,"smallestUnit","time",Pn,["day"]),o={day:1,hour:24,minute:60,second:60,millisecond:1e3,
 microsecond:1e3,nanosecond:1e3}[i];pi(n,o,o===1);let s=g(this,Ye);return Pr(n===1&&i==="nanosecond"?s:ed(s,n,i,a),g(this,
 j))}equals(t){C(this,Ve);let r=uo(t);return li(g(this,Ye),g(r,Ye))===0&&sn(g(this,j),g(r,j))}toString(t=void 0){C(this,Ve);
-let r=J(t),n=Wo(r),a=qo(r),i=Zr(r,"trunc"),o=fr(r,"smallestUnit","time",void 0);if(o==="hour")throw new RangeError('smal\
+let r=J(t),n=Wo(r),a=qo(r),i=Zr(r,"trunc"),o=hr(r,"smallestUnit","time",void 0);if(o==="hour")throw new RangeError('smal\
 lestUnit must be a time unit other than "hour"');let{precision:s,unit:l,increment:c}=Vo(o,a),u=ed(g(this,Ye),c,l,i);return Ea(
 u),Ao(u,g(this,j),s,n)}toJSON(){return C(this,Ve),Ao(g(this,Ye),g(this,j),"auto")}toLocaleString(t=void 0,r=void 0){return C(
 this,Ve),new Er(t,r).format(this)}valueOf(){ra("PlainDateTime")}toZonedDateTime(t,r=void 0){C(this,Ve);let n=nr(t),a=wo(
@@ -1833,49 +1833,49 @@ g(n,Ye),g(a,Ye))}};function Vt(e,t){C(e,Ve);let r=g(e,Ye).isoDate;return zo(e).i
 return C(e,Ve),g(e,Ye).time[t]}jn(Po,"Temporal.PlainDateTime");var Mo=class e{constructor(t=0,r=0,n=0,a=0,i=0,o=0,s=0,l=0,c=0,u=0){
 let d=t===void 0?0:Kr(t),f=r===void 0?0:Kr(r),h=n===void 0?0:Kr(n),v=a===void 0?0:Kr(a),b=i===void 0?0:Kr(i),T=o===void 0?
 0:Kr(o),k=s===void 0?0:Kr(s),S=l===void 0?0:Kr(l),$=c===void 0?0:Kr(c),N=u===void 0?0:Kr(u);jl(d,f,h,v,b,T,k,S,$,N),Dn(this),
-me(this,Yt,d),me(this,Kt,f),me(this,ur,h),me(this,Gt,v),me(this,Jt,b),me(this,Zt,T),me(this,Xt,k),me(this,Qt,S),me(this,
-er,$),me(this,dr,N)}get years(){return C(this,rt),g(this,Yt)}get months(){return C(this,rt),g(this,Kt)}get weeks(){return C(
-this,rt),g(this,ur)}get days(){return C(this,rt),g(this,Gt)}get hours(){return C(this,rt),g(this,Jt)}get minutes(){return C(
+me(this,Yt,d),me(this,Kt,f),me(this,dr,h),me(this,Gt,v),me(this,Jt,b),me(this,Zt,T),me(this,Xt,k),me(this,Qt,S),me(this,
+er,$),me(this,pr,N)}get years(){return C(this,rt),g(this,Yt)}get months(){return C(this,rt),g(this,Kt)}get weeks(){return C(
+this,rt),g(this,dr)}get days(){return C(this,rt),g(this,Gt)}get hours(){return C(this,rt),g(this,Jt)}get minutes(){return C(
 this,rt),g(this,Zt)}get seconds(){return C(this,rt),g(this,Xt)}get milliseconds(){return C(this,rt),g(this,Qt)}get microseconds(){
-return C(this,rt),g(this,er)}get nanoseconds(){return C(this,rt),g(this,dr)}get sign(){return C(this,rt),bl(this)}get blank(){
-return C(this,rt),bl(this)===0}with(t){C(this,rt);let r=Lg(t),{years:n=g(this,Yt),months:a=g(this,Kt),weeks:i=g(this,ur),
+return C(this,rt),g(this,er)}get nanoseconds(){return C(this,rt),g(this,pr)}get sign(){return C(this,rt),bl(this)}get blank(){
+return C(this,rt),bl(this)===0}with(t){C(this,rt);let r=Lg(t),{years:n=g(this,Yt),months:a=g(this,Kt),weeks:i=g(this,dr),
 days:o=g(this,Gt),hours:s=g(this,Jt),minutes:l=g(this,Zt),seconds:c=g(this,Xt),milliseconds:u=g(this,Qt),microseconds:d=g(
-this,er),nanoseconds:f=g(this,dr)}=r;return new e(n,a,i,o,s,l,c,u,d,f)}negated(){return C(this,rt),mr(this)}abs(){return C(
-this,rt),new e(Math.abs(g(this,Yt)),Math.abs(g(this,Kt)),Math.abs(g(this,ur)),Math.abs(g(this,Gt)),Math.abs(g(this,Jt)),
-Math.abs(g(this,Zt)),Math.abs(g(this,Xt)),Math.abs(g(this,Qt)),Math.abs(g(this,er)),Math.abs(g(this,dr)))}add(t){return C(
+this,er),nanoseconds:f=g(this,pr)}=r;return new e(n,a,i,o,s,l,c,u,d,f)}negated(){return C(this,rt),gr(this)}abs(){return C(
+this,rt),new e(Math.abs(g(this,Yt)),Math.abs(g(this,Kt)),Math.abs(g(this,dr)),Math.abs(g(this,Gt)),Math.abs(g(this,Jt)),
+Math.abs(g(this,Zt)),Math.abs(g(this,Xt)),Math.abs(g(this,Qt)),Math.abs(g(this,er)),Math.abs(g(this,pr)))}add(t){return C(
 this,rt),og("add",this,t)}subtract(t){return C(this,rt),og("subtract",this,t)}round(t){if(C(this,rt),t===void 0)throw new TypeError(
-"options parameter is required");let r=_n(this),n=typeof t=="string"?_a("smallestUnit",t):J(t),a=fr(n,"largestUnit","dat\
-etime",void 0,["auto"]),{plainRelativeTo:i,zonedRelativeTo:o}=Mu(n),s=di(n),l=Zr(n,"halfExpand"),c=fr(n,"smallestUnit","\
+"options parameter is required");let r=_n(this),n=typeof t=="string"?_a("smallestUnit",t):J(t),a=hr(n,"largestUnit","dat\
+etime",void 0,["auto"]),{plainRelativeTo:i,zonedRelativeTo:o}=Mu(n),s=di(n),l=Zr(n,"halfExpand"),c=hr(n,"smallestUnit","\
 datetime",void 0),u=!0;c||(u=!1,c="nanosecond");let d=On(r,c),f=!0;if(a||(f=!1,a=d),a==="auto"&&(a=d),!u&&!f)throw new RangeError(
 "at least one of smallestUnit or largestUnit is required");if(On(a,c)!==a)throw new RangeError(`largestUnit ${a} cannot \
 be smaller than smallestUnit ${c}`);let h={hour:24,minute:60,second:60,millisecond:1e3,microsecond:1e3,nanosecond:1e3}[c];
 if(h!==void 0&&pi(s,h,!1),s>1&&An(c)==="date"&&a!==c)throw new RangeError("For calendar units with roundingIncrement > 1\
 , use largestUnit = smallestUnit");if(o){let b=Xa(this),T=g(o,Ne),k=g(o,j),S=g(o,oe);return b=oy(S,mo(S,T,k,b),T,k,a,s,c,
 l),An(a)==="date"&&(a="hour"),Mr(b,a)}if(i){let b=an(this),T=si({deltaDays:0,hour:0,minute:0,second:0,millisecond:0,microsecond:0,
-nanosecond:0},b.time),k=g(i,se),S=g(i,j),$=xr(S,k,jt(b.date,T.deltaDays),"constrain");return b=iy(Ie(k,{deltaDays:0,hour:0,
-minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0}),Ie($,T),S,a,s,c,l),Mr(b,a)}if(rn(r))throw new RangeError(`a\
+nanosecond:0},b.time),k=g(i,se),S=g(i,j),$=xr(S,k,jt(b.date,T.deltaDays),"constrain");return b=iy(Ce(k,{deltaDays:0,hour:0,
+minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0}),Ce($,T),S,a,s,c,l),Mr(b,a)}if(rn(r))throw new RangeError(`a\
  starting point is required for ${r}s balancing`);if(rn(a))throw new RangeError(`a starting point is required for ${a}s \
 balancing`);let v=an(this);if(c==="day"){let{quotient:b,remainder:T}=v.time.divmod(fl),k=v.date.days+b+To(T,"day");k=Gn(
 k,s,l),v=In({years:0,months:0,weeks:0,days:k},Be.ZERO)}else v=In({years:0,months:0,weeks:0,days:0},wl(v.time,s,c,l));return Mr(
 v,a)}total(t){if(C(this,rt),t===void 0)throw new TypeError("options argument is required");let r=typeof t=="string"?_a("\
-unit",t):J(t),{plainRelativeTo:n,zonedRelativeTo:a}=Mu(r),i=fr(r,"unit","datetime",Pn);if(a){let s=Xa(this),l=g(a,Ne),c=g(
+unit",t):J(t),{plainRelativeTo:n,zonedRelativeTo:a}=Mu(r),i=hr(r,"unit","datetime",Pn);if(a){let s=Xa(this),l=g(a,Ne),c=g(
 a,j),u=g(a,oe);return function(d,f,h,v,b){return An(b)==="time"?To(Be.fromEpochNsDiff(f,d),b):Qm(ny(d,f,h,v,b),f,jr(h,d),
 h,v,b)}(u,mo(u,l,c,s),l,c,i)}if(n){let s=an(this),l=si({deltaDays:0,hour:0,minute:0,second:0,millisecond:0,microsecond:0,
 nanosecond:0},s.time),c=g(n,se),u=g(n,j),d=xr(u,c,jt(s.date,l.deltaDays),"constrain");return function(f,h,v,b){if(li(f,h)==
 0)return 0;Ea(f),Ea(h);let T=ry(f,h,v,b);return b==="nanosecond"?O.default.toNumber(T.time.totalNs):Qm(T,Rt(h),f,null,v,
-b)}(Ie(c,{deltaDays:0,hour:0,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0}),Ie(d,l),u,i)}let o=_n(this);if(rn(
+b)}(Ce(c,{deltaDays:0,hour:0,minute:0,second:0,millisecond:0,microsecond:0,nanosecond:0}),Ce(d,l),u,i)}let o=_n(this);if(rn(
 o))throw new RangeError(`a starting point is required for ${o}s total`);if(rn(i))throw new RangeError(`a starting point \
 is required for ${i}s total`);return To(an(this).time,i)}toString(t=void 0){C(this,rt);let r=J(t),n=qo(r),a=Zr(r,"trunc"),
-i=fr(r,"smallestUnit","time",void 0);if(i==="hour"||i==="minute")throw new RangeError('smallestUnit must be a time unit \
+i=hr(r,"smallestUnit","time",void 0);if(i==="hour"||i==="minute")throw new RangeError('smallestUnit must be a time unit \
 other than "hours" or "minutes"');let{precision:o,unit:s,increment:l}=Vo(i,n);if(s==="nanosecond"&&l===1)return cl(this,
 o);let c=_n(this),u=Xa(this),d=wl(u.time,l,s,a);return u=In(u.date,d),cl(Mr(u,On(c,"second")),o)}toJSON(){return C(this,
 rt),cl(this,"auto")}toLocaleString(t=void 0,r=void 0){if(C(this,rt),typeof Intl.DurationFormat=="function"){let n=new Intl.
 DurationFormat(t,r);return Dd.call(n,this)}return console.warn("Temporal.Duration.prototype.toLocaleString() requires In\
 tl.DurationFormat."),cl(this,"auto")}valueOf(){ra("Duration")}static from(t){return Dr(t)}static compare(t,r,n=void 0){let a=Dr(
-t),i=Dr(r),o=J(n),{plainRelativeTo:s,zonedRelativeTo:l}=Mu(o);if(g(a,Yt)===g(i,Yt)&&g(a,Kt)===g(i,Kt)&&g(a,ur)===g(i,ur)&&
-g(a,Gt)===g(i,Gt)&&g(a,Jt)===g(i,Jt)&&g(a,Zt)===g(i,Zt)&&g(a,Xt)===g(i,Xt)&&g(a,Qt)===g(i,Qt)&&g(a,er)===g(i,er)&&g(a,dr)===
-g(i,dr))return 0;let c=_n(a),u=_n(i),d=Xa(a),f=Xa(i);if(l&&(An(c)==="date"||An(u)==="date")){let k=g(l,Ne),S=g(l,j),$=g(
-l,oe),N=mo($,k,S,d),A=mo($,k,S,f);return pr(O.default.toNumber(O.default.subtract(N,A)))}let h=d.date.days,v=f.date.days;
+t),i=Dr(r),o=J(n),{plainRelativeTo:s,zonedRelativeTo:l}=Mu(o);if(g(a,Yt)===g(i,Yt)&&g(a,Kt)===g(i,Kt)&&g(a,dr)===g(i,dr)&&
+g(a,Gt)===g(i,Gt)&&g(a,Jt)===g(i,Jt)&&g(a,Zt)===g(i,Zt)&&g(a,Xt)===g(i,Xt)&&g(a,Qt)===g(i,Qt)&&g(a,er)===g(i,er)&&g(a,pr)===
+g(i,pr))return 0;let c=_n(a),u=_n(i),d=Xa(a),f=Xa(i);if(l&&(An(c)==="date"||An(u)==="date")){let k=g(l,Ne),S=g(l,j),$=g(
+l,oe),N=mo($,k,S,d),A=mo($,k,S,f);return fr(O.default.toNumber(O.default.subtract(N,A)))}let h=d.date.days,v=f.date.days;
 if(rn(c)||rn(u)){if(!s)throw new RangeError("A starting point is required for years, months, or weeks comparison");h=Xm(
 d.date,s),v=Xm(f.date,s)}let b=d.time.add24HourDays(h),T=f.time.add24HourDays(v);return b.cmp(T)}};jn(Mo,"Temporal.Durat\
 ion");var Do=class{constructor(t,r,n="iso8601",a=1972){let i=ce(t),o=ce(r),s=or(n===void 0?"iso8601":yt(n)),l=ce(a);Sa(l,
@@ -1900,10 +1900,10 @@ t,"partial"),a=Yu(this),{hour:i,minute:o,second:s,millisecond:l,microsecond:c,na
 return{hour:i,minute:o,second:s,millisecond:l,microsecond:c,nanosecond:u}=Nl(i,o,s,l,c,u,d),new e(i,o,s,l,c,u)}add(t){return C(
 this,ct),ug("add",this,t)}subtract(t){return C(this,ct),ug("subtract",this,t)}until(t,r=void 0){return C(this,ct),ng("un\
 til",this,t,r)}since(t,r=void 0){return C(this,ct),ng("since",this,t,r)}round(t){if(C(this,ct),t===void 0)throw new TypeError(
-"options parameter is required");let r=typeof t=="string"?_a("smallestUnit",t):J(t),n=di(r),a=Zr(r,"halfExpand"),i=fr(r,
+"options parameter is required");let r=typeof t=="string"?_a("smallestUnit",t):J(t),n=di(r),a=Zr(r,"halfExpand"),i=hr(r,
 "smallestUnit","time",Pn);return pi(n,{hour:24,minute:60,second:60,millisecond:1e3,microsecond:1e3,nanosecond:1e3}[i],!1),
 $n(td(g(this,at),n,i,a))}equals(t){C(this,ct);let r=Kn(t);return rd(g(this,at),g(r,at))===0}toString(t=void 0){C(this,ct);
-let r=J(t),n=qo(r),a=Zr(r,"trunc"),i=fr(r,"smallestUnit","time",void 0);if(i==="hour")throw new RangeError('smallestUnit\
+let r=J(t),n=qo(r),a=Zr(r,"trunc"),i=hr(r,"smallestUnit","time",void 0);if(i==="hour")throw new RangeError('smallestUnit\
  must be a time unit other than "hour"');let{precision:o,unit:s,increment:l}=Vo(i,n);return Ym(td(g(this,at),l,s,a),o)}toJSON(){
 return C(this,ct),Ym(g(this,at),"auto")}toLocaleString(t=void 0,r=void 0){return C(this,ct),new Er(t,r).format(this)}valueOf(){
 ra("PlainTime")}static from(t,r=void 0){return Kn(t,r)}static compare(t,r){let n=Kn(t),a=Kn(r);return rd(g(n,at),g(a,at))}};
@@ -1931,7 +1931,7 @@ return zt(this,"day")}get hour(){return Ja(this,"hour")}get minute(){return Ja(t
 return Ja(this,"nanosecond")}get era(){return zt(this,"era")}get eraYear(){return zt(this,"eraYear")}get epochMilliseconds(){
 return C(this,be),Lr(g(this,oe),"floor")}get epochNanoseconds(){return C(this,be),sy(g(this,oe))}get dayOfWeek(){return zt(
 this,"dayOfWeek")}get dayOfYear(){return zt(this,"dayOfYear")}get weekOfYear(){return zt(this,"weekOfYear")?.week}get yearOfWeek(){
-return zt(this,"weekOfYear")?.year}get hoursInDay(){C(this,be);let t=g(this,Ne),r=tn(this).isoDate,n=hr(r.year,r.month,r.
+return zt(this,"weekOfYear")?.year}get hoursInDay(){C(this,be);let t=g(this,Ne),r=tn(this).isoDate,n=mr(r.year,r.month,r.
 day+1),a=zn(t,r),i=zn(t,n);return To(Be.fromEpochNsDiff(i,a),"hour")}get daysInWeek(){return zt(this,"daysInWeek")}get daysInMonth(){
 return zt(this,"daysInMonth")}get daysInYear(){return zt(this,"daysInYear")}get monthsInYear(){return zt(this,"monthsInY\
 ear")}get inLeapYear(){return zt(this,"inLeapYear")}get offset(){return C(this,be),Ku(Rn(g(this,Ne),g(this,oe)))}get offsetNanoseconds(){
@@ -1940,18 +1940,18 @@ e-time-like");ui(t);let n=g(this,j),a=g(this,Ne),i=Rn(a,g(this,oe)),o=tn(this),s
 i)};s=ka(n,s,Ar(n,t,["year","month","monthCode","day"],["hour","minute","second","millisecond","microsecond","nanosecond",
 "offset"],"partial"));let l=J(r),c=wo(l),u=ul(l,"prefer"),d=Yo(n,s,Re(l)),f=fi(s.offset);return Dt(ml(d.isoDate,d.time,"\
 option",f,a,c,u,!1),a,n)}withPlainTime(t=void 0){C(this,be);let r=g(this,Ne),n=g(this,j),a=tn(this).isoDate,i;return i=t===
-void 0?zn(r,a):Lt(r,Ie(a,g(Kn(t),at)),"compatible"),Dt(i,r,n)}withTimeZone(t){C(this,be);let r=nr(t);return Dt(g(this,oe),
+void 0?zn(r,a):Lt(r,Ce(a,g(Kn(t),at)),"compatible"),Dt(i,r,n)}withTimeZone(t){C(this,be);let r=nr(t);return Dt(g(this,oe),
 r,g(this,j))}withCalendar(t){C(this,be);let r=Go(t);return Dt(g(this,oe),g(this,Ne),r)}add(t,r=void 0){return C(this,be),
 pg("add",this,t,r)}subtract(t,r=void 0){return C(this,be),pg("subtract",this,t,r)}until(t,r=void 0){return C(this,be),ig(
 "until",this,t,r)}since(t,r=void 0){return C(this,be),ig("since",this,t,r)}round(t){if(C(this,be),t===void 0)throw new TypeError(
-"options parameter is required");let r=typeof t=="string"?_a("smallestUnit",t):J(t),n=di(r),a=Zr(r,"halfExpand"),i=fr(r,
+"options parameter is required");let r=typeof t=="string"?_a("smallestUnit",t):J(t),n=di(r),a=Zr(r,"halfExpand"),i=hr(r,
 "smallestUnit","time",Pn,["day"]),o={day:1,hour:24,minute:60,second:60,millisecond:1e3,microsecond:1e3,nanosecond:1e3}[i];
 if(pi(n,o,o===1),i==="nanosecond"&&n===1)return Dt(g(this,oe),g(this,Ne),g(this,j));let s=g(this,Ne),l=g(this,oe),c=tn(this),
-u;if(i==="day"){let d=c.isoDate,f=hr(d.year,d.month,d.day+1),h=zn(s,d),v=zn(s,f),b=O.default.subtract(v,h);u=Be.fromEpochNsDiff(
+u;if(i==="day"){let d=c.isoDate,f=mr(d.year,d.month,d.day+1),h=zn(s,d),v=zn(s,f),b=O.default.subtract(v,h);u=Be.fromEpochNsDiff(
 l,h).round(b,a).addToEpochNs(h)}else{let d=ed(c,n,i,a),f=Rn(s,l);u=ml(d.isoDate,d.time,"option",f,s,"compatible","prefer",
 !1)}return Dt(u,s,g(this,j))}equals(t){C(this,be);let r=ho(t),n=g(this,oe),a=g(r,oe);return!!O.default.equal(O.default.BigInt(
 n),O.default.BigInt(a))&&!!Yg(g(this,Ne),g(r,Ne))&&sn(g(this,j),g(r,j))}toString(t=void 0){C(this,be);let r=J(t),n=Wo(r),
-a=qo(r),i=function(f){return Cn(f,"offset",["auto","never"],"auto")}(r),o=Zr(r,"trunc"),s=fr(r,"smallestUnit","time",void 0);
+a=qo(r),i=function(f){return Cn(f,"offset",["auto","never"],"auto")}(r),o=Zr(r,"trunc"),s=hr(r,"smallestUnit","time",void 0);
 if(s==="hour")throw new RangeError('smallestUnit must be a time unit other than "hour"');let l=function(f){return Cn(f,"\
 timeZoneName",["auto","never","critical"],"auto")}(r),{precision:c,unit:u,increment:d}=Vo(s,a);return Jm(this,c,n,l,i,{unit:u,
 increment:d,roundingMode:o})}toLocaleString(t=void 0,r=void 0){C(this,be);let n=J(r),a=Object.create(null);if(function(l,c,u,d){
@@ -1973,14 +1973,14 @@ return ho(t,r)}static compare(t,r){let n=ho(t),a=ho(r),i=g(n,oe),o=g(a,oe);retur
 O.default.BigInt(o))?-1:O.default.greaterThan(O.default.BigInt(i),O.default.BigInt(o))?1:0}};function tn(e){return jr(g(
 e,Ne),g(e,oe))}function zt(e,t){C(e,be);let r=tn(e).isoDate;return zo(e).isoToDate(r,{[t]:!0})[t]}function Ja(e,t){return C(
 e,be),tn(e).time[t]}jn(Uo,"Temporal.ZonedDateTime");var ze=Object.freeze({__proto__:null,Duration:Mo,Instant:Co,Now:hy,PlainDate:No,
-PlainDateTime:Po,PlainMonthDay:Do,PlainTime:jo,PlainYearMonth:Lo,ZonedDateTime:Uo}),f6=class{toTemporalInstant(){return Gr(
+PlainDateTime:Po,PlainMonthDay:Do,PlainTime:jo,PlainYearMonth:Lo,ZonedDateTime:Uo}),m6=class{toTemporalInstant(){return Gr(
 Jr(Date.prototype.valueOf.call(this)))}}.prototype.toTemporalInstant,dx=[Co,No,Po,Mo,Do,jo,Lo,Uo];for(let e of dx){let t=Object.
 getOwnPropertyDescriptor(e,"prototype");(t.configurable||t.enumerable||t.writable)&&(t.configurable=!1,t.enumerable=!1,t.
 writable=!1,Object.defineProperty(e,"prototype",t))}var Ur=ie(je(),1);var Le=ie(je(),1),p=ie(je(),1),Ft=ie(je(),1),ht=ie(je(),1);var _b=ie(yy(),1),Ab=ie(wy(),1),$b=ie(ky(),1),Rb=ie(Ey(),1),Ob=ie(_y(),1);var jd=class{add(t,r,n){if(typeof arguments[0]!="string")for(let a in arguments[0])this.add(a,arguments[0][a],arguments[1]);else
 (Array.isArray(t)?t:[t]).forEach(function(a){this[a]=this[a]||[],r&&this[a][n?"unshift":"push"](r)},this)}run(t,r){this[t]=
 this[t]||[],this[t].forEach(function(n){n.call(r&&r.context?r.context:r,r)})}},Ld=class{constructor(t){this.jsep=t,this.
 registered={}}register(...t){t.forEach(r=>{if(typeof r!="object"||!r.name||!r.init)throw new Error("Invalid JSEP plugin \
-format");this.registered[r.name]||(r.init(this.jsep),this.registered[r.name]=r)})}},gr=class e{static get version(){return"\
+format");this.registered[r.name]||(r.init(this.jsep),this.registered[r.name]=r)})}},yr=class e{static get version(){return"\
 1.4.0"}static toString(){return"JavaScript Expression Parser (JSEP) v"+e.version}static addUnaryOp(t){return e.max_unop_len=
 Math.max(t.length,e.max_unop_len),e.unary_ops[t]=1,e}static addBinaryOp(t,r,n){return e.max_binop_len=Math.max(t.length,
 e.max_binop_len),e.binary_ops[t]=r,n?e.right_associative.add(t):e.right_associative.delete(t),e}static addIdentifierChar(t){
@@ -2048,15 +2048,15 @@ throwError("Expected comma");else{let o=this.gobbleExpression();(!o||o.type===e.
 ma"),r.push(o)}}return n||this.throwError("Expected "+String.fromCharCode(t)),r}gobbleGroup(){this.index++;let t=this.gobbleExpressions(
 e.CPAREN_CODE);if(this.code===e.CPAREN_CODE)return this.index++,t.length===1?t[0]:t.length?{type:e.SEQUENCE_EXP,expressions:t}:
 !1;this.throwError("Unclosed (")}gobbleArray(){return this.index++,{type:e.ARRAY_EXP,elements:this.gobbleArguments(e.CBRACK_CODE)}}},
-Tx=new jd;Object.assign(gr,{hooks:Tx,plugins:new Ld(gr),COMPOUND:"Compound",SEQUENCE_EXP:"SequenceExpression",IDENTIFIER:"\
+Tx=new jd;Object.assign(yr,{hooks:Tx,plugins:new Ld(yr),COMPOUND:"Compound",SEQUENCE_EXP:"SequenceExpression",IDENTIFIER:"\
 Identifier",MEMBER_EXP:"MemberExpression",LITERAL:"Literal",THIS_EXP:"ThisExpression",CALL_EXP:"CallExpression",UNARY_EXP:"\
 UnaryExpression",BINARY_EXP:"BinaryExpression",ARRAY_EXP:"ArrayExpression",TAB_CODE:9,LF_CODE:10,CR_CODE:13,SPACE_CODE:32,
 PERIOD_CODE:46,COMMA_CODE:44,SQUOTE_CODE:39,DQUOTE_CODE:34,OPAREN_CODE:40,CPAREN_CODE:41,OBRACK_CODE:91,CBRACK_CODE:93,QUMARK_CODE:63,
 SEMCOL_CODE:59,COLON_CODE:58,unary_ops:{"-":1,"!":1,"~":1,"+":1},binary_ops:{"||":1,"??":1,"&&":2,"|":3,"^":4,"&":5,"==":6,
 "!=":6,"===":6,"!==":6,"<":7,">":7,"<=":7,">=":7,"<<":8,">>":8,">>>":8,"+":9,"-":9,"*":10,"/":10,"%":10,"**":11},right_associative:new Set(
-["**"]),additional_identifier_chars:new Set(["$","_"]),literals:{true:!0,false:!1,null:null},this_str:"this"});gr.max_unop_len=
-gr.getMaxKeyLen(gr.unary_ops);gr.max_binop_len=gr.getMaxKeyLen(gr.binary_ops);var de=e=>new gr(e).parse(),kx=Object.getOwnPropertyNames(
-class{});Object.getOwnPropertyNames(gr).filter(e=>!kx.includes(e)&&de[e]===void 0).forEach(e=>{de[e]=gr[e]});de.Jsep=gr;
+["**"]),additional_identifier_chars:new Set(["$","_"]),literals:{true:!0,false:!1,null:null},this_str:"this"});yr.max_unop_len=
+yr.getMaxKeyLen(yr.unary_ops);yr.max_binop_len=yr.getMaxKeyLen(yr.binary_ops);var de=e=>new yr(e).parse(),kx=Object.getOwnPropertyNames(
+class{});Object.getOwnPropertyNames(yr).filter(e=>!kx.includes(e)&&de[e]===void 0).forEach(e=>{de[e]=yr[e]});de.Jsep=yr;
 var Sx="ConditionalExpression",Ex={name:"ternary",init(e){e.hooks.add("after-expression",function(r){if(r.node&&this.code===
 e.QUMARK_CODE){this.index++;let n=r.node,a=this.gobbleExpression();if(a||this.throwError("Expected expression"),this.gobbleSpaces(),
 this.code===e.COLON_CODE){this.index++;let i=this.gobbleExpression();if(i||this.throwError("Expected expression"),r.node=
@@ -2080,7 +2080,7 @@ n=>typeof n=="function"?`function ${n.name||"unnamed"}()`:typeof n).join(", ");t
 isArray(e)?e:[e];function Ix(e){let t=Array.isArray(e[0])?e[0]:e;return Ox(t,"createSelector expects all input-selectors\
  to be functions, but received the following types: "),t}function $y(e,t){let r=[],{length:n}=e;for(let a=0;a<n;a++)r.push(
 e[a].apply(null,t));return r}var Cx=(e,t)=>{let{identityFunctionCheck:r,inputStabilityCheck:n}={...Ax,...t};return{identityFunctionCheck:{
-shouldRun:r==="always"||r==="once"&&e,run:xx},inputStabilityCheck:{shouldRun:n==="always"||n==="once"&&e,run:_x}}};var S6=Symbol();var E6=Object.getPrototypeOf({});var Nx=class{constructor(e){this.value=e}deref(){return this.value}},Px=typeof WeakRef<"u"?WeakRef:Nx,Mx=0,Ry=1;function Bl(){
+shouldRun:r==="always"||r==="once"&&e,run:xx},inputStabilityCheck:{shouldRun:n==="always"||n==="once"&&e,run:_x}}};var x6=Symbol();var _6=Object.getPrototypeOf({});var Nx=class{constructor(e){this.value=e}deref(){return this.value}},Px=typeof WeakRef<"u"?WeakRef:Nx,Mx=0,Ry=1;function Bl(){
 return{s:Mx,v:void 0,o:null,p:null}}function Hl(e,t={}){let r=Bl(),{resultEqualityCheck:n}=t,a,i=0;function o(){let s=r,
 {length:l}=arguments;for(let d=0,f=l;d<f;d++){let h=arguments[d];if(typeof h=="function"||typeof h=="object"&&h!==null){
 let v=s.o;v===null&&(s.o=v=new WeakMap);let b=v.get(h);b===void 0?(s=Bl(),v.set(h,s)):s=b}else{let v=s.p;v===null&&(s.p=
@@ -2098,7 +2098,7 @@ dependencies:S,dependencyRecomputations:()=>o,resetDependencyRecomputations:()=>
 resetRecomputations:()=>{i=0},memoize:d,argsMemoize:h})};return Object.assign(n,{withTypes:()=>n}),n}var V=Ud(Hl),Dx=Object.
 assign((e,t=V)=>{Rx(e,`createStructuredSelector expects first argument to be an object where each property is a selector\
 , instead received a ${typeof e}`);let r=Object.keys(e),n=r.map(i=>e[i]);return t(n,(...i)=>i.reduce((o,s,l)=>(o[r[l]]=s,
-o),{}))},{withTypes:()=>Dx});var Qr=ie(je(),1),R0=ie(Ln(),1),O0=ie(Ln(),1);var C0=ie(je(),1),N0=ie(je(),1),M0=ie(Ln(),1);var X0=ie(je(),1),mt=ie(je(),1);var Hs=ie(je(),1),mw=ie(je(),1);var le=ie(je(),1),Ui=ie(je(),1);var Hi=ie(Ln(),1);var Wi=ie(Ln(),1);var Zf=ie(Ln(),1),zM=ie(Yl(),1),Xf=ie(Yl(),1),ET=ie(Ln(),1),YM=ie(Yl(),1);var Jc=ie(je(),1),kt=ie(je(),1),te=ie(je(),1);var M=ie(je(),1),WT=ie(je(),1);var bc=ie(Gd(),1),VT=ie(Gd(),1),Ge=ie(je(),1),I=ie(je(),1),Pe=e=>({left:e}),lc=Pe,R=e=>({right:e}),P=e=>"left"in e,Ee=e=>"\
+o),{}))},{withTypes:()=>Dx});var Qr=ie(je(),1),R0=ie(Ln(),1),O0=ie(Ln(),1);var C0=ie(je(),1),N0=ie(je(),1),M0=ie(Ln(),1);var X0=ie(je(),1),mt=ie(je(),1);var Hs=ie(je(),1),mw=ie(je(),1);var le=ie(je(),1),Ui=ie(je(),1);var Hi=ie(Ln(),1);var Wi=ie(Ln(),1);var Zf=ie(Ln(),1),KM=ie(Yl(),1),Xf=ie(Yl(),1),ET=ie(Ln(),1),GM=ie(Yl(),1);var Jc=ie(je(),1),kt=ie(je(),1),te=ie(je(),1);var M=ie(je(),1),WT=ie(je(),1);var bc=ie(Gd(),1),VT=ie(Gd(),1),Ge=ie(je(),1),I=ie(je(),1),Pe=e=>({left:e}),lc=Pe,R=e=>({right:e}),P=e=>"left"in e,Ee=e=>"\
 right"in e;var Ke=e=>{if(Ee(e))return e.right;throw typeof e.left=="string"?new Error(e.left):e.left},fp=(e,t)=>Ee(e)?e.right:t;var a_=()=>ze.Now.plainDateISO(),Ut=e=>e instanceof ze.PlainDate,i_=e=>ze.PlainDate.from(e),zv=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/,
 os=e=>typeof e=="string"&&zv.test(e),cc=(e,t)=>typeof e=="string"?/^\d{4}-\d{2}-\d{2}$/.test(e)?ze.PlainDate.from(e).toZonedDateTime(
 {timeZone:t,plainTime:{hour:0}}):zv.test(e)?ze.PlainDateTime.from(e).toZonedDateTime(t):e.includes("[")?ze.ZonedDateTime.
@@ -2135,11 +2135,11 @@ null;return t?new ze.PlainTime(Number(t[1]),Number(t[2])):void 0},v_={mon:1,tue:
 [1,2,3,4,5,6,7]),w_=e=>{if(e==null)return b_;if(typeof e!="string")return;let t=e.split(",").map(n=>n.trim().toLowerCase()).
 filter(n=>n.length>0);if(t.length===0)return;let r=new Set;for(let n of t){let a=v_[n];if(a===void 0)return;r.add(a)}return r};var T_=(e,t)=>to(e)?e(t):e,ps=()=>!0,k_=e=>e instanceof Error,S_=e=>k_(e)?e.message:String(e),E_=e=>e===void 0?[]:Array.
 isArray(e)?e:[e];var na=(e,t)=>e===t?0:e===void 0?1:t===void 0?-1:Ut(e)&&Ut(t)?ze.PlainDate.compare(e,t):typeof e=="number"&&typeof t=="n\
-umber"?e-t:typeof e=="string"&&typeof t=="string"?e.localeCompare(t):String(e).localeCompare(String(t));var Gv={};var ne=e=>ot.union([e,ot.undefined]),Ce=ne(ot.boolean),F=ne(ot.string),wr=ne(ot.number),Un=ot.record(ot.string,ot.unknown),
-x_=ot.array(Un),__=ot.record(ot.string,ot.string),U6=ot.record(ot.string,ot.boolean);var A_=Ue.intersection([Ue.type({version:Ue.number,verticalId:Ue.string,answers:Un,derived:Ue.type({entities:Ue.array(Ue.string),
+umber"?e-t:typeof e=="string"&&typeof t=="string"?e.localeCompare(t):String(e).localeCompare(String(t));var Gv={};var ne=e=>ot.union([e,ot.undefined]),Oe=ne(ot.boolean),F=ne(ot.string),cr=ne(ot.number),Un=ot.record(ot.string,ot.unknown),
+x_=ot.array(Un),__=ot.record(ot.string,ot.string),B6=ot.record(ot.string,ot.boolean);var A_=Ue.intersection([Ue.type({version:Ue.number,verticalId:Ue.string,answers:Un,derived:Ue.type({entities:Ue.array(Ue.string),
 features:Ue.array(Ue.string)})}),Ue.partial({notes:Ue.string})]),$_=Ue.keyof({clone:null,orgGen:null,orgGenHighRisk:null}),
 R_=Ue.type({id:Ue.string,label:Ue.string,weight:Ue.number,triggered:Ue.boolean}),O_=Ue.type({score:Ue.number,factors:Ue.array(
-R_),strategy:$_}),F6=Ue.intersection([A_,Ue.type({risk:O_})]);var I_=function(e,t,r){if(r||arguments.length===2)for(var n=0,a=t.length,i;n<a;n++)(i||!(n in t))&&(i||(i=Array.prototype.
+R_),strategy:$_}),H6=Ue.intersection([A_,Ue.type({risk:O_})]);var I_=function(e,t,r){if(r||arguments.length===2)for(var n=0,a=t.length,i;n<a;n++)(i||!(n in t))&&(i||(i=Array.prototype.
 slice.call(t,0,n)),i[n]=t[n]);return e.concat(i||Array.prototype.slice.call(t))};function C_(e){return e}function Jv(e,t,r,n,a,i,o,s,l){
 switch(arguments.length){case 1:return e;case 2:return t(e);case 3:return r(t(e));case 4:return n(r(t(e)));case 5:return a(
 n(r(t(e))));case 6:return i(a(n(r(t(e)))));case 7:return o(i(a(n(r(t(e))))));case 8:return s(o(i(a(n(r(t(e)))))));case 9:
@@ -2149,9 +2149,9 @@ return r(arguments)?t.apply(this,n):function(a){return t.apply(void 0,I_([a],n,!
 eft"},P_=function(e){return e._tag==="Right"};var M_=function(e){return{_tag:"Right",right:e}};function Zv(e){return function(t,r){return e.map(t,function(){return r})}}
 function D_(e){var t=Zv(e);return function(r){return t(r,void 0)}}function j_(e){return function(t,r){return e.chain(t,function(n){
 return e.map(r(n),function(){return n})})}}var Xv=M_,L_=Lp(2,function(e,t){return uc(e)?e:t(e.right)}),Qv=function(e,t){return Jv(e,F_(t))},U_=function(e,t){return Jv(
-e,H_(t))},Up="Either",F_=function(e){return function(t){return uc(t)?t:Xv(e(t.right))}},eb={URI:Up,map:Qv},B6=Lp(2,Zv(eb)),
-H6=D_(eb),B_=function(e){return function(t){return uc(t)?t:uc(e)?e:Xv(t.right(e.right))}},H_=B_,W_={URI:Up,map:Qv,ap:U_,
-chain:L_},q_={URI:Up,fromEither:C_},uc=N_,V_=P_;var W6=Lp(2,j_(W_)),q6={fromEither:q_.fromEither},Fr=e=>Ft.union([e,Ft.array(e)]),Ae=e=>{let t=r=>typeof r=="string";return new Ft.Type(
+e,H_(t))},Up="Either",F_=function(e){return function(t){return uc(t)?t:Xv(e(t.right))}},eb={URI:Up,map:Qv},W6=Lp(2,Zv(eb)),
+q6=D_(eb),B_=function(e){return function(t){return uc(t)?t:uc(e)?e:Xv(t.right(e.right))}},H_=B_,W_={URI:Up,map:Qv,ap:U_,
+chain:L_},q_={URI:Up,fromEither:C_},uc=N_,V_=P_;var V6=Lp(2,j_(W_)),z6={fromEither:q_.fromEither},Fr=e=>Ft.union([e,Ft.array(e)]),Ae=e=>{let t=r=>typeof r=="string";return new Ft.Type(
 `lax(${e.name})`,t,(r,n)=>t(r)?Ft.success(r):Ft.failure(r,n),Ft.identity)};function gp(e){return e.length===0?"":e[0].context.map(r=>r.key).filter(Boolean).join(".")}function z_(e){if(e.length===
 0)return"No errors";if(e.length===1){let a=e[0],i=gp(e);return`Invalid value${i?` at ${i}`:""}: ${a.message||a.value}`}let t={};
 e.forEach(a=>{let i=gp([a]);t[i]||(t[i]=[]),t[i].push(a)});let r=Object.keys(t).length,n=e.length;return`${n} validation\
@@ -2180,7 +2180,7 @@ lA=Ae(p.union([p.literal("onWrite"),p.literal("onTimer")])),cA=Ae(p.union([p.lit
 "grid")])),lb=Ae(p.union([p.literal("tiles"),p.literal("bar"),p.literal("audioOnly"),p.literal("minimal")])),qp=Ae(p.union(
 [p.literal("video"),p.literal("audio")])),uA=Ae(p.union([p.literal("anyone"),p.literal("admins")])),dA=Ae(p.literal("Per\
 son")),cb=Ae(p.union([p.literal("variable"),p.literal("text"),p.literal("number"),p.literal("boolean"),p.literal("tempor\
-al"),p.literal("parentRef"),p.literal("image"),p.literal("imageUpload")])),V6=Ae(p.union([p.literal("id"),p.literal("typ\
+al"),p.literal("parentRef"),p.literal("image"),p.literal("imageUpload")])),Y6=Ae(p.union([p.literal("id"),p.literal("typ\
 e"),p.literal("_scope"),p.literal("createdAt"),p.literal("updatedAt"),p.literal("createdBy"),p.literal("updatedBy"),p.literal(
 "createdByUid"),p.literal("updatedByUid"),p.literal("isDeleted"),p.literal("_parent")])),pA=Ae(p.union([p.literal("tabGr\
 oup"),p.literal("tab"),p.literal("folder")])),fA=Ae(p.union([p.literal("aiQuery"),p.literal("aiChat"),p.literal("fetchDa\
@@ -2234,41 +2234,42 @@ p.string]),hideHeader:p.union([p.boolean,p.string]),hideNav:p.union([p.boolean,p
 p.string]),htmlTemplate:p.string,icon:p.string,identity:p.string,idiom:p.union([Hp,p.string]),idleDescription:p.string,idleTitle:p.string,
 imageOutputOptions:Kp,imageSource:p.string,inputPlaceholder:p.string,isDerived:p.boolean,isOwnScope:p.boolean,isRecord:p.boolean,
 isRepeating:p.boolean,isTransient:p.boolean,itemLabel:p.string,iterationLabel:p.string,label:p.string,language:p.string,
-layout:Vp,library:Tb,lyrics:p.string,max:p.union([p.number,p.string]),maxLength:p.union([p.number,p.string]),maxSizeMb:p.union(
-[p.number,p.string]),maxTiles:p.union([p.number,p.string]),maxUserTurns:p.number,mediaMode:qp,min:p.union([p.number,p.string]),
-mockAudioUrl:p.string,mockEnabled:p.boolean,mockImageUrl:p.string,mockReplies:p.string,mockResultCount:p.number,mockResults:p.string,
-mockTranscript:p.string,model:p.union([kc,p.string]),multiple:p.boolean,navigation:mb,nextLabel:p.string,noCreditsDescription:p.string,
-noCreditsTitle:p.string,nodeTypes:p.record(p.string,yb),notifications:Fr(ub),nounLabel:p.string,onSuccessNavigate:p.string,
-orderField:p.string,orgLogin:p.boolean,pageSize:p.union([p.number,p.string]),parameters:p.string,pickerValues:p.union([p.string,
-p.array(gb)]),place:zp,placeholder:p.string,placeholderIcon:p.string,pluginName:p.string,pluginParams:p.array(wc),prompt:p.string,
-promptTemplate:p.string,publishDataType:p.string,publishScope:p.string,publishVariant:p.string,purpose:p.string,recordKey:p.string,
-recordValue:p.string,refreshCallables:p.array(p.string),reorderable:p.union([p.boolean,p.string]),required:p.union([p.boolean,
-p.string]),resultObjectType:p.string,returns:p.string,returnTypeHint:p.string,roomKey:p.string,rootType:p.string,ruleModules:Fr(
-fb),runningDescription:p.string,runningTitle:p.string,script:p.string,showCamera:p.boolean,showCommit:p.boolean,showEdit:p.boolean,
-showFilePicker:p.boolean,showHeader:p.union([p.boolean,p.string]),showSearch:p.boolean,signInFirst:p.string,size:Tc,sourceExpression:p.string,
-speakReplies:p.boolean,speechLang:p.string,stateKey:p.string,steeringChips:p.string,step:p.union([p.number,p.string]),submitObjectType:p.string,
-successMessage:p.string,summary:p.string,syncBar:tb,textTransform:Fp,theme:sb,themeColors:ys,themeColorsDark:ys,transitions:Fr(
-db),typeDescription:p.string,userAvatarUid:p.string,validation:Fr(Gp),value:p.unknown,variant:p.string,voiceInput:p.boolean})]),
-z6=Le.type({verticalId:Le.string,title:Le.string,entities:Le.array(Le.string),seedSlots:Le.array(Le.string),labels:Le.array(
-Le.string)}),OA=Le.keyof({light:null,dark:null,auto:null}),IA=Le.partial({labels:Le.record(Le.string,Le.string),theme:Le.partial(
-{preset:OA,colors:ys}),entityRenames:Le.record(Le.string,Le.string),seedSlots:Le.array(Le.string)}),Y6=Le.intersection([
-Le.type({appName:Le.string}),IA]),Jp={dataSourceType:["embedded","storage","realtime","callable"],featureSlotKind:["list",
-"value"],treeEditMode:["form","none"],syncBarMode:["always","problems"],authMode:["public","private"],mode:["columns","g\
-rid","spatial","flow"],axis:["x","y"],imageFormat:["jpeg","png","webp"],inputSize:["small","medium"],subsectionVariant:[
-"inline","masterDetail"],textVariant:["basic","multiline","stringArray"],textTransform:["none","uppercase","lowercase"],
-fileVariant:["image","file","video","audio"],numberVariant:["integer","slider","decimal","money","intArray"],temporalVariant:[
-"date","datetime","time"],pickerVariant:["single","multiple"],pickerIdiom:["select","radio","combobox"],dataScope:["glob\
-al","user","variant","group","all","inbox"],themePreset:["light","dark","auto"],callableButtonFunction:["setUserProfile",
-"triggerWorldcupSync","socialFollow","socialUnfollow","socialLike","socialUnlike","kickFromHome","postWish","updateMyWis\
-h","answerReportQuestion","answerWishInvite","handBackWish"],callableButtonVariant:["contained","outlined","text","menu",
-"pill"],audioGenerationModel:["musicgen","minimax-music-2.5"],transcribeModel:["gpt-4o-transcribe"],imageGenerationModel:[
-"flux-schnell","nano-banana-2"],textGenerationModel:["claude-haiku-5-5","claude-haiku-4-5","claude-sonnet-5"],navigationStyle:[
-"none","menu","tabs"],transitionTrigger:["onWrite","onTimer"],spanMode:["repeat","once","grid"],videoDisplayMode:["tiles",
-"bar","audioOnly","minimal"],mediaMode:["video","audio"],objectTypeWriteAccess:["anyone","admins"],wellKnownType:["Perso\
-n"],fieldTypeBuiltin:["variable","text","number","boolean","temporal","parentRef","image","imageUpload"],recordMetaField:[
-"id","type","_scope","createdAt","updatedAt","createdBy","updatedBy","createdByUid","updatedByUid","isDeleted","_parent"]};var Sb=new Set(Jp.fieldTypeBuiltin),CA=e=>Sb.has(e),K6=Jp.fieldTypeBuiltin.filter(CA);var NA=e=>{if(typeof e!="string")return[];let t=[];for(let r of e.split(",")){let n=r.trim();if(!n)continue;let a=n.indexOf(
+layout:Vp,library:Tb,lyrics:p.string,max:p.union([p.number,p.string]),maxLength:p.union([p.number,p.string]),maxSearches:p.number,
+maxSizeMb:p.union([p.number,p.string]),maxTiles:p.union([p.number,p.string]),maxUserTurns:p.number,mediaMode:qp,min:p.union(
+[p.number,p.string]),mockAudioUrl:p.string,mockEnabled:p.boolean,mockImageUrl:p.string,mockReplies:p.string,mockResultCount:p.number,
+mockResults:p.string,mockTranscript:p.string,model:p.union([kc,p.string]),multiple:p.boolean,navigation:mb,nextLabel:p.string,
+noCreditsDescription:p.string,noCreditsTitle:p.string,nodeTypes:p.record(p.string,yb),notifications:Fr(ub),nounLabel:p.string,
+onSuccessNavigate:p.string,orderField:p.string,orgLogin:p.boolean,pageSize:p.union([p.number,p.string]),parameters:p.string,
+pickerValues:p.union([p.string,p.array(gb)]),place:zp,placeholder:p.string,placeholderIcon:p.string,pluginName:p.string,
+pluginParams:p.array(wc),prompt:p.string,promptTemplate:p.string,publishDataType:p.string,publishScope:p.string,publishVariant:p.string,
+purpose:p.string,recordKey:p.string,recordValue:p.string,refreshCallables:p.array(p.string),reorderable:p.union([p.boolean,
+p.string]),required:p.union([p.boolean,p.string]),resultObjectType:p.string,returns:p.string,returnTypeHint:p.string,roomKey:p.string,
+rootType:p.string,ruleModules:Fr(fb),runningDescription:p.string,runningTitle:p.string,script:p.string,showCamera:p.boolean,
+showCommit:p.boolean,showEdit:p.boolean,showFilePicker:p.boolean,showHeader:p.union([p.boolean,p.string]),showSearch:p.boolean,
+signInFirst:p.string,size:Tc,sourceExpression:p.string,speakReplies:p.boolean,speechLang:p.string,stateKey:p.string,steeringChips:p.string,
+step:p.union([p.number,p.string]),submitObjectType:p.string,successMessage:p.string,summary:p.string,syncBar:tb,textTransform:Fp,
+theme:sb,themeColors:ys,themeColorsDark:ys,transitions:Fr(db),typeDescription:p.string,userAvatarUid:p.string,validation:Fr(
+Gp),value:p.unknown,variant:p.string,voiceInput:p.boolean,webSearch:p.boolean})]),K6=Le.type({verticalId:Le.string,title:Le.string,
+entities:Le.array(Le.string),seedSlots:Le.array(Le.string),labels:Le.array(Le.string)}),OA=Le.keyof({light:null,dark:null,
+auto:null}),IA=Le.partial({labels:Le.record(Le.string,Le.string),theme:Le.partial({preset:OA,colors:ys}),entityRenames:Le.record(
+Le.string,Le.string),seedSlots:Le.array(Le.string)}),G6=Le.intersection([Le.type({appName:Le.string}),IA]),Jp={dataSourceType:[
+"embedded","storage","realtime","callable"],featureSlotKind:["list","value"],treeEditMode:["form","none"],syncBarMode:["\
+always","problems"],authMode:["public","private"],mode:["columns","grid","spatial","flow"],axis:["x","y"],imageFormat:["\
+jpeg","png","webp"],inputSize:["small","medium"],subsectionVariant:["inline","masterDetail"],textVariant:["basic","multi\
+line","stringArray"],textTransform:["none","uppercase","lowercase"],fileVariant:["image","file","video","audio"],numberVariant:[
+"integer","slider","decimal","money","intArray"],temporalVariant:["date","datetime","time"],pickerVariant:["single","mul\
+tiple"],pickerIdiom:["select","radio","combobox"],dataScope:["global","user","variant","group","all","inbox"],themePreset:[
+"light","dark","auto"],callableButtonFunction:["setUserProfile","triggerWorldcupSync","socialFollow","socialUnfollow","s\
+ocialLike","socialUnlike","kickFromHome","postWish","updateMyWish","answerReportQuestion","answerWishInvite","handBackWi\
+sh"],callableButtonVariant:["contained","outlined","text","menu","pill"],audioGenerationModel:["musicgen","minimax-music\
+-2.5"],transcribeModel:["gpt-4o-transcribe"],imageGenerationModel:["flux-schnell","nano-banana-2"],textGenerationModel:[
+"claude-haiku-5-5","claude-haiku-4-5","claude-sonnet-5"],navigationStyle:["none","menu","tabs"],transitionTrigger:["onWr\
+ite","onTimer"],spanMode:["repeat","once","grid"],videoDisplayMode:["tiles","bar","audioOnly","minimal"],mediaMode:["vid\
+eo","audio"],objectTypeWriteAccess:["anyone","admins"],wellKnownType:["Person"],fieldTypeBuiltin:["variable","text","num\
+ber","boolean","temporal","parentRef","image","imageUpload"],recordMetaField:["id","type","_scope","createdAt","updatedA\
+t","createdBy","updatedBy","createdByUid","updatedByUid","isDeleted","_parent"]};var Sb=new Set(Jp.fieldTypeBuiltin),CA=e=>Sb.has(e),J6=Jp.fieldTypeBuiltin.filter(CA);var NA=e=>{if(typeof e!="string")return[];let t=[];for(let r of e.split(",")){let n=r.trim();if(!n)continue;let a=n.indexOf(
 ":");if(a===-1){t.push({name:n});continue}let i=n.slice(0,a).trim(),o=n.slice(a+1).trim();i&&t.push(o?{name:i,type:o}:{name:i})}
-return t},Gy=e=>NA(e).map(t=>t.name),PA="__interp";var Ec="app",Ci="appNode",vr="tree",vs="screen",xc="form",$s="flow",qr="flowStep",_c="repeat",Ac="callableButton";var oa="content",Rs="textInput",Os="numberInput",Ni="variable",la="function",ca="const",Is="booleanInput",Cs="temporalIn\
+return t},Gy=e=>NA(e).map(t=>t.name),PA="__interp";var Ec="app",Ci="appNode",br="tree",vs="screen",xc="form",$s="flow",qr="flowStep",_c="repeat",Ac="callableButton";var oa="content",Rs="textInput",Os="numberInput",Ni="variable",la="function",ca="const",Is="booleanInput",Cs="temporalIn\
 put",Ns="selectInput",Pi="fileInput",Zp="pluginLeaf",Xp="mediaRoom",MA="videoRoom",Ps="subsection",DA=["app","appNode","\
 booleanInput","callableButton","const","content","fileInput","flow","flowStep","form","function","mediaRoom","numberInpu\
 t","pluginLeaf","repeat","screen","selectInput","subsection","temporalInput","textInput","tree","variable"],jA=["appNode\
@@ -2291,7 +2292,7 @@ action or a flow `script` step that calls `publishData({type, data: {...}})` wit
 submitObjectType:{since:"2026-10",use:"a declared action or a flow `script` step that calls `publishData({type, data: {.\
 ..}})` with the inputs named explicitly"}}},BA={objectTypeField:{isList:{since:"2026-10",use:'`type: "list<T>"`'},multiline:{
 since:"2026-10",use:'`variant: "multiline"` on a text field'}}},Eb={list:"subsection",videoRoom:"mediaRoom"},HA=e=>{var t;
-return(t=Eb[e])!=null?t:e};var xb=e=>{var t;return(t=Qp[e])!=null?t:{type:e}};var G6=Object.fromEntries(Object.entries(Qp).map(([e,t])=>[`${t.type}:${t.variant}`,e]));var Jy="MatchExpression",Zy="MatchArm",yp="->",Xy=123,Qy=125,WA=44,qA=e=>e>=48&&e<=57||e>=65&&e<=90||e>=97&&e<=122||e===
+return(t=Eb[e])!=null?t:e};var xb=e=>{var t;return(t=Qp[e])!=null?t:{type:e}};var Z6=Object.fromEntries(Object.entries(Qp).map(([e,t])=>[`${t.type}:${t.variant}`,e]));var Jy="MatchExpression",Zy="MatchArm",yp="->",Xy=123,Qy=125,WA=44,qA=e=>e>=48&&e<=57||e>=65&&e<=90||e>=97&&e<=122||e===
 36||e===95||e>=128,yi=e=>e.code,Zd=e=>typeof e=="object"&&e!==null&&typeof e.type=="string",VA=(e,t)=>{if(Zd(t)&&t.type===
 "ConditionalExpression"){let r=t.test;if(Zd(r)&&r.type==="BinaryExpression"&&r.operator===yp)return{type:Zy,test:r.left,
 consequent:{type:"ConditionalExpression",test:r.right,consequent:t.consequent,alternate:t.alternate}}}return Zd(t)&&t.type===
@@ -2370,44 +2371,44 @@ e;var Bb=e=>!e.startsWith(Ma)&&e.includes("${"),nf=e=>{if(!Bb(e))return e;let t=
 let s=e[r];if(s==="\\")t+=e[r++],r<e.length&&(t+=e[r++]);else if(s==="`"){if(o){t+=e[r++];return}t+="\\`",r++}else s==="\
 $"&&e[r+1]==="{"?(t+="${",r+=2,a()):t+=e[r++]}};return i(!1),t};var l$=ye.union([ye.literal(Rs),ye.literal(Is),ye.literal(Os),ye.literal(Cs),ye.literal(Ns),ye.literal(Pi),ye.literal(Zp),
 ye.literal(xc),ye.literal($s),ye.literal(qr),ye.literal(_c),ye.literal(Ac),ye.literal(Ec),ye.literal(Ci),ye.literal(vs),
-ye.literal(vr),ye.literal(Ni),ye.literal(la),ye.literal(ca),ye.literal(oa),ye.literal(Ps),ye.literal(Xp),ye.literal(MA)]),
+ye.literal(br),ye.literal(Ni),ye.literal(la),ye.literal(ca),ye.literal(oa),ye.literal(Ps),ye.literal(Xp),ye.literal(MA)]),
 c$=ye.recursion("node",()=>ye.intersection([ye.record(ye.string,ye.unknown),ye.partial({children:ye.array(c$)})]));var u$={type:"app",name:""},d$={};var p$={include:ps,traverseChildren:ps,traverseParent:ps},Rc={...p$,direction:"forward"},Bn=e=>({...Rc,...e});var f$=wt.union([wt.literal("before"),wt.literal("after"),wt.literal("into")]),h$=wt.union([wt.literal("top"),wt.literal(
-"bottom"),wt.literal("center")]),m$=wt.type({target:wt.string,action:f$,position:h$}),Z6=wt.type({currentDropZone:wt.union(
+"bottom"),wt.literal("center")]),m$=wt.type({target:wt.string,action:f$,position:h$}),Q6=wt.type({currentDropZone:wt.union(
 [wt.undefined,m$]),src:wt.string}),g$=$e.keyof({html:null,sandboxed:null}),Hb=$e.keyof({spotify:null}),Wb=$e.partial({aspectRatio:$e.number,
 extraHeight:$e.number,minHeight:$e.number,maxHeight:$e.number,touchExtraHeight:$e.number});var y$=$e.partial({name:$e.string,type:$e.string,description:$e.string,exampleValue:$e.string,default:$e.string}),v$=$e.intersection(
 [$e.type({name:$e.string,parameters:$e.array(y$),htmlTemplate:$e.string}),$e.partial({icon:$e.string,color:$e.string,description:$e.string,
 image:vb,runtime:g$,embedsThirdPartyMedia:$e.boolean,connections:$e.array(Hb),widgetOwner:$e.string,widgetVersion:$e.number,
 frameSize:Wb})]);var b$=Da.intersection([Da.type({name:Da.string,type:Da.string}),wb]);var w$=new Set(Jp.recordMetaField),Ms=(...e)=>new Set(e),T$=Ms("id"),k$=Ms("createdAt","updatedAt","createdBy","updatedB\
-y"),S$=Ms("createdByUid","updatedByUid"),X6=Ms("type","_scope","isDeleted"),Q6=Ms("_parent");var eU=new Set([...T$,...k$,...S$]),E$=([e,t])=>({...t,name:e}),x$=e=>!!e[1],af=e=>Object.entries(e).filter(x$).map(E$),
+y"),S$=Ms("createdByUid","updatedByUid"),eU=Ms("type","_scope","isDeleted"),tU=Ms("_parent");var rU=new Set([...T$,...k$,...S$]),E$=([e,t])=>({...t,name:e}),x$=e=>!!e[1],af=e=>Object.entries(e).filter(x$).map(E$),
 et=(e,t,r)=>(n={})=>({name:"",type:e,...n,...t,children:r?af(r):void 0}),Vr=(e,t)=>(r={},n={})=>{let a=af(r),i=n.submitObjectType?
 qb():[],o=[...a,...i];return{name:"",type:e,...t,...n,children:o.length>0?o:void 0}},Qd=et(Ni),qb=()=>af({id:Qd(),createdAt:Qd(),
-createdBy:Qd()}),Vb=Vr(Ec),tU=Vr(Ci),rU=Vr(Ci,{variant:"tabGroup"}),nU=Vr(Ci,{variant:"tab"}),aU=Vr(Ci,{variant:"folder"}),
-iU=Vr(vs),oU=Vr(Ps),sU=Vr(xc),lU=Vr($s),cU=Vr(_c,{isRepeating:!0}),uU=et(qr),dU=et(qr,{variant:"aiQuery"}),pU=et(qr,{variant:"\
-aiChat"}),fU=et(qr,{variant:"fetchData"}),hU=et(qr,{variant:"imageGeneration"}),mU=et(qr,{variant:"audioGeneration"}),gU=et(
-qr,{variant:"transcribe"}),yU=et(qr,{variant:"publishData"}),vU=et(qr,{variant:"script"}),bU=et(Ac),wU=et(Rs),TU=et(Os),
-kU=et(Is),SU=et(Cs),EU=et(Ns),xU=et(Pi),_U=et(oa),rs=et(Ni),AU=et(la),$U=et(ca),RU=et(Zp),OU=et(Xp),IU=Vr(Ps,{isRepeating:!0,
-variant:"masterDetail"}),CU=Vr(Ps,{isRepeating:!0,isRecord:!0,variant:"masterDetail"}),zb=et(vr,{isRepeating:!0},{value:rs(),
+createdBy:Qd()}),Vb=Vr(Ec),nU=Vr(Ci),aU=Vr(Ci,{variant:"tabGroup"}),iU=Vr(Ci,{variant:"tab"}),oU=Vr(Ci,{variant:"folder"}),
+sU=Vr(vs),lU=Vr(Ps),cU=Vr(xc),uU=Vr($s),dU=Vr(_c,{isRepeating:!0}),pU=et(qr),fU=et(qr,{variant:"aiQuery"}),hU=et(qr,{variant:"\
+aiChat"}),mU=et(qr,{variant:"fetchData"}),gU=et(qr,{variant:"imageGeneration"}),yU=et(qr,{variant:"audioGeneration"}),vU=et(
+qr,{variant:"transcribe"}),bU=et(qr,{variant:"publishData"}),wU=et(qr,{variant:"script"}),TU=et(Ac),kU=et(Rs),SU=et(Os),
+EU=et(Is),xU=et(Cs),_U=et(Ns),AU=et(Pi),$U=et(oa),rs=et(Ni),RU=et(la),OU=et(ca),IU=et(Zp),CU=et(Xp),NU=Vr(Ps,{isRepeating:!0,
+variant:"masterDetail"}),PU=Vr(Ps,{isRepeating:!0,isRecord:!0,variant:"masterDetail"}),zb=et(br,{isRepeating:!0},{value:rs(),
 expanded:rs(),dragAndDropState:rs(),isDrawerClosed:rs(),leftPanelWidth:rs()});var Oc=(e,t=".")=>{let r=e.lastIndexOf(t),n=r===-1?"":e.slice(0,r),a=r===-1?e:e.slice(r+1);return[n,a]},_$=(e,t=".")=>{let r=e.
-indexOf(t),n=r===-1?e:e.slice(0,r),a=r===-1?"":e.slice(r+1);return[n,a]},yr=(e,t=".")=>e.filter(Boolean).join(t),A$=e=>Eu(
-e,/(?=[A-Z])/).map(t=>Cu(t)),Kb=e=>A$(e).join(" ");var $$=e=>{switch(e){case Rs:case Os:case Is:case Cs:case Ns:case Pi:case Zp:return!0;default:return!1}},R$=e=>{switch(e){case Ec:case Ci:case vs:case vr:case xc:case $s:case _c:case Ps:
+indexOf(t),n=r===-1?e:e.slice(0,r),a=r===-1?"":e.slice(r+1);return[n,a]},vr=(e,t=".")=>e.filter(Boolean).join(t),A$=e=>Eu(
+e,/(?=[A-Z])/).map(t=>Cu(t)),Kb=e=>A$(e).join(" ");var $$=e=>{switch(e){case Rs:case Os:case Is:case Cs:case Ns:case Pi:case Zp:return!0;default:return!1}},R$=e=>{switch(e){case Ec:case Ci:case vs:case br:case xc:case $s:case _c:case Ps:
 return!0;default:return!1}},Gb=e=>{let t=[];return t.push(e),t.push(...Ds(e).flatMap(Gb)),t},Ds=e=>e.children||[],O$=(e,t)=>Jb(
 e).filter(r=>r.name===t),I$=e=>{let t=new Map,r=(n,a)=>{t.set(n,a);for(let i of Ds(n))r(i,n)};return r(e,null),t},Jb=e=>Zb(
 e)?[e]:e.isOwnScope||e.isRepeating?[e]:[e,...Ds(e).flatMap(Jb)],of=(e,t,r)=>{let n=e[r.name];if(!n||n.length===1)return r.
 name;let a=t.get(r);if(a===null)return r.name;if(a===void 0)throw new Error(`Node with name ${r.name} is not in this tre\
 e`);return`${of(e,t,a)}$${r.name}`},fc=e=>R$(e.type),C$=e=>e.type==="form"||!!e.submitObjectType,Zb=e=>!fc(e),Ic=e=>!!(e.
 isRepeating||e.isOwnScope),st=(e,t)=>t,Cc=(e,t,r)=>r,N$=(e,t,r)=>r,P$=(e,t,r,n)=>n,M$=(e,t,r)=>r,Xb=(e,t)=>t,D$=(e,t,r)=>r,
-Qb=(e,t,r)=>r,j$=(e,t)=>t,Ua=e=>e,Mi=V(Ua,Gb),PU=V(Ua,wn("compute")),L$=V(Ua,wn("name")),Nc=V(Mi,e=>Sn(e,wn("name"))),sf=V(
+Qb=(e,t,r)=>r,j$=(e,t)=>t,Ua=e=>e,Mi=V(Ua,Gb),DU=V(Ua,wn("compute")),L$=V(Ua,wn("name")),Nc=V(Mi,e=>Sn(e,wn("name"))),sf=V(
 Ua,I$),e0=V(Mi,Nc,sf,(e,t,r)=>Wt(e,n=>of(t,r,n))),lf=V(sf,Xb,(e,t)=>{var r;return(r=e.get(t))!=null?r:void 0}),fn=V(Nc,sf,
 Xb,(e,t,r)=>of(e,t,r)),hc=V(Nc,e0,st,(e,t,r)=>{let n=t[r];return n?[n]:e[r]||[]}),Ai=V(Ua,Nc,e0,st,(e,t,r)=>r,(e,t,r,n,a)=>{
 let i=r[n];if(i)return R(i);let o=t[n];if(!o){let[,s]=_$(n,"$");return s?Ai(e,s,a):lc(`Node with id ${n} not found`)}if(o.
 length===1)return R(o[0]);if(!a){let s=Ds(e).find(c=>c.name===n);if(s)return R(s);let l=O$(e,n);return l.length===1?R(l[0]):
-lc({matches:o.map(c=>fn(e,c))})}return Ai(a,n)}),MU=V(Ai,Ke),DU=V(L$,Kb),Fa=(e,t,r)=>V(Ua,n=>{let a=n[t];return a===void 0&&
+lc({matches:o.map(c=>fn(e,c))})}return Ai(a,n)}),jU=V(Ai,Ke),LU=V(L$,Kb),Fa=(e,t,r)=>V(Ua,n=>{let a=n[t];return a===void 0&&
 r!==void 0&&(a=T_(r,n)),o$(a,e,t)}),U$=Fa(Yb.string,"nounLabel","Item"),F$=e=>{let{value:t,isFormula:r}=U$(e);return`${r?
-t:`'${t}'`} + ' ' + ($index + 1)`},B$=V(Ua,F$),jU=Fa(Ce,"multiline"),LU=V(Mi,(e,t)=>t,(e,t)=>{let r=e.flatMap(n=>{var a;
-return Ii.is(n.data)&&n.data.source===t?(a=n.data.dataType)!=null?a:[]:[]});return ya(r)}),UU=V(Mi,e=>{var t;let r=[],n=new Set;
+t:`'${t}'`} + ' ' + ($index + 1)`},B$=V(Ua,F$),UU=Fa(Oe,"multiline"),FU=V(Mi,(e,t)=>t,(e,t)=>{let r=e.flatMap(n=>{var a;
+return Ii.is(n.data)&&n.data.source===t?(a=n.data.dataType)!=null?a:[]:[]});return ya(r)}),BU=V(Mi,e=>{var t;let r=[],n=new Set;
 for(let a of e){if(!Ii.is(a.data)||a.data.source!=="callable")continue;let i=a.data.dataType,o=a.data.callable;if(!i||!o?.
 functionName)continue;let s=`${i}::${o.functionName}::${(t=o.args)!=null?t:""}`;n.has(s)||(n.add(s),r.push({typeName:i,functionName:o.
-functionName,...o.args?{args:o.args}:{}}))}return r}),H$=e=>{if(e.type===vr){let r=e.nodeTypes;return r&&typeof r=="obje\
+functionName,...o.args?{args:o.args}:{}}))}return r}),H$=e=>{if(e.type===br){let r=e.nodeTypes;return r&&typeof r=="obje\
 ct"?Object.keys(r):[]}let t=Ii.is(e.data)?e.data.dataType:void 0;return t?[t]:[]},W$=V(Mi,(e,t)=>t,(e,t)=>{var r,n;let a=new Map;
 for(let o of e)if(Ii.is(o.data)&&o.data.source===t){let s=(r=o.data.scope)!=null?r:"global";for(let l of H$(o)){let c=(n=
 a.get(l))!=null?n:new Set;s==="all"?(c.add("global"),c.add("user")):c.add(s),a.set(l,c)}}let i=[];for(let[o,s]of a)for(let l of s)
@@ -2468,14 +2469,14 @@ removeNode:w0,updateValue:g0,clearValue:y0,clearSubtree:T0,setCursor:b0},cv={ini
 updateContextData:gR,updateRepo:yR,updateValue:g0,clearValue:y0,clearSubtree:T0,insertSlot:v0,removeNode:w0,swapSlot:vR,
 moveSlot:bR,setCursor:b0,pushCursor:wR,popCursor:TR,moveNode:kR,bulkAction:SR,loadMore:ER,setPage:xR},_R=e=>{let t={};for(let r in cv){
 let n=cv[r];t[r]=(...a)=>e(n(...a))}return t},k0=e=>{let{parent:t}=e;return[...t?k0(t):[],e]},S0=e=>{let t=e.match(/^([\w\s()$]+)(?:\[(\d+)\])?$/);
-if(!t)throw new Error(`part "${e}" invalid syntax`);let[,r,n]=t;return{nodeId:r,index:n!==void 0?Number(n):0}},Fs=e=>yr(
-xf(e).map(E0)),AR=e=>{let{scope:t,node:r,isIteration:n}=e,a=Fs(t);return n?a:yr([a,fn(t.node,r)])},Bs=e=>{let{parent:t,node:r}=e;
-if(!t)return"";let n=fn(t.node,r);return yr([Fs(t),n])},E0=e=>{let{parent:t,node:r,index:n}=e,a=t?fn(t.node,r):"";return Ic(
+if(!t)throw new Error(`part "${e}" invalid syntax`);let[,r,n]=t;return{nodeId:r,index:n!==void 0?Number(n):0}},Fs=e=>vr(
+xf(e).map(E0)),AR=e=>{let{scope:t,node:r,isIteration:n}=e,a=Fs(t);return n?a:vr([a,fn(t.node,r)])},Bs=e=>{let{parent:t,node:r}=e;
+if(!t)return"";let n=fn(t.node,r);return vr([Fs(t),n])},E0=e=>{let{parent:t,node:r,index:n}=e,a=t?fn(t.node,r):"";return Ic(
 r)?`${a}[${n}]`:a},x0=e=>({node:e,index:0,key:""}),uv=e=>e.parent===void 0,xf=e=>{let{parent:t}=e;return[...t?xf(t):[],e]},
 _0=(e,t)=>e.parent===t.parent&&e.node===t.node,$R=(e,t)=>{let r=t.find(n=>_0(e,n));return r?r.index:-1},RR=(e,t,r)=>{let n=t.
-map(a=>_0(e,a)?{...a,index:r}:a);return yr(n.map(E0))},BU=wn("key"),OR=(e,t)=>{let{parent:r,node:n,key:a}=e,i=hc(n,t);if(i.
-length)return n===i[0]?{key:yr([r?.key,t]),isDeclared:!0}:{key:yr([a,t]),isDeclared:!0};if(t.includes("$")){let o=t.slice(
-t.lastIndexOf("$")+1);if(hc(n,o).length)return{key:yr([a,t]),isDeclared:!0}}return{key:yr([a,t]),isDeclared:!1}},tp=(e,t,r)=>{
+map(a=>_0(e,a)?{...a,index:r}:a);return vr(n.map(E0))},WU=wn("key"),OR=(e,t)=>{let{parent:r,node:n,key:a}=e,i=hc(n,t);if(i.
+length)return n===i[0]?{key:vr([r?.key,t]),isDeclared:!0}:{key:vr([a,t]),isDeclared:!0};if(t.includes("$")){let o=t.slice(
+t.lastIndexOf("$")+1);if(hc(n,o).length)return{key:vr([a,t]),isDeclared:!0}}return{key:vr([a,t]),isDeclared:!1}},tp=(e,t,r)=>{
 let n=IR(e,t,r);return n?fn(e,n):r},IR=(e,t,r)=>{let n=hc(e,r);if(n.length!==0)return n.length===1?n[0]:A0(e,t,r)},A0=(e,t,r)=>{
 let n=hc(t,r);if(n.length)return n[0];let a=lf(e,t);if(a)return A0(e,a,r)},CR=(e,t)=>{if(t==="")return R(x0(e));let[r,n]=Oc(
 t),{nodeId:a,index:i}=S0(n),o=ks({def:e},r);if(P(o))return o;let s=o.right,l=Ai(e,a,s.node);if(P(l))return l;let c=l.right,
@@ -2511,7 +2512,7 @@ lc(`Type mismatch: ${JSON.stringify(e)} is not a ${t.name} (${r})`),qR=(e,t,r="n
 right;if(t.is(n))return R(n);let a=t;return a===N0.string||a===F&&n!==void 0?R(ft(n)):lc(`Type mismatch: ${JSON.stringify(
 n)} is not a ${t.name} (${r})`)},VR=e=>{let t={},r=[];for(let n in e){let a=e[n];P(a)?r.push(a.left):t[n]=a.right}return r.
 length?{left:r}:{right:t}};var we=e=>{let t=VR(e);if(P(t))throw new Error(t.left.join(`
-`));return t.right};var[WU,qU]=Li("persistence"),[VU,zU]=Li("PersistenceKey","");var zR=e=>{let t=e;return()=>(t=t*1103515245+12345&2147483647,t/2147483647)},yc="0123456789abcdefghijklmnopqrstuvwxyzABC\
+`));return t.right};var[VU,zU]=Li("persistence"),[YU,KU]=Li("PersistenceKey","");var zR=e=>{let t=e;return()=>(t=t*1103515245+12345&2147483647,t/2147483647)},yc="0123456789abcdefghijklmnopqrstuvwxyzABC\
 DEFGHIJKLMNOPQRSTUVWXYZ",YR=248,KR=()=>{let e=globalThis.crypto;if(!e?.getRandomValues)return Math.floor(Math.random()*yc.
 length);let t=new Uint8Array(1);for(;;){e.getRandomValues(t);let r=t[0];if(r<YR)return r%yc.length}},GR=(e={})=>{let{length:t=8,
 seed:r}=e;if(t<=0)throw new Error("Length must be greater than 0");let n=r!==void 0?(()=>{let i=zR(r);return()=>Math.floor(
@@ -2703,7 +2704,7 @@ r.length;a++)n+=r[a],a<t.length&&(n+=K0(t[a]));return new bi(n)},progressBar:(e,
 dO(e,t)),sparkline:(e,t)=>new bi(pO(e,t)),safeCssColor:(e,t)=>cO(e,t),urlEncode:e=>encodeURIComponent(e==null?"":ft(e)),
 now:()=>new Date().toISOString().slice(0,19)+"Z",nextOccurrence:h_,byId:()=>{}},WO={forEach:!0,filter:!0,map:!0,reduce:!0,
 times:!0,every:!0,some:!0,find:!0,findIndex:!0,count:!0,groupBy:!0,sumBy:!0},qO=new Set([...Object.keys(vc),...Object.keys(
-WO)]),YU=new Set(Object.keys(vc).filter(e=>!W0.has(e))),Mf=e=>typeof e=="function"?e:t=>e[t],Uc=(e,t)=>(r,n)=>hO.call(t,
+WO)]),GU=new Set(Object.keys(vc).filter(e=>!W0.has(e))),Mf=e=>typeof e=="function"?e:t=>e[t],Uc=(e,t)=>(r,n)=>hO.call(t,
 r)?t[r]:e(r,n),G0=e=>{let t={},r=Uc(Mf(e),t),n=bO();return{dc:r,setter:(i,o)=>{t[i]=o,U0(n)},memo:n}},VO=async(e,t,r)=>{
 let n=Dc(e);if(P(n))return n;let a=G0(t);return a.asyncHosts=r.asyncHosts,a.syncHosts=r.syncHosts,dn(n.right,a)},dn=async(e,t)=>{
 var r;if(_i(e)&&e.operator===";"){let a=await dn(e.left,t);return P(a)?a:dn(e.right,t)}if(_i(e)&&e.operator==="="){let a=await dn(
@@ -2753,12 +2754,12 @@ k,S);if(L!==0)return A*L}return 0})},fI=(e,t,r)=>{if(!t)return e;if(t.mode==="gr
 t);l&&o.push({...s,[Ip]:{start:l.start,end:l.end}})}return o}let n=r(t.axis,{});if(!Ee(n)||n.right===void 0)return[];let a=n.
 right,i=[];for(let o of e){let s=xv(o,t);s&&uI(s,a,t.mode)&&i.push({...o,[Ip]:{start:s.start,end:s.end,position:dI(s,a)}})}
 return i},hI=(e,t,r)=>t?e.filter(n=>{let a=r(t,n);return Ee(a)&&!!a.right}):e,Xr=x(K,q,(e,t)=>{let{scope:r,isIteration:n,
-node:a}=t,{parent:i}=r,o=lf(e.def,a);if(o)return n&&i?q(e,yr([i.key,fn(i.node,a)])):o.isRepeating?q(e,`${r.key}`):q(e,yr(
+node:a}=t,{parent:i}=r,o=lf(e.def,a);if(o)return n&&i?q(e,vr([i.key,fn(i.node,a)])):o.isRepeating?q(e,`${r.key}`):q(e,vr(
 [r.key,fn(r.node,o)]))}),mI=Fa(X0.unknown,"stateKey"),Q0=e=>e.stateKey!==void 0&&e.stateKey!==null&&e.stateKey!=="",_v=new WeakMap,
 ew=e=>{let t=_v.get(e);return t===void 0&&(t=Mi(e).some(Q0),_v.set(e,t)),t},gI=(e,t)=>{let r=[],n=t;for(;n;)r.push(n),n=
 lf(e,n);return r},yI=(e,t)=>{let r=gI(e,t.node),n=xf(t.scope).reverse(),a=[];return r.forEach((i,o)=>{if(!Q0(i))return;if(o===
 0&&!t.isIteration){a.push({key:t.key,node:i});return}if(o===r.length-1){a.push({key:"",node:i});return}let s=new Set(r.slice(
-o+1)),l=n.find(c=>s.has(c.node));l&&a.push({key:yr([Fs(l),fn(l.node,i)]),node:i})}),a},Av=new WeakMap,vI=(e,t)=>{let r=ji(
+o+1)),l=n.find(c=>s.has(c.node));l&&a.push({key:vr([Fs(l),fn(l.node,i)]),node:i})}),a},Av=new WeakMap,vI=(e,t)=>{let r=ji(
 e),n=Av.get(r);n||(n=new Map,Av.set(r,n));let a=n.get(t);if(!a){let i=Rr(e,t);a=P(i)?[]:yI(r,i.right),n.set(t,a)}return a},
 op=new Set,us=Symbol("undecidable"),bI=(e,t,r)=>{let n=mI(t.node);if(!n.isFormula)return n.value;if(op.has(t.key))return us;
 op.add(t.key);try{let a=r(e,n.value,t.key);return Ee(a)?a.right:void 0}finally{op.delete(t.key)}},Lf=e=>{let t=(o,s)=>{if(!ew(
@@ -2817,19 +2818,19 @@ keys(e)){if(t==="parent")continue;if(!(t==="property"&&e.type==="MemberExpressio
 return!1},NI=/(?:^|[^\w$])(?:rand|generateId|today|now)(?![\w$])/,tc=new Map,aw=e=>{if(typeof e!="string"||!NI.test(e))return!1;
 let t=tc.get(e);if(t!==void 0)return t;let r=Dc(e.startsWith("@")?e.slice(1):e),n=Ee(r)&&Np(r.right);return tc.size>=2e3&&
 tc.clear(),tc.set(e,n),n},PI=(e,t,r,n,a)=>{let i=t.scope,{readLiveDataAt:o}=Lf(a),s=S=>{let $=r(e,S);if(Ee($))return $.right},
-l=S=>{var $;if(uv(i))return;let N=yr([i.key,S]),A=($=o(e,N))==null?void 0:$.value;if(A!==void 0)return A;let L=s(i.key);
+l=S=>{var $;if(uv(i))return;let N=vr([i.key,S]),A=($=o(e,N))==null?void 0:$.value;if(A!==void 0)return A;let L=s(i.key);
 if(Tn(L)){let B=L;if(S in B)return B[S]}},c=()=>{let S=i;for(;S;){let $=Cp(s(S.key));if($)return $;S=S.parent}},u=()=>{let S=i;
 for(;S;){let $=Cp(s(S.key));if($)return d(S,$);S=S.parent}},d=(S,$)=>{var N;let A=Rr(e,S.key);if(!Ee(A))return;let L=A.right,
 B=Fc((N=L.node.data)==null?void 0:N.span);if(!B||B.mode!=="grid"||!B.slots)return;let G;try{let X=tp(e.def,L.node,B.slots);
 G=oc(e,S.key,X).key}catch{return}let H=n(e,G);if(!Array.isArray(H))return;let he={start:$.start,end:$.end},ae=0;for(let X=0;X<
-H.length;X+=1){let Oe=a(e,B.axis,`${G}[${X}]`);!Ee(Oe)||Oe.right===void 0||jf(he,Oe.right)&&(ae+=1)}return ae},f=S=>{var $,
+H.length;X+=1){let Ie=a(e,B.axis,`${G}[${X}]`);!Ee(Ie)||Ie.right===void 0||jf(he,Ie.right)&&(ae+=1)}return ae},f=S=>{var $,
 N,A,L;if(S==="$index"){let B=uv(i)?void 0:i.index;return R(B)}if(S==="$parentIndex")return R(($=i.parent)==null?void 0:$.
 index);if(S==="$scopeKey")return R(i.key);if(S==="$state")return Ts(),R(e);if(S==="$data")return R(Z0((N=ic(e))!=null?N:
 sp));if(S==="$deleted")return R(oI((A=ic(e))!=null?A:sp));if(S==="$spanStart"||S==="$spanEnd"||S==="$spanPosition"){let B=c();
 return R(S==="$spanStart"?B?.start:S==="$spanEnd"?B?.end:B?.position)}if(S==="$spanLength")return R(u());if(S==="$rows")
 return R(G=>{if(!Mt(G))return;let H,he;try{let ae=tp(e.def,t.node,G),X=oc(e,i.key,ae).key;H=n(e,X),he=s(X)}catch{return}
-if(Array.isArray(H))return H.map((ae,X)=>{let Oe=Array.isArray(he)?he[X]:void 0;return Tn(Oe)&&Tn(ae)?{...Oe,...ae}:ae??
-Oe})});if(S==="$args")return R((L=hf(e))!=null?L:{});if(S==="$speech"){let B=Ct(e,"speech");return R(B??{text:null,lang:null})}
+if(Array.isArray(H))return H.map((ae,X)=>{let Ie=Array.isArray(he)?he[X]:void 0;return Tn(Ie)&&Tn(ae)?{...Ie,...ae}:ae??
+Ie})});if(S==="$args")return R((L=hf(e))!=null?L:{});if(S==="$speech"){let B=Ct(e,"speech");return R(B??{text:null,lang:null})}
 if(S==="$variant")return R(Ct(e,"variant"));if(S==="$now")return R(Ct(e,"now"));if(S==="$email")return R(Ct(e,"$email"));
 if(S==="$username")return R(Ct(e,"$username"));if(S==="$fullName")return R(Ct(e,"$fullName"));if(S==="$userKey")return R(
 Ct(e,"$userKey"));if(S==="$authKind")return R(Ct(e,"$authKind"));if(S==="$authUid")return R(Ct(e,"$authUid"));if(S==="$c\
@@ -2849,12 +2850,12 @@ parent){let G=B(A);if(G!==void 0)return{value:G,isStored:!0};let H=T(S,$,N.paren
 A);if(he!==void 0)return{value:he,isStored:!1};if(H!==void 0)return H}else{let G=v(S,$,A);if(G!==void 0)return{value:G,isStored:B(
 A)!==void 0}}},k=(S,$)=>{var N,A;return!Mt(S)||!Mt($)||(A=aI((N=ic(e))!=null?N:sp)[S])==null?void 0:A[$]};return(S,$)=>{
 let N=f(S);if(Ee(N))return N.right;let A=h(S);if(Ee(A))return A.right;let L=tp(e.def,t.node,S),B=b(L,$);if(B!==void 0)return B;
-if(S==="byId")return k}},MI=e=>{let t=o=>o.type===vr&&o.isRepeating?[o]:[],r=o=>Ds(o).concat(t(o)),n=x(q,o=>r(o.node)),a=x(
+if(S==="byId")return k}},MI=e=>{let t=o=>o.type===br&&o.isRepeating?[o]:[],r=o=>Ds(o).concat(t(o)),n=x(q,o=>r(o.node)),a=x(
 K,q,(o,s)=>{if(s.node.isOwnScope)return[q(o,`${s.key}[0]`)];let l=Ke(e(o,s.key));return Su(l,c=>q(o,`${s.key}[${c}]`))}),
 i=x(K,q,(o,s)=>n(o,s.key).map(l=>{let c=fn(o.def,l);return q(o,`${s.scope.key}.${c}`)}));return{selectChildIterationPointers:a,
-selectChildNodePointers:i}},Bc=e=>!!(e.node.isRepeating&&!e.isIteration),Uf=e=>e.node.type===vr?e.node:{nodeTypes:{},rootType:""},
+selectChildNodePointers:i}},Bc=e=>!!(e.node.isRepeating&&!e.isIteration),Uf=e=>e.node.type===br?e.node:{nodeTypes:{},rootType:""},
 iw=e=>Ic(e.node)&&!e.isIteration,DI=e=>!!e.node.isOwnScope&&!e.isIteration,ow=e=>{let{isIteration:t,node:r}=e;return t&&
-r.type===vr},hn=e=>e.node.type===vr&&e.scope.node!==e.node,ja=e=>hn(e)||ow(e),jI=e=>$$(e.node.type),LI=e=>{if(jI(e))return!0;
+r.type===br},hn=e=>e.node.type===br&&e.scope.node!==e.node,ja=e=>hn(e)||ow(e),jI=e=>$$(e.node.type),LI=e=>{if(jI(e))return!0;
 let{node:t}=e;return t.type!==oa?!1:"required"in t&&t.required!=null||"validation"in t&&t.validation!=null},UI=e=>{let{key:t,
 node:r}=e;return hn(e)?t:`${t}.${r.name}`},Cv=e=>C$(e.node)&&!e.isIteration,FI=e=>typeof e=="object"&&e!==null&&!Array.isArray(
 e),Nv=e=>!(!fc(e.node)||e.node.isRepeating||e.node.isOwnScope),BI=(e,t,r)=>{let n=(l,c,u,d=[])=>{var f;let{key:h,node:v}=c,
@@ -2866,17 +2867,17 @@ node.recordValue=="string"?c.node.recordValue:void 0,S=t(l,h);return k!==void 0&
 $},{})}else return t(l,h).map(k=>a(l,k,b))}return a(l,c,d)}},a=(l,c,u)=>{let d={},f=u.length?u.slice(1):[],h=(b,T)=>{let{
 node:k}=b,{name:S}=k,$=hn(b)&&c.node!==b.node,N=n(l,b,$,T);N!==void 0&&(Nv(b)?Object.assign(d,N):d[S]=N)},v=r(l,c.key);return u.
 length?(v.forEach(b=>{b.node.name===u[0]?h(b,f):Nv(b)&&h(b,u)}),d):(v.forEach(b=>h(b,f)),d)},i=(l,c,u)=>n(l,c,hn(c),u),o=x(
-K,q,M$,i),s=x(K,q,(l,c)=>{let u=i(l,c);return FI(u)?u:{}});return{selectOutput:o,selectOutputObject:s}};var HI=(e,t,r,n)=>n,br=x(K,st,N$,HI,(e,t,r="",n)=>{aw(t)&&Ts();let a=sw(e,r),i=n?Uc(Mf(a),n):a;return Y0(t,i,n)}),sw=x(K,
-q,(e,t)=>PI(e,t,cr,VI,(r,n,a)=>br(r,n,a))),WI=(e,t,r,n,a)=>{let i=sw(e,t),o=a?Uc(Mf(i),a):i;return VO(r,o,n)},{selectValue:cr,
-selectComputedValue:qI,selectLength:Ba}=kI(br),Pp=Lf((e,t,r)=>br(e,t,r)),{selectChildIterationPointers:lw,selectChildNodePointers:cw}=MI(
-Ba),{selectOutput:VI,selectOutputObject:Ff}=BI(cr,lw,cw),Ha=e=>x(cr,t=>Mc(t,e,"value")),uw=e=>x(cr,t=>qR(t,e,"value")),zI=e=>x(
+K,q,M$,i),s=x(K,q,(l,c)=>{let u=i(l,c);return FI(u)?u:{}});return{selectOutput:o,selectOutputObject:s}};var HI=(e,t,r,n)=>n,wr=x(K,st,N$,HI,(e,t,r="",n)=>{aw(t)&&Ts();let a=sw(e,r),i=n?Uc(Mf(a),n):a;return Y0(t,i,n)}),sw=x(K,
+q,(e,t)=>PI(e,t,ur,VI,(r,n,a)=>wr(r,n,a))),WI=(e,t,r,n,a)=>{let i=sw(e,t),o=a?Uc(Mf(i),a):i;return VO(r,o,n)},{selectValue:ur,
+selectComputedValue:qI,selectLength:Ba}=kI(wr),Pp=Lf((e,t,r)=>wr(e,t,r)),{selectChildIterationPointers:lw,selectChildNodePointers:cw}=MI(
+Ba),{selectOutput:VI,selectOutputObject:Ff}=BI(ur,lw,cw),Ha=e=>x(ur,t=>Mc(t,e,"value")),uw=e=>x(ur,t=>qR(t,e,"value")),zI=e=>x(
 qI,t=>Mc(t,e,"value")),Bf=uw(F),dw=Ha(mt.union([mt.undefined,mt.array(mt.string)])),YI=Ha(mt.union([mt.undefined,mt.array(
-mt.number)])),JU=uw(mt.string),KI=Ha(wr),pw=Ha(Ce),GI=Ha(mt.union([mt.undefined,Un])),JI=zI(mt.union([mt.undefined,Un])),
-ZI=Ha(mt.union([mt.undefined,Sc])),Hf=Ha(SA),XI=(e,t,r,n)=>Mc(br(e,r,t.scope.key),n,r),xt=x(K,q,(e,t)=>iw(t)?lw(e,t.key):
+mt.number)])),XU=uw(mt.string),KI=Ha(cr),pw=Ha(Oe),GI=Ha(mt.union([mt.undefined,Un])),JI=zI(mt.union([mt.undefined,Un])),
+ZI=Ha(mt.union([mt.undefined,Sc])),Hf=Ha(SA),XI=(e,t,r,n)=>Mc(wr(e,r,t.scope.key),n,r),xt=x(K,q,(e,t)=>iw(t)?lw(e,t.key):
 cw(e,t.key)),fw=x(K,q,(e,t)=>{let r=DI(t)?`${t.key}[0]`:t.key;return xt(e,r)}),La=x(K,Xr,D$,(e,t,r=ps)=>{if(t)return r?.(
-t)?t:La(e,t.key,r)}),ZU=x(K,q,Xr,(e,t,r)=>r?xt(e,r.key):[t]),hw=x(K,q,_f,(e,t,r)=>{if(t.key===r.key)return!0;let n=Xr(e,
+t)?t:La(e,t.key,r)}),QU=x(K,q,Xr,(e,t,r)=>r?xt(e,r.key):[t]),hw=x(K,q,_f,(e,t,r)=>{if(t.key===r.key)return!0;let n=Xr(e,
 r.key);return n?hw(e,t.key,n.key):!1}),E=(e,t,r)=>{let n=Fa(e,t,r),a=x(MR,QI.has(t)?i=>eC(n(i)):n);return x(K,q,a,(i,o,s)=>ds(
-i,o,s,br))},QI=new Set(["htmlTemplate"]),eC=e=>!e.isFormula&&mw.string.is(e.value)&&Bb(e.value)?{name:e.name,isFormula:!0,
+i,o,s,wr))},QI=new Set(["htmlTemplate"]),eC=e=>!e.isFormula&&mw.string.is(e.value)&&Bb(e.value)?{name:e.name,isFormula:!0,
 value:rf(nf(e.value)),targetCodec:e.targetCodec}:e,tC=E(Hs.string,"label",e=>Kb(e.name)),rC=E(Hs.unknown,"iterationLabel"),
 nC=x(K,q,rC,(e,t,r)=>{let{node:n}=t;if(P(r))return r;let a=r.right;if(a!=null&&a!=="")return R(String(a));let i=B$(n);return XI(
 e,t,i,Hs.string)}),Wf=x(K,q,(e,t)=>{let{key:r,isIteration:n}=t;return n?nC(e,r):tC(e,r)}),aC=(...e)=>t=>e.every(r=>r(t)),
@@ -2889,22 +2890,22 @@ return bw(e,a,r)},ww=x(K,q,Qb,(e,t,r=Rc)=>sC(e,t,r)),qf=x(K,q,Qb,(e,t,r=Rc)=>{if
 if(n.length>0)return n[0]}return bw(e,t,r)}),Ri=e=>{let{node:t}=e;switch(t.type){case"screen":return!0;default:return!1}},
 lC=x(K,e=>xt(e,"").filter(Ri)),Ws=(e,t,r)=>{let n=r.direction==="back"?ww(e,t,r):qf(e,t,r);if(n)return r.include(n)?n:Ws(
 e,n.key,r)},Tw=(e,t,r)=>{let n=[],a=t;for(;a!==void 0;){let i=r.direction==="back"?ww(e,a,r):qf(e,a,r);if(!i)break;r.include(
-i)&&n.push(i),a=i.key}return n},Hc=e=>x(K,st,(t,r)=>Ws(t,r,e)),XU=Hc(Bn({include:Ri,direction:"back"})),cC=Hc(Bn({include:Ri,
+i)&&n.push(i),a=i.key}return n},Hc=e=>x(K,st,(t,r)=>Ws(t,r,e)),eF=Hc(Bn({include:Ri,direction:"back"})),cC=Hc(Bn({include:Ri,
 direction:"forward"})),uC=x(K,st,(e,t)=>{let r=La(e,t,Ri);if(!r){let n=qf(e,"",Rc);return n||Af(e)}return r}),kw=x(K,ff,
 (e,t)=>{let r=Rr(e,t);return P(r)?(console.warn(`[orgicore] cursor "${t}" does not resolve in the current app def \u2014 fall\
 ing back to the home screen (${r.left}).`),Af(e)):r.right}),up=e=>e.node.type===$s,dC=(e,t)=>{let r=up(t)?t:void 0,n=La(
 e,t.key,up);for(;n;)r=n,n=La(e,n.key,up);return r},Vf=x(K,kw,(e,t)=>{if(Ri(t))return t;let r=La(e,t.key,Ri);if(r)return r;
-let n=dC(e,t);return n||cC(e,t.key)||Af(e)}),QU=x(df,e=>ll(e)),pC=x(K,Vf,(e,t)=>uC(e,t.key).key),fC=e=>Bn({traverseParent:t=>e!==
-t}),hC=x(q,fC),mC=x(hC,e=>gw(e,Bn({include:LI}))),gC=E(ab,"variant","basic"),yC=E(bA,"variant"),vC=E(wr,"pageSize"),bC=E(
-wr,"maxLength"),Sw=E(Ce,"required"),wC=E(Ce,"hidden"),TC=E(ne(Tc),"size"),kC=E(ne(Fr(Gp)),"validation"),SC=E(ne(Kp),"ima\
+let n=dC(e,t);return n||cC(e,t.key)||Af(e)}),tF=x(df,e=>ll(e)),pC=x(K,Vf,(e,t)=>uC(e,t.key).key),fC=e=>Bn({traverseParent:t=>e!==
+t}),hC=x(q,fC),mC=x(hC,e=>gw(e,Bn({include:LI}))),gC=E(ab,"variant","basic"),yC=E(bA,"variant"),vC=E(cr,"pageSize"),bC=E(
+cr,"maxLength"),Sw=E(Oe,"required"),wC=E(Oe,"hidden"),TC=E(ne(Tc),"size"),kC=E(ne(Fr(Gp)),"validation"),SC=E(ne(Kp),"ima\
 geOutputOptions"),EC=E(F,"pluginName"),Ew={maxColumns:1},xC=E(Vp,"layout",Ew),Wa=x(q,wC,(e,t)=>{let{node:{type:r}}=e;return(r===
-Ni||r===la||r===ca)&&Ee(t)&&t.right===void 0?R(!0):t}),_C=x(q,xC,(e,t)=>e.isIteration?R(Ew):t),AC=E(hb,"formConfig"),eF=E(
-Yp,"containerStyle",Gv),tF=E(Ii,"data",Gv),$C=E(ne(Ui.array(wc)),"pluginParams"),Fi=x(Wf,Wa,(e,t)=>({label:e,hidden:t})),
-zf=x(cr,Sw,(e,t)=>P(t)?t:P(e)?R(!1):R(!!t.right&&xw(e.right))),Yf=x(K,q,kC,cr,(e,t,r,n)=>{if(P(r))return r;if(P(n)||xw(n.
-right))return R(void 0);let a=E_(r.right);for(let i of a){let o=br(e,i.expression,t.scope.key);if(P(o))return Pe(`error \
+Ni||r===la||r===ca)&&Ee(t)&&t.right===void 0?R(!0):t}),_C=x(q,xC,(e,t)=>e.isIteration?R(Ew):t),AC=E(hb,"formConfig"),rF=E(
+Yp,"containerStyle",Gv),nF=E(Ii,"data",Gv),$C=E(ne(Ui.array(wc)),"pluginParams"),Fi=x(Wf,Wa,(e,t)=>({label:e,hidden:t})),
+zf=x(ur,Sw,(e,t)=>P(t)?t:P(e)?R(!1):R(!!t.right&&xw(e.right))),Yf=x(K,q,kC,ur,(e,t,r,n)=>{if(P(r))return r;if(P(n)||xw(n.
+right))return R(void 0);let a=E_(r.right);for(let i of a){let o=wr(e,i.expression,t.scope.key);if(P(o))return Pe(`error \
 evaluating validation rule "${i.expression}": ${o.left}`);if(!o.right)return R(RC(e,i.errorMessage,t.scope.key))}return R(
-void 0)}),RC=(e,t,r)=>{if(!t.startsWith(Ma))return t;let n=rf(t),a=br(e,n,r);return P(a)||a.right==null||a.right===""?n:
-String(a.right)},OC=E(F,"help"),IC=E(F,"placeholder"),CC=E(F,"deepHelp"),NC=E(ne(Ui.array(Ui.string)),"examples"),PC=E(Ce,
+void 0)}),RC=(e,t,r)=>{if(!t.startsWith(Ma))return t;let n=rf(t),a=wr(e,n,r);return P(a)||a.right==null||a.right===""?n:
+String(a.right)},OC=E(F,"help"),IC=E(F,"placeholder"),CC=E(F,"deepHelp"),NC=E(ne(Ui.array(Ui.string)),"examples"),PC=E(Oe,
 "aiEnabled"),xw=e=>typeof e=="string"?e.trim()==="":Array.isArray(e)?e.length===0:e==null,Wc=x(Fi,zf,Sw,Yf,OC,IC,CC,NC,TC,
 PC,(e,t,r,n,a,i,o,s,l,c)=>({...e,missingRequired:t,required:r,errorMessage:n,help:a,placeholder:i,deepHelp:o,examples:s,
 size:l,aiEnabled:c})),_w=x(Wc,YI,(e,t)=>({...e,value:t})),Aw=x(Wc,dw,(e,t)=>({...e,value:t})),$w=x(Fi,GI,JI,AC,(e,t,r,n)=>({
@@ -2912,168 +2913,169 @@ size:l,aiEnabled:c})),_w=x(Wc,YI,(e,t)=>({...e,value:t})),Aw=x(Wc,dw,(e,t)=>({..
 "pickerValues"),LC=e=>typeof e=="string"?{id:e,label:e}:e,UC=x(jC,e=>P(e)?e:R(e.right.map(LC))),qc=x(Wc,MC,UC,(e,t,r)=>({
 ...e,variant:t,pickerValues:r})),FC=x(qc,Bf,DC,(e,t,r)=>({...e,value:t,idiom:r})),BC=x(qc,dw,(e,t)=>({...e,value:t})),HC=e=>hn(
 e)?"":`${e.key}.`,Rw=e=>t=>`${HC(t)}${e}`,WC=Rw("value"),qC=Rw("expanded"),VC=x(q,WC),zC=x(q,qC),Kf=x(K,VC,ZI),Ow=x(K,zC,
-pw),Iw=x(q,Fi,Kf,Ow,(e,t,r,n)=>{let a=hn(e);return{...t,value:r,expanded:n,isRoot:R(a)}}),rF=x(Fi,we),nF=x(Wc,we),YC=x($w,
-we),aF=x(_w,we),iF=x(Aw,we),oF=x(qc,we),sF=x(FC,we),lF=x(BC,we),KC=x(Iw,we),GC=x(EC,$C,(e,t)=>({name:e,params:t})),JC=x(
-GC,we),cF=x(K,q,JC,(e,t,{name:r,params:n=[]})=>{let a={};for(let i of n)if(i.type==="static"&&(a[i.name]=i.value),i.type===
-"dynamic"){let o=br(e,i.formula,t.scope.key);if(P(o))return Pe(`Error evaluating plugin "${r}" param "${i.name}": ${o.left}`);
-a[i.name]=o.right}return R(a)});var uF=x(K,q,vC,bC,(e,t,r,n)=>{let{node:a,key:i,isIteration:o}=t;if(o)return;let s=Ke(r),l=Ke(n);if(s===void 0)return;let c=l??
-1/0,u=a.data;if(dc(u)){let f=cr(e,i);if(Ee(f)&&Array.isArray(f.right)){let h=f.right.length;c=l!==void 0?Math.min(h,l):h}}
+pw),Iw=x(q,Fi,Kf,Ow,(e,t,r,n)=>{let a=hn(e);return{...t,value:r,expanded:n,isRoot:R(a)}}),aF=x(Fi,we),iF=x(Wc,we),YC=x($w,
+we),oF=x(_w,we),sF=x(Aw,we),lF=x(qc,we),cF=x(FC,we),uF=x(BC,we),KC=x(Iw,we),GC=x(EC,$C,(e,t)=>({name:e,params:t})),JC=x(
+GC,we),dF=x(K,q,JC,(e,t,{name:r,params:n=[]})=>{let a={};for(let i of n)if(i.type==="static"&&(a[i.name]=i.value),i.type===
+"dynamic"){let o=wr(e,i.formula,t.scope.key);if(P(o))return Pe(`Error evaluating plugin "${r}" param "${i.name}": ${o.left}`);
+a[i.name]=o.right}return R(a)});var pF=x(K,q,vC,bC,(e,t,r,n)=>{let{node:a,key:i,isIteration:o}=t;if(o)return;let s=Ke(r),l=Ke(n);if(s===void 0)return;let c=l??
+1/0,u=a.data;if(dc(u)){let f=ur(e,i);if(Ee(f)&&Array.isArray(f.right)){let h=f.right.length;c=l!==void 0?Math.min(h,l):h}}
 let d=Ke(Ba(e,i));return{currentLength:d,totalLength:c,hasMore:d<c,pageSize:s}}),Oi={selectAppNodeVariant:E(pA,"variant",
 "folder"),selectFlowStepVariant:E(fA,"variant","aiQuery"),selectHidden:Wa,selectLabel:Wf,selectMissingRequired:zf,selectValidationError:Yf},
-dF=E(F,"name"),pF=E(F,"label"),fF=E(Ce,"isRepeating"),hF=E(Ce,"isOwnScope"),mF=E(Ce,"isRecord"),gF=E(F,"recordKey"),yF=E(
-F,"recordValue"),vF=E(le.unknown,"compute"),bF=E(F,"stateKey"),wF=E(Ce,"isDerived"),TF=E(Ce,"isTransient"),kF=E(wr,"maxL\
-ength"),SF=E(wr,"pageSize"),ZC=E(ne(zp),"place"),XC=E(ne(Vp),"layout"),QC=E(ne(Yp),"containerStyle"),e2=E(F,"submitObjec\
-tType"),Cw=E(ne(Fr(Gp)),"validation"),Nw=E(Ce,"required"),t2=E(F,"help"),r2=E(F,"placeholder"),EF=E(F,"deepHelp"),xF=E(ne(
-le.array(le.string)),"examples"),n2=E(ne(Tc),"size"),a2=E(Ce,"aiEnabled"),i2=E(F,"iterationLabel"),o2=E(F,"nounLabel"),Vc=E(
-F,"icon"),Pw=E(F,"color"),_F=E(ne(rb),"authMode"),AF=E(Ce,"orgLogin"),$F=E(F,"appLogo"),RF=E(ne(Fr(ub)),"notifications"),
-OF=E(ne(Fr(db)),"transitions"),IF=E(ne(Fr(fb)),"ruleModules"),CF=E(ne(Fr(pb)),"botActors"),NF=E(ne(sb),"theme"),PF=E(ne(
-ys),"themeColors"),MF=E(ne(ys),"themeColorsDark"),DF=E(F,"customCss"),jF=E(wr,"contentMaxWidth"),LF=E(ne(tb),"syncBar"),
-UF=E(F,"headerLogo"),FF=E(ne(mb),"navigation"),BF=E(ne(Tb),"library"),HF=E(ne(kb),"feature"),Mw=E(Ce,"hideHeader"),Dw=E(
-F,"nextLabel"),jw=E(F,"finishLabel"),WF=E(ne(nb),"variant"),s2=E(Ce,"showHeader"),l2=E(Ce,"collapsible"),c2=E(Ce,"collap\
-sedByDefault"),u2=E(Ce,"actionMenu"),Lw=E(Ce,"reorderable"),d2=E(F,"orderField"),p2=E(Ce,"hideTopBar"),f2=E(Ce,"hideNav"),
-h2=E(F,"itemLabel"),m2=E(F,"summary"),Uw=E(wr,"min"),Fw=E(wr,"max"),g2=E(Ce,"autoAdvance"),Bw=E(F,"actionLabel"),y2=E(F,
+fF=E(F,"name"),hF=E(F,"label"),mF=E(Oe,"isRepeating"),gF=E(Oe,"isOwnScope"),yF=E(Oe,"isRecord"),vF=E(F,"recordKey"),bF=E(
+F,"recordValue"),wF=E(le.unknown,"compute"),TF=E(F,"stateKey"),kF=E(Oe,"isDerived"),SF=E(Oe,"isTransient"),EF=E(cr,"maxL\
+ength"),xF=E(cr,"pageSize"),ZC=E(ne(zp),"place"),XC=E(ne(Vp),"layout"),QC=E(ne(Yp),"containerStyle"),e2=E(F,"submitObjec\
+tType"),Cw=E(ne(Fr(Gp)),"validation"),Nw=E(Oe,"required"),t2=E(F,"help"),r2=E(F,"placeholder"),_F=E(F,"deepHelp"),AF=E(ne(
+le.array(le.string)),"examples"),n2=E(ne(Tc),"size"),a2=E(Oe,"aiEnabled"),i2=E(F,"iterationLabel"),o2=E(F,"nounLabel"),Vc=E(
+F,"icon"),Pw=E(F,"color"),$F=E(ne(rb),"authMode"),RF=E(Oe,"orgLogin"),OF=E(F,"appLogo"),IF=E(ne(Fr(ub)),"notifications"),
+CF=E(ne(Fr(db)),"transitions"),NF=E(ne(Fr(fb)),"ruleModules"),PF=E(ne(Fr(pb)),"botActors"),MF=E(ne(sb),"theme"),DF=E(ne(
+ys),"themeColors"),jF=E(ne(ys),"themeColorsDark"),LF=E(F,"customCss"),UF=E(cr,"contentMaxWidth"),FF=E(ne(tb),"syncBar"),
+BF=E(F,"headerLogo"),HF=E(ne(mb),"navigation"),WF=E(ne(Tb),"library"),qF=E(ne(kb),"feature"),Mw=E(Oe,"hideHeader"),Dw=E(
+F,"nextLabel"),jw=E(F,"finishLabel"),VF=E(ne(nb),"variant"),s2=E(Oe,"showHeader"),l2=E(Oe,"collapsible"),c2=E(Oe,"collap\
+sedByDefault"),u2=E(Oe,"actionMenu"),Lw=E(Oe,"reorderable"),d2=E(F,"orderField"),p2=E(Oe,"hideTopBar"),f2=E(Oe,"hideNav"),
+h2=E(F,"itemLabel"),m2=E(F,"summary"),Uw=E(cr,"min"),Fw=E(cr,"max"),g2=E(Oe,"autoAdvance"),Bw=E(F,"actionLabel"),y2=E(F,
 "idleTitle"),v2=E(F,"idleDescription"),b2=E(F,"runningTitle"),w2=E(F,"runningDescription"),T2=E(F,"authTitle"),k2=E(F,"a\
-uthDescription"),S2=E(F,"noCreditsTitle"),E2=E(F,"noCreditsDescription"),Hw=E(F,"promptTemplate"),qF=E(F,"imageSource"),
-Ww=E(F,"resultObjectType"),qw=E(F,"typeDescription"),VF=E(ne(le.union([kc,le.string])),"model"),qs=E(Ce,"mockEnabled"),x2=E(
-wr,"mockResultCount"),_2=E(F,"mockResults"),A2=E(wr,"maxUserTurns"),$2=E(F,"steeringChips"),R2=E(Ce,"voiceInput"),O2=E(Ce,
-"speakReplies"),I2=E(F,"speechLang"),C2=E(F,"inputPlaceholder"),N2=E(F,"mockReplies"),P2=E(F,"fetchUrl"),Vw=E(F,"prompt"),
-M2=E(F,"mockImageUrl"),D2=E(F,"lyrics"),j2=E(wr,"durationSec"),L2=E(F,"mockAudioUrl"),U2=E(F,"audioSourceUrl"),F2=E(F,"l\
-anguage"),B2=E(F,"mockTranscript"),zF=E(F,"sourceExpression"),H2=E(F,"publishDataType"),W2=E(F,"publishScope"),q2=E(F,"p\
-ublishVariant"),V2=E(F,"script"),YF=E(ne(Wp),"functionName"),KF=E(F,"args"),GF=E(F,"signInFirst"),z2=E(ne(le.array(le.string)),
-"refreshCallables"),Y2=E(F,"onSuccessNavigate"),K2=E(F,"successMessage"),G2=E(ne(le.record(le.string,yb)),"nodeTypes"),J2=E(
-F,"rootType"),Z2=E(Ce,"canAdd"),X2=E(Ce,"canEdit"),JF=E(ne(Fp),"textTransform"),Q2=E(wr,"step"),ZF=E(ne(le.union([Bp,le.string])),
-"format"),XF=E(ne(le.union([Hp,le.string])),"idiom"),QF=E(F,"placeholderIcon"),eN=E(ne(Kp),"imageOutputOptions"),tN=E(F,
-"aiSystemPromptFormula"),rN=E(F,"userAvatarUid"),nN=E(Ce,"showCamera"),aN=E(Ce,"showFilePicker"),iN=E(Ce,"showSearch"),oN=E(
-Ce,"showEdit"),sN=E(Ce,"showCommit"),lN=E(Ce,"multiple"),cN=E(wr,"maxSizeMb"),uN=E(F,"htmlTemplate"),dN=E(F,"purpose"),pN=E(
-ne(le.union([cb,le.string])),"fieldType"),fN=E(ne(le.record(le.string,bb)),"actions"),hN=E(F,"parameters"),mN=E(F,"retur\
-ns"),gN=E(F,"returnTypeHint"),e3=E(F,"pluginName"),t3=E(ne(le.array(wc)),"pluginParams"),r3=E(F,"roomKey"),yN=E(F,"displ\
-ayName"),vN=E(F,"identity"),n3=E(ne(qp),"mediaMode"),bN=E(ne(lb),"displayMode"),wN=E(wr,"maxTiles"),TN=E(F,"focusIdentit\
-y"),kN=E(nb,"variant","inline"),SN=E(le.unknown,"imageSource"),EN=E(ne(le.union([kc,le.string])),"model"),xN=E(ne(le.union(
-[kc,le.string])),"model"),_N=E(ne(le.union([oA,le.string])),"model"),AN=E(ne(le.union([aA,le.string])),"model"),$N=E(ne(
-le.union([iA,le.string])),"model"),RN=E(le.unknown,"sourceExpression"),ON=E(nA,"variant","contained"),IN=E(Wp,"functionN\
-ame"),CN=E(le.unknown,"args"),NN=E(le.unknown,"signInFirst"),PN=E(Tc,"size","medium"),MN=E(ab,"variant","basic"),DN=E(Fp,
-"textTransform","none"),jN=E(ne(le.union([ib,le.string])),"variant"),LN=E(ne(le.union([le.literal("checkbox"),le.literal(
-"toggle")])),"variant"),UN=E(Bp,"format","date"),FN=E(ne(le.union([tA,le.string])),"variant"),BN=E(le.string,"placeholde\
-rIcon","person"),HN=E(le.string,"roomKey"),WN=E(qp,"mediaMode","video"),Or=x(Oi.selectLabel,Oi.selectHidden,ZC,(e,t,r)=>({
-label:e,hidden:t,place:r})),Gf=x(XC,QC,e2,(e,t,r)=>({layout:e,containerStyle:t,submitObjectType:r})),Vs=x(Or,Cw,Nw,t2,r2,
-n2,a2,Oi.selectMissingRequired,Oi.selectValidationError,(e,t,r,n,a,i,o,s,l)=>({...e,validation:t,required:r,help:n,placeholder:a,
-size:i,aiEnabled:o,missingRequired:s,errorMessage:l})),qN=x(i2,o2,Vc,Pw,(e,t,r,n)=>({iterationLabel:e,nounLabel:t,icon:r,
-color:n})),zc=x(Or,Gf,Oi.selectAppNodeVariant,(e,t,r)=>({...e,...t,variant:r})),VN=x(zc,e=>({...e,variant:R("tabGroup")})),
-zN=x(zc,e=>({...e,variant:R("tab")})),YN=x(zc,e=>({...e,variant:R("folder")})),a3=x(Or,Gf,Vc,Mw,Dw,jw,(e,t,r,n,a,i)=>({...e,
-...t,icon:r,hideHeader:n,nextLabel:a,finishLabel:i})),KN=x(Or,Gf,qN,kN,s2,l2,c2,u2,Lw,d2,(e,t,r,n,a,i,o,s,l,c)=>({...e,...t,
-...r,variant:n,showHeader:a,collapsible:i,collapsedByDefault:o,actionMenu:s,reorderable:l,orderField:c})),GN=x(Or,p2,f2,
-(e,t,r)=>({...e,hideTopBar:t,hideNav:r})),JN=x(Or,h2,m2,Uw,Fw,(e,t,r,n,a)=>({...e,itemLabel:t,summary:r,min:n,max:a})),gn=x(
-Or,Oi.selectFlowStepVariant,g2,Dw,jw,Bw,y2,v2,b2,w2,T2,k2,S2,E2,(e,t,r,n,a,i,o,s,l,c,u,d,f,h)=>({...e,variant:t,autoAdvance:r,
-nextLabel:n,finishLabel:a,actionLabel:i,idleTitle:o,idleDescription:s,runningTitle:l,runningDescription:c,authTitle:u,authDescription:d,
-noCreditsTitle:f,noCreditsDescription:h})),ZN=x(gn,Hw,SN,Ww,qw,EN,qs,x2,_2,(e,t,r,n,a,i,o,s,l)=>({...e,variant:R("aiQuer\
-y"),promptTemplate:t,imageSource:r,resultObjectType:n,typeDescription:a,model:i,mockEnabled:o,mockResultCount:s,mockResults:l})),
-XN=x(gn,Hw,Ww,qw,xN,A2,$2,R2,O2,I2,C2,qs,N2,(e,t,r,n,a,i,o,s,l,c,u,d,f)=>({...e,variant:R("aiChat"),promptTemplate:t,resultObjectType:r,
-typeDescription:n,model:a,maxUserTurns:i,steeringChips:o,voiceInput:s,speakReplies:l,speechLang:c,inputPlaceholder:u,mockEnabled:d,
-mockReplies:f})),QN=x(gn,P2,(e,t)=>({...e,variant:R("fetchData"),fetchUrl:t})),eP=x(gn,Vw,_N,qs,M2,(e,t,r,n,a)=>({...e,variant:R(
-"imageGeneration"),prompt:t,model:r,mockEnabled:n,mockImageUrl:a})),tP=x(gn,Vw,D2,AN,j2,qs,L2,(e,t,r,n,a,i,o)=>({...e,variant:R(
-"audioGeneration"),prompt:t,lyrics:r,model:n,durationSec:a,mockEnabled:i,mockAudioUrl:o})),rP=x(gn,U2,$N,F2,qs,B2,(e,t,r,n,a,i)=>({
-...e,variant:R("transcribe"),audioSourceUrl:t,model:r,language:n,mockEnabled:a,mockTranscript:i})),nP=x(gn,RN,H2,W2,q2,(e,t,r,n,a)=>({
-...e,variant:R("publishData"),sourceExpression:t,publishDataType:r,publishScope:n,publishVariant:a})),aP=x(gn,V2,(e,t)=>({
-...e,variant:R("script"),script:t})),zw=x(Or,ON,IN,CN,NN,Bw,z2,Y2,K2,PN,Vc,(e,t,r,n,a,i,o,s,l,c,u)=>({...e,variant:t,functionName:r,
-args:n,signInFirst:a,actionLabel:i,refreshCallables:o,onSuccessNavigate:s,successMessage:l,size:c,icon:u})),Yw=x(Vs,MN,DN,
-Bf,(e,t,r,n)=>({...e,variant:t,textTransform:r,value:n})),Kw=x(Vs,jN,Uw,Fw,Q2,KI,(e,t,r,n,a,i)=>({...e,variant:t,min:r,max:n,
-step:a,value:i})),Gw=x(Vs,LN,pw,(e,t,r)=>({...e,variant:t,value:r})),Jw=x(Vs,UN,Bf,(e,t,r)=>({...e,format:t,value:r})),Zw=x(
-Vs,FN,BN,eN,tN,rN,nN,aN,iN,oN,sN,lN,cN,Hf,(e,t,r,n,a,i,o,s,l,c,u,d,f,h)=>({...e,variant:t,placeholderIcon:r,imageOutputOptions:n,
-aiSystemPromptFormula:a,userAvatarUid:i,showCamera:o,showFilePicker:s,showSearch:l,showEdit:c,showCommit:u,multiple:d,maxSizeMb:f,
-value:h})),Xw=x(Or,uN,dN,pN,Cw,Nw,fN,cr,(e,t,r,n,a,i,o,s)=>({...e,htmlTemplate:t,purpose:r,fieldType:n,validation:a,required:i,
-actions:o,value:s})),Qw=x(Or,cr,(e,t)=>({...e,value:t})),eT=x(Or,hN,mN,gN,cr,(e,t,r,n,a)=>({...e,parameters:t,returns:r,
-returnTypeHint:n,value:a})),tT=x(Or,cr,(e,t)=>({...e,value:t})),rT=x(Or,HN,yN,vN,WN,bN,wN,TN,(e,t,r,n,a,i,o,s)=>({...e,roomKey:t,
-displayName:r,identity:n,mediaMode:a,displayMode:i,maxTiles:o,focusIdentity:s})),iP=(e,t)=>{if(e.type.includes(":")||e.type in
-t)return e.type;let r=xb(e.type);if(r.variant!==void 0)return`${r.type}:${r.variant}`;if(e.variant){let n=e.variant.includes(
-":")?e.variant.split(":")[0]:e.variant;return`${e.type}:${n}`}return e.type};var Yc=x(K,q,(e,t)=>{let{rootType:r,nodeTypes:n}=Uf(t);if(hn(t))return r;let a=Kf(e,t.key);if(Ee(a)&&a.right)return iP(a.
-right,n)}),oP=e=>e,nT=x(oP,st,(e,t)=>{let{nodeTypes:r}=e,n=r[t];if(n){let{allowedChildTypes:a,category:i="",icon:o,color:s,
+uthDescription"),S2=E(F,"noCreditsTitle"),E2=E(F,"noCreditsDescription"),Hw=E(F,"promptTemplate"),zF=E(F,"imageSource"),
+Ww=E(F,"resultObjectType"),qw=E(F,"typeDescription"),YF=E(ne(le.union([kc,le.string])),"model"),x2=E(Oe,"webSearch"),_2=E(
+cr,"maxSearches"),qs=E(Oe,"mockEnabled"),A2=E(cr,"mockResultCount"),$2=E(F,"mockResults"),R2=E(cr,"maxUserTurns"),O2=E(F,
+"steeringChips"),I2=E(Oe,"voiceInput"),C2=E(Oe,"speakReplies"),N2=E(F,"speechLang"),P2=E(F,"inputPlaceholder"),M2=E(F,"m\
+ockReplies"),D2=E(F,"fetchUrl"),Vw=E(F,"prompt"),j2=E(F,"mockImageUrl"),L2=E(F,"lyrics"),U2=E(cr,"durationSec"),F2=E(F,"\
+mockAudioUrl"),B2=E(F,"audioSourceUrl"),H2=E(F,"language"),W2=E(F,"mockTranscript"),KF=E(F,"sourceExpression"),q2=E(F,"p\
+ublishDataType"),V2=E(F,"publishScope"),z2=E(F,"publishVariant"),Y2=E(F,"script"),GF=E(ne(Wp),"functionName"),JF=E(F,"ar\
+gs"),ZF=E(F,"signInFirst"),K2=E(ne(le.array(le.string)),"refreshCallables"),G2=E(F,"onSuccessNavigate"),J2=E(F,"successM\
+essage"),Z2=E(ne(le.record(le.string,yb)),"nodeTypes"),X2=E(F,"rootType"),Q2=E(Oe,"canAdd"),eN=E(Oe,"canEdit"),XF=E(ne(Fp),
+"textTransform"),tN=E(cr,"step"),QF=E(ne(le.union([Bp,le.string])),"format"),e3=E(ne(le.union([Hp,le.string])),"idiom"),
+t3=E(F,"placeholderIcon"),rN=E(ne(Kp),"imageOutputOptions"),nN=E(F,"aiSystemPromptFormula"),aN=E(F,"userAvatarUid"),iN=E(
+Oe,"showCamera"),oN=E(Oe,"showFilePicker"),sN=E(Oe,"showSearch"),lN=E(Oe,"showEdit"),cN=E(Oe,"showCommit"),uN=E(Oe,"mult\
+iple"),dN=E(cr,"maxSizeMb"),pN=E(F,"htmlTemplate"),fN=E(F,"purpose"),hN=E(ne(le.union([cb,le.string])),"fieldType"),mN=E(
+ne(le.record(le.string,bb)),"actions"),gN=E(F,"parameters"),yN=E(F,"returns"),vN=E(F,"returnTypeHint"),r3=E(F,"pluginNam\
+e"),n3=E(ne(le.array(wc)),"pluginParams"),a3=E(F,"roomKey"),bN=E(F,"displayName"),wN=E(F,"identity"),i3=E(ne(qp),"mediaM\
+ode"),TN=E(ne(lb),"displayMode"),kN=E(cr,"maxTiles"),SN=E(F,"focusIdentity"),EN=E(nb,"variant","inline"),xN=E(le.unknown,
+"imageSource"),_N=E(ne(le.union([kc,le.string])),"model"),AN=E(ne(le.union([kc,le.string])),"model"),$N=E(ne(le.union([oA,
+le.string])),"model"),RN=E(ne(le.union([aA,le.string])),"model"),ON=E(ne(le.union([iA,le.string])),"model"),IN=E(le.unknown,
+"sourceExpression"),CN=E(nA,"variant","contained"),NN=E(Wp,"functionName"),PN=E(le.unknown,"args"),MN=E(le.unknown,"sign\
+InFirst"),DN=E(Tc,"size","medium"),jN=E(ab,"variant","basic"),LN=E(Fp,"textTransform","none"),UN=E(ne(le.union([ib,le.string])),
+"variant"),FN=E(ne(le.union([le.literal("checkbox"),le.literal("toggle")])),"variant"),BN=E(Bp,"format","date"),HN=E(ne(
+le.union([tA,le.string])),"variant"),WN=E(le.string,"placeholderIcon","person"),qN=E(le.string,"roomKey"),VN=E(qp,"media\
+Mode","video"),Or=x(Oi.selectLabel,Oi.selectHidden,ZC,(e,t,r)=>({label:e,hidden:t,place:r})),Gf=x(XC,QC,e2,(e,t,r)=>({layout:e,
+containerStyle:t,submitObjectType:r})),Vs=x(Or,Cw,Nw,t2,r2,n2,a2,Oi.selectMissingRequired,Oi.selectValidationError,(e,t,r,n,a,i,o,s,l)=>({
+...e,validation:t,required:r,help:n,placeholder:a,size:i,aiEnabled:o,missingRequired:s,errorMessage:l})),zN=x(i2,o2,Vc,Pw,
+(e,t,r,n)=>({iterationLabel:e,nounLabel:t,icon:r,color:n})),zc=x(Or,Gf,Oi.selectAppNodeVariant,(e,t,r)=>({...e,...t,variant:r})),
+YN=x(zc,e=>({...e,variant:R("tabGroup")})),KN=x(zc,e=>({...e,variant:R("tab")})),GN=x(zc,e=>({...e,variant:R("folder")})),
+o3=x(Or,Gf,Vc,Mw,Dw,jw,(e,t,r,n,a,i)=>({...e,...t,icon:r,hideHeader:n,nextLabel:a,finishLabel:i})),JN=x(Or,Gf,zN,EN,s2,l2,
+c2,u2,Lw,d2,(e,t,r,n,a,i,o,s,l,c)=>({...e,...t,...r,variant:n,showHeader:a,collapsible:i,collapsedByDefault:o,actionMenu:s,
+reorderable:l,orderField:c})),ZN=x(Or,p2,f2,(e,t,r)=>({...e,hideTopBar:t,hideNav:r})),XN=x(Or,h2,m2,Uw,Fw,(e,t,r,n,a)=>({
+...e,itemLabel:t,summary:r,min:n,max:a})),gn=x(Or,Oi.selectFlowStepVariant,g2,Dw,jw,Bw,y2,v2,b2,w2,T2,k2,S2,E2,(e,t,r,n,a,i,o,s,l,c,u,d,f,h)=>({
+...e,variant:t,autoAdvance:r,nextLabel:n,finishLabel:a,actionLabel:i,idleTitle:o,idleDescription:s,runningTitle:l,runningDescription:c,
+authTitle:u,authDescription:d,noCreditsTitle:f,noCreditsDescription:h})),QN=x(gn,Hw,xN,Ww,qw,_N,x2,_2,qs,A2,$2,(e,t,r,n,a,i,o,s,l,c,u)=>({
+...e,variant:R("aiQuery"),promptTemplate:t,imageSource:r,resultObjectType:n,typeDescription:a,model:i,webSearch:o,maxSearches:s,
+mockEnabled:l,mockResultCount:c,mockResults:u})),eP=x(gn,Hw,Ww,qw,AN,R2,O2,I2,C2,N2,P2,qs,M2,(e,t,r,n,a,i,o,s,l,c,u,d,f)=>({
+...e,variant:R("aiChat"),promptTemplate:t,resultObjectType:r,typeDescription:n,model:a,maxUserTurns:i,steeringChips:o,voiceInput:s,
+speakReplies:l,speechLang:c,inputPlaceholder:u,mockEnabled:d,mockReplies:f})),tP=x(gn,D2,(e,t)=>({...e,variant:R("fetchD\
+ata"),fetchUrl:t})),rP=x(gn,Vw,$N,qs,j2,(e,t,r,n,a)=>({...e,variant:R("imageGeneration"),prompt:t,model:r,mockEnabled:n,
+mockImageUrl:a})),nP=x(gn,Vw,L2,RN,U2,qs,F2,(e,t,r,n,a,i,o)=>({...e,variant:R("audioGeneration"),prompt:t,lyrics:r,model:n,
+durationSec:a,mockEnabled:i,mockAudioUrl:o})),aP=x(gn,B2,ON,H2,qs,W2,(e,t,r,n,a,i)=>({...e,variant:R("transcribe"),audioSourceUrl:t,
+model:r,language:n,mockEnabled:a,mockTranscript:i})),iP=x(gn,IN,q2,V2,z2,(e,t,r,n,a)=>({...e,variant:R("publishData"),sourceExpression:t,
+publishDataType:r,publishScope:n,publishVariant:a})),oP=x(gn,Y2,(e,t)=>({...e,variant:R("script"),script:t})),zw=x(Or,CN,
+NN,PN,MN,Bw,K2,G2,J2,DN,Vc,(e,t,r,n,a,i,o,s,l,c,u)=>({...e,variant:t,functionName:r,args:n,signInFirst:a,actionLabel:i,refreshCallables:o,
+onSuccessNavigate:s,successMessage:l,size:c,icon:u})),Yw=x(Vs,jN,LN,Bf,(e,t,r,n)=>({...e,variant:t,textTransform:r,value:n})),
+Kw=x(Vs,UN,Uw,Fw,tN,KI,(e,t,r,n,a,i)=>({...e,variant:t,min:r,max:n,step:a,value:i})),Gw=x(Vs,FN,pw,(e,t,r)=>({...e,variant:t,
+value:r})),Jw=x(Vs,BN,Bf,(e,t,r)=>({...e,format:t,value:r})),Zw=x(Vs,HN,WN,rN,nN,aN,iN,oN,sN,lN,cN,uN,dN,Hf,(e,t,r,n,a,i,o,s,l,c,u,d,f,h)=>({
+...e,variant:t,placeholderIcon:r,imageOutputOptions:n,aiSystemPromptFormula:a,userAvatarUid:i,showCamera:o,showFilePicker:s,
+showSearch:l,showEdit:c,showCommit:u,multiple:d,maxSizeMb:f,value:h})),Xw=x(Or,pN,fN,hN,Cw,Nw,mN,ur,(e,t,r,n,a,i,o,s)=>({
+...e,htmlTemplate:t,purpose:r,fieldType:n,validation:a,required:i,actions:o,value:s})),Qw=x(Or,ur,(e,t)=>({...e,value:t})),
+eT=x(Or,gN,yN,vN,ur,(e,t,r,n,a)=>({...e,parameters:t,returns:r,returnTypeHint:n,value:a})),tT=x(Or,ur,(e,t)=>({...e,value:t})),
+rT=x(Or,qN,bN,wN,VN,TN,kN,SN,(e,t,r,n,a,i,o,s)=>({...e,roomKey:t,displayName:r,identity:n,mediaMode:a,displayMode:i,maxTiles:o,
+focusIdentity:s})),sP=(e,t)=>{if(e.type.includes(":")||e.type in t)return e.type;let r=xb(e.type);if(r.variant!==void 0)
+return`${r.type}:${r.variant}`;if(e.variant){let n=e.variant.includes(":")?e.variant.split(":")[0]:e.variant;return`${e.
+type}:${n}`}return e.type};var Yc=x(K,q,(e,t)=>{let{rootType:r,nodeTypes:n}=Uf(t);if(hn(t))return r;let a=Kf(e,t.key);if(Ee(a)&&a.right)return sP(a.
+right,n)}),lP=e=>e,nT=x(lP,st,(e,t)=>{let{nodeTypes:r}=e,n=r[t];if(n){let{allowedChildTypes:a,category:i="",icon:o,color:s,
 label:l}=n;return{allowedChildTypes:a,name:t,category:i,icon:o,color:s,label:l}}return{allowedChildTypes:[],name:t,category:""}}),
-As=x(q,Yc,(e,t="")=>nT(Uf(e),t)),sP=x(As,e=>e.allowedChildTypes),lP=x(q,sP,(e,t)=>t.map(r=>nT(Uf(e),r))),cP=x(Yc,As,Vc,(e,t,r)=>Ee(
-r)&&r.right?r.right:t.icon||e||"objects"),uP=x(As,Pw,(e,t)=>Ee(t)&&t.right?t.right:e.color||"#616161"),Kc=x(K,q,(e,t)=>hn(
-t)?xt(e,t.key):ow(t)?xt(e,`${t.key}.${t.node.name}`):[]),aT=x(Kc,e=>e.length>0),dP=x(q,aT,(e,t)=>!t&&!hn(e)),pP=x(xt,e=>e.
-find(t=>t.node.type===vr)),iT=x(K,q,(e,t)=>{let{scope:r}=t;return r.node.type!==vr?0:1+iT(e,Bs(r))}),fP=x(K,st,(e,t)=>La(
-e,t,ja)),hP=x(K,q,_f,(e,t,r)=>{let n=Yc(e,t.key);if(!n)return[];let a=As(e,r.key),i=[];a.allowedChildTypes.includes(n)&&
-i.push("into");let o=fP(e,r.key);return o&&As(e,o.key).allowedChildTypes.includes(n)&&(i.push("before"),i.push("after")),
-i}),i3=x(K,q,_f,(e,t,r,n)=>n,(e,t,r,n)=>{let a=hP(e,t.key,r.key),{mouseY:i,elementTop:o,elementBottom:s}=n,l=r.key;if(a.
+As=x(q,Yc,(e,t="")=>nT(Uf(e),t)),cP=x(As,e=>e.allowedChildTypes),uP=x(q,cP,(e,t)=>t.map(r=>nT(Uf(e),r))),dP=x(Yc,As,Vc,(e,t,r)=>Ee(
+r)&&r.right?r.right:t.icon||e||"objects"),pP=x(As,Pw,(e,t)=>Ee(t)&&t.right?t.right:e.color||"#616161"),Kc=x(K,q,(e,t)=>hn(
+t)?xt(e,t.key):ow(t)?xt(e,`${t.key}.${t.node.name}`):[]),aT=x(Kc,e=>e.length>0),fP=x(q,aT,(e,t)=>!t&&!hn(e)),hP=x(xt,e=>e.
+find(t=>t.node.type===br)),iT=x(K,q,(e,t)=>{let{scope:r}=t;return r.node.type!==br?0:1+iT(e,Bs(r))}),mP=x(K,st,(e,t)=>La(
+e,t,ja)),gP=x(K,q,_f,(e,t,r)=>{let n=Yc(e,t.key);if(!n)return[];let a=As(e,r.key),i=[];a.allowedChildTypes.includes(n)&&
+i.push("into");let o=mP(e,r.key);return o&&As(e,o.key).allowedChildTypes.includes(n)&&(i.push("before"),i.push("after")),
+i}),s3=x(K,q,_f,(e,t,r,n)=>n,(e,t,r,n)=>{let a=gP(e,t.key,r.key),{mouseY:i,elementTop:o,elementBottom:s}=n,l=r.key;if(a.
 length===0)return;let c=s-o,u=i-o<=10,d=s-i<=10,f=!u&&!d,h=i-o<=c/2,v=s-i<=c/2,b=a.includes("before"),T=a.includes("afte\
 r");if(a.includes("into")&&f)return{target:l,action:"into",position:"center"};if(h&&b)return{target:l,action:"before",position:"\
-top"};if(v&&T)return{target:l,action:"after",position:"bottom"}}),o3=Hc(Bn({include:ja,direction:"forward"})),s3=Hc(Bn({
+top"};if(v&&T)return{target:l,action:"after",position:"bottom"}}),l3=Hc(Bn({include:ja,direction:"forward"})),c3=Hc(Bn({
 include:ja,direction:"back"})),oT=x(K,j$,(e,t)=>Bn({include:ja,direction:t,traverseChildren:r=>{if(!ja(r))return!0;let n=Ow(
-e,r.key);return Ee(n)&&!!n.right}})),l3=x(K,st,(e,t)=>Ws(e,t,oT(e,"forward"))),c3=x(K,st,(e,t)=>Ws(e,t,oT(e,"back"))),u3=x(
-K,e=>Ff(e,"")),mP=e=>x(Ff,t=>P0(t,e,"output")),gP=x(K,q,(e,t)=>Cv(t)?t:La(e,t.key,Cv)),d3=x(K,gP,(e,t)=>{if(!t||!t.node.
-submitObjectType)return;let{scope:r,node:n,key:a}=t,i=Ff(e,a),o=fn(e.def,n),s=d=>yr([r.key,`${o}$${d}`]),l=s("id"),c=s("\
+e,r.key);return Ee(n)&&!!n.right}})),u3=x(K,st,(e,t)=>Ws(e,t,oT(e,"forward"))),d3=x(K,st,(e,t)=>Ws(e,t,oT(e,"back"))),p3=x(
+K,e=>Ff(e,"")),yP=e=>x(Ff,t=>P0(t,e,"output")),vP=x(K,q,(e,t)=>Cv(t)?t:La(e,t.key,Cv)),f3=x(K,vP,(e,t)=>{if(!t||!t.node.
+submitObjectType)return;let{scope:r,node:n,key:a}=t,i=Ff(e,a),o=fn(e.def,n),s=d=>vr([r.key,`${o}$${d}`]),l=s("id"),c=s("\
 createdAt"),u=s("createdBy");return{pointer:t,type:t.node.submitObjectType,idKey:l,createdAtKey:c,createdByKey:u,obj:i}}),
-sT=x(K,mC,(e,t)=>gw(t,Bn({include:r=>{let n=fp(zf(e,r.key),!1),a=!!fp(Yf(e,r.key),void 0);return n||a}}))),yP=x(K,st,sT,
-Ws),vP=(e,t)=>P(Rr(e,t))?void 0:yP(e,t),p3=x(K,st,sT,Tw),bP=x(K,st,(e,t)=>Tw(e,t,Bn({traverseParent:ps,include:r=>{if(r.
+sT=x(K,mC,(e,t)=>gw(t,Bn({include:r=>{let n=fp(zf(e,r.key),!1),a=!!fp(Yf(e,r.key),void 0);return n||a}}))),bP=x(K,st,sT,
+Ws),wP=(e,t)=>P(Rr(e,t))?void 0:bP(e,t),h3=x(K,st,sT,Tw),TP=x(K,st,(e,t)=>Tw(e,t,Bn({traverseParent:ps,include:r=>{if(r.
 node.type!==Pi)return!1;let n=Hf(e,r.key);if(P(n)||Array.isArray(n.right))return!1;let{url:a,previewUrl:i}=n.right;return!a&&
-!!i}}))),f3=x(K,bP,(e,t)=>t.flatMap(r=>{let n=Ke(Hf(e,r.key));return Array.isArray(n)?[]:[{pointerKey:r.key,value:n,imageOutputOptions:fp(
-SC(e,r.key),void 0)}]})),wP=x(zc,we),TP=x(VN,we),kP=x(zN,we),SP=x(YN,we),EP=x(KN,we),xP=x(GN,we),_P=x(JN,we),AP=x(gn,we),
-$P=x(ZN,we),RP=x(XN,we),OP=x(QN,we),IP=x(eP,we),CP=x(tP,we),NP=x(rP,we),PP=x(nP,we),MP=x(aP,we),DP=x(zw,we),jP=x(Yw,we),
-LP=x(Kw,we),UP=x(Gw,we),FP=x(Jw,we),BP=x(Zw,we),HP=x(Xw,we),WP=x(Qw,we),qP=x(eT,we),VP=x(tT,we),zP=x(rT,we),lT=x(Fi,G2,J2,
-Z2,X2,Lw,(e,t,r,n,a,i)=>({...e,nodeTypes:t,rootType:r,canAdd:n,canEdit:a,reorderable:i})),YP=x(lT,we),KP=x(K,q,(e,t)=>{let{
+!!i}}))),m3=x(K,TP,(e,t)=>t.flatMap(r=>{let n=Ke(Hf(e,r.key));return Array.isArray(n)?[]:[{pointerKey:r.key,value:n,imageOutputOptions:fp(
+SC(e,r.key),void 0)}]})),kP=x(zc,we),SP=x(YN,we),EP=x(KN,we),xP=x(GN,we),_P=x(JN,we),AP=x(ZN,we),$P=x(XN,we),RP=x(gn,we),
+OP=x(QN,we),IP=x(eP,we),CP=x(tP,we),NP=x(rP,we),PP=x(nP,we),MP=x(aP,we),DP=x(iP,we),jP=x(oP,we),LP=x(zw,we),UP=x(Yw,we),
+FP=x(Kw,we),BP=x(Gw,we),HP=x(Jw,we),WP=x(Zw,we),qP=x(Xw,we),VP=x(Qw,we),zP=x(eT,we),YP=x(tT,we),KP=x(rT,we),lT=x(Fi,Z2,X2,
+Q2,eN,Lw,(e,t,r,n,a,i)=>({...e,nodeTypes:t,rootType:r,canAdd:n,canEdit:a,reorderable:i})),GP=x(lT,we),JP=x(K,q,(e,t)=>{let{
 node:r,key:n}=t;switch(HA(r.type)){case Rs:let a=gC(e,n);return Ee(a)&&a.right==="stringArray"?Aw(e,n):Yw(e,n);case Is:return Gw(
 e,n);case Os:let i=yC(e,n);return Ee(i)&&i.right==="intArray"?_w(e,n):Kw(e,n);case Cs:return Jw(e,n);case Pi:return Zw(e,
-n);case Ns:return qc(e,n);case vr:return r.isRepeating?Iw(e,n):lT(e,n);case oa:return Xw(e,n);case xc:return $w(e,n);case Ni:
+n);case Ns:return qc(e,n);case br:return r.isRepeating?Iw(e,n):lT(e,n);case oa:return Xw(e,n);case xc:return $w(e,n);case Ni:
 return Qw(e,n);case la:return eT(e,n);case ca:return tT(e,n);case qr:return gn(e,n);case Ac:return zw(e,n);case Xp:return rT(
-e,n);default:return Fi(e,n)}}),GP=x(K,Vf,(e,t)=>{let r=Mw(e,t.key);return Ee(r)&&r.right===!0}),Bi=x(K,fw,(e,t)=>t.filter(
-r=>{let n=Wa(e,r.key);return!(Ee(n)&&n.right)})),Pv={kind:"auto"},JP=40,ZP=e=>e?.mode==="spatial",Ei=(e,t,r)=>{if(typeof r==
+e,n);default:return Fi(e,n)}}),ZP=x(K,Vf,(e,t)=>{let r=Mw(e,t.key);return Ee(r)&&r.right===!0}),Bi=x(K,fw,(e,t)=>t.filter(
+r=>{let n=Wa(e,r.key);return!(Ee(n)&&n.right)})),Pv={kind:"auto"},XP=40,QP=e=>e?.mode==="spatial",Ei=(e,t,r)=>{if(typeof r==
 "number")return Number.isFinite(r)?r:void 0;if(typeof r!="string")return;if(!r.startsWith("@")){if(r.trim()==="")return;
-let i=Number(r);return Number.isFinite(i)?i:void 0}let n=br(e,rf(r),t);if(!Ee(n))return;let a=n.right;return typeof a=="\
-number"&&Number.isFinite(a)?a:void 0},XP=x(K,q,_C,(e,t,r)=>{if(!Ee(r))return;let n=r.right;if(!ZP(n))return;let a=Ei(e,t.
+let i=Number(r);return Number.isFinite(i)?i:void 0}let n=wr(e,rf(r),t);if(!Ee(n))return;let a=n.right;return typeof a=="\
+number"&&Number.isFinite(a)?a:void 0},eM=x(K,q,_C,(e,t,r)=>{if(!Ee(r))return;let n=r.right;if(!QP(n))return;let a=Ei(e,t.
 key,n.cols);if(a===void 0)return;let i=Math.floor(a);if(i<1)return;let o=Ei(e,t.key,n.rows),s=o!==void 0&&Math.floor(o)>=
 1?Math.floor(o):void 0,l=typeof n.rowHeight=="number"&&Number.isFinite(n.rowHeight)&&n.rowHeight>0?n.rowHeight:void 0,c=typeof n.
-minColumnWidth=="number"&&n.minColumnWidth>0?n.minColumnWidth:JP;return{cols:i,rows:s,rowHeight:l,minColumnWidth:c}}),Mv=e=>e===
-void 0?1:Math.max(1,Math.floor(e)),QP=(e,t)=>{let r=Math.min(Math.max(0,Math.floor(e.x)),t.cols-1),n=Math.max(0,Math.floor(
+minColumnWidth=="number"&&n.minColumnWidth>0?n.minColumnWidth:XP;return{cols:i,rows:s,rowHeight:l,minColumnWidth:c}}),Mv=e=>e===
+void 0?1:Math.max(1,Math.floor(e)),tM=(e,t)=>{let r=Math.min(Math.max(0,Math.floor(e.x)),t.cols-1),n=Math.max(0,Math.floor(
 e.y)),a=Math.min(Mv(e.w),t.cols-r),i=Mv(e.h);return t.rows!==void 0&&(n=Math.min(n,t.rows-1),i=Math.min(i,t.rows-n)),a=Math.
-max(1,a),i=Math.max(1,i),{kind:"placed",x:r,y:n,w:a,h:i}},eM=x(K,q,(e,t,r)=>r,(e,t,r)=>{let n=t.node.place,a=zp.is(n)?n:
+max(1,a),i=Math.max(1,i),{kind:"placed",x:r,y:n,w:a,h:i}},rM=x(K,q,(e,t,r)=>r,(e,t,r)=>{let n=t.node.place,a=zp.is(n)?n:
 void 0;if(!a)return Pv;let i=Ei(e,t.key,a.x),o=Ei(e,t.key,a.y);if(i===void 0||o===void 0)return Pv;let s=Ei(e,t.key,a.w),
-l=Ei(e,t.key,a.h);return QP({x:i,y:o,w:s,h:l},r)}),tM=x(K,Bi,(e,t)=>t.flatMap(r=>Bc(r)?cT(r)?[]:xt(e,r.key).filter(n=>{let a=Wa(
+l=Ei(e,t.key,a.h);return tM({x:i,y:o,w:s,h:l},r)}),nM=x(K,Bi,(e,t)=>t.flatMap(r=>Bc(r)?cT(r)?[]:xt(e,r.key).filter(n=>{let a=Wa(
 e,n.key);return!(Ee(a)&&a.right)}):[r])),cT=e=>{var t,r;return((r=Fc((t=e.node.data)==null?void 0:t.span))==null?void 0:
-r.mode)==="grid"},rM=x(Bi,e=>e.filter(t=>Bc(t)&&cT(t))),nM=x(K,Bi,(e,t,r)=>r,(e,t,r,n)=>n,(e,t,r,n)=>{let a=t.find(o=>Bc(
+r.mode)==="grid"},aM=x(Bi,e=>e.filter(t=>Bc(t)&&cT(t))),iM=x(K,Bi,(e,t,r)=>r,(e,t,r,n)=>n,(e,t,r,n)=>{let a=t.find(o=>Bc(
 o)&&o.node.name===r);if(!a)return[];let i=[];return xt(e,a.key).forEach((o,s)=>{let l=Wa(e,o.key);if(Ee(l)&&l.right)return;
-let c=eM(e,o.key,n);c.kind==="placed"&&i.push({index:s,x:c.x,y:c.y})}),i}),h3=x(K,(e,t)=>t,(e,t,r)=>r,(e,t,r,n)=>n,(e,t,r,n)=>{
-var a;let i=q(e,r),o=Fc((a=i.node.data)==null?void 0:a.span);if(!o||o.mode!=="grid")return[];let s=nM(e,t,o.slots,n);if(s.
-length===0)return[];let l=aM(e,t,o.slots),c=s.map(d=>{let f=l[d.index];if(f===void 0)return;let h=br(e,o.axis,f);return Ee(
-h)?h.right:void 0}),u=[];for(let d of xt(e,r)){let f=Wa(e,d.key);if(Ee(f)&&f.right)continue;let h=cr(e,d.key),v=Ee(h)?Cp(
+let c=rM(e,o.key,n);c.kind==="placed"&&i.push({index:s,x:c.x,y:c.y})}),i}),g3=x(K,(e,t)=>t,(e,t,r)=>r,(e,t,r,n)=>n,(e,t,r,n)=>{
+var a;let i=q(e,r),o=Fc((a=i.node.data)==null?void 0:a.span);if(!o||o.mode!=="grid")return[];let s=iM(e,t,o.slots,n);if(s.
+length===0)return[];let l=oM(e,t,o.slots),c=s.map(d=>{let f=l[d.index];if(f===void 0)return;let h=wr(e,o.axis,f);return Ee(
+h)?h.right:void 0}),u=[];for(let d of xt(e,r)){let f=Wa(e,d.key);if(Ee(f)&&f.right)continue;let h=ur(e,d.key),v=Ee(h)?Cp(
 h.right):void 0;if(!v)continue;let b={start:v.start,end:v.end},T=[];s.forEach((k,S)=>{let $=c[S];$!==void 0&&jf(b,$)&&T.
-push(k.index)}),T.length>0&&u.push({recordKey:d.key,slots:T})}return ZO(u,s)}),aM=(e,t,r)=>{let n=Bi(e,t).find(a=>Bc(a)&&
-a.node.name===r);return n?xt(e,n.key).map(a=>a.key):[]};var iM=e=>typeof e=="object"&&e!==null&&"status"in e&&e.status==="running",oM=(e,t)=>iM(Ke(cr(e,t)))?xt(e,t).map(r=>r.key):
-[],sM=e=>e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),Dv=new WeakMap,lM=(e,t)=>{var r;let n=Dv.get(e);n||(n=new Map,Dv.set(e,
-n));let a=n.get(t);if(a!==void 0)return a;let i;try{i=new RegExp(`(^|[^\\w$.])${sM(t)}\\s*\\??\\.\\s*(partial|ready)\\b`).
-test((r=JSON.stringify(e))!=null?r:"")}catch{i=!0}return n.set(t,i),i},cM=(e,t)=>{if(xt(e,t).length>0)return!0;let{name:r}=q(
-e,t).node;return r?lM(e.def,r):!1},Tt=(e,t)=>{let r=i0(e);return{...e,instance:{...r,...t}}},uM=new Set([mf,gf,Sf,yf,kf,
-vf,Tf,bf,wf,Ef,Pc]),uT=(e,t)=>{if(!uM.has(t.type)||!e.def||!ew(e.def))return jv(e,t);let r=dM(e);return fM(r,jv(r,t))},dM=e=>{
+push(k.index)}),T.length>0&&u.push({recordKey:d.key,slots:T})}return ZO(u,s)}),oM=(e,t,r)=>{let n=Bi(e,t).find(a=>Bc(a)&&
+a.node.name===r);return n?xt(e,n.key).map(a=>a.key):[]};var sM=e=>typeof e=="object"&&e!==null&&"status"in e&&e.status==="running",lM=(e,t)=>sM(Ke(ur(e,t)))?xt(e,t).map(r=>r.key):
+[],cM=e=>e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),Dv=new WeakMap,uM=(e,t)=>{var r;let n=Dv.get(e);n||(n=new Map,Dv.set(e,
+n));let a=n.get(t);if(a!==void 0)return a;let i;try{i=new RegExp(`(^|[^\\w$.])${cM(t)}\\s*\\??\\.\\s*(partial|ready)\\b`).
+test((r=JSON.stringify(e))!=null?r:"")}catch{i=!0}return n.set(t,i),i},dM=(e,t)=>{if(xt(e,t).length>0)return!0;let{name:r}=q(
+e,t).node;return r?uM(e.def,r):!1},Tt=(e,t)=>{let r=i0(e);return{...e,instance:{...r,...t}}},pM=new Set([mf,gf,Sf,yf,kf,
+vf,Tf,bf,wf,Ef,Pc]),uT=(e,t)=>{if(!pM.has(t.type)||!e.def||!ew(e.def))return jv(e,t);let r=fM(e);return mM(r,jv(r,t))},fM=e=>{
 let t=Hr(e),r=Wr(e),n=t.filter(i=>Pp.isLive(e,i)),a=r.filter(i=>Pp.isLive(e,i));return n.length===t.length&&a.length===r.
-length?e:Tt(e,{data:n,lengths:a})},pM=(e,t)=>{let r=Pp.stampFor(e,t.pointer);if(r===t.stateStamp)return t;if(r===void 0){
-let{stateStamp:n,...a}=t;return a}return{...t,stateStamp:r}},fM=(e,t)=>{if(t===e)return t;let r=new Set(Hr(e)),n=new Set(
-Wr(e)),a=!1,i=(l,c)=>{if(l.has(c))return c;let u=pM(t,c);return u!==c&&(a=!0),u},o=Hr(t).map(l=>i(r,l)),s=Wr(t).map(l=>i(
-n,l));return a?Tt(t,{data:o,lengths:s}):t},jv=(e,t)=>{switch(t.type){case l0:return gM(e,t);case c0:return yM(e,t);case u0:
-return vM(e,t);case d0:return bM(e,t);case p0:return wM(e,t);case mf:return TM(e,t.payload);case gf:return kM(e,t);case Sf:
-return fT(e,t.payload);case yf:return EM(e,t);case kf:return mT(e,t.payload);case vf:return xM(e,t.payload);case Tf:return _M(
-e,t);case bf:return Mp(e,t.payload);case f0:return AM(e,t);case wf:return OM(e,t);case h0:return CM(e);case Ef:return NM(
-e,t);case Pc:return yT(e,t);case m0:return t.payload.actions.reduce((r,n)=>uT(r,n),e)}},hM=(e,t)=>{let r=t.payload.pointerKey;
+length?e:Tt(e,{data:n,lengths:a})},hM=(e,t)=>{let r=Pp.stampFor(e,t.pointer);if(r===t.stateStamp)return t;if(r===void 0){
+let{stateStamp:n,...a}=t;return a}return{...t,stateStamp:r}},mM=(e,t)=>{if(t===e)return t;let r=new Set(Hr(e)),n=new Set(
+Wr(e)),a=!1,i=(l,c)=>{if(l.has(c))return c;let u=hM(t,c);return u!==c&&(a=!0),u},o=Hr(t).map(l=>i(r,l)),s=Wr(t).map(l=>i(
+n,l));return a?Tt(t,{data:o,lengths:s}):t},jv=(e,t)=>{switch(t.type){case l0:return vM(e,t);case c0:return bM(e,t);case u0:
+return wM(e,t);case d0:return TM(e,t);case p0:return kM(e,t);case mf:return SM(e,t.payload);case gf:return EM(e,t);case Sf:
+return fT(e,t.payload);case yf:return _M(e,t);case kf:return mT(e,t.payload);case vf:return AM(e,t.payload);case Tf:return $M(
+e,t);case bf:return Mp(e,t.payload);case f0:return RM(e,t);case wf:return CM(e,t);case h0:return PM(e);case Ef:return MM(
+e,t);case Pc:return yT(e,t);case m0:return t.payload.actions.reduce((r,n)=>uT(r,n),e)}},gM=(e,t)=>{let r=t.payload.pointerKey;
 return q(e,r)},dT=(e,t)=>{let r=Rr(e,t);if(P(r)){console.warn(`[orgicore] ignoring write to unresolvable pointer "${t}" \
-\u2014 the node is not declared on the current app def (${r.left}).`);return}return r.right},mM=e=>t=>t.pointer===e.pointer?
-e:t,gM=(e,t)=>{let{appDef:r,appInstance:n}=t.payload;return{...e,def:r,instance:n}},yM=(e,t)=>{let{appInstance:r}=t.payload;
-return{...e,instance:r}},vM=(e,t)=>{let{appDef:r}=t.payload;return{...e,def:r}},bM=(e,t)=>{let{data:r}=t.payload;return{
-...e,context:{...e.context,...r}}},wM=(e,t)=>{let{repo:r}=t.payload;return{...e,repo:r}},pT=(e,t,r)=>{let n=Wr(e),a=pf(e),
+\u2014 the node is not declared on the current app def (${r.left}).`);return}return r.right},yM=e=>t=>t.pointer===e.pointer?
+e:t,vM=(e,t)=>{let{appDef:r,appInstance:n}=t.payload;return{...e,def:r,instance:n}},bM=(e,t)=>{let{appInstance:r}=t.payload;
+return{...e,instance:r}},wM=(e,t)=>{let{appDef:r}=t.payload;return{...e,def:r}},TM=(e,t)=>{let{data:r}=t.payload;return{
+...e,context:{...e.context,...r}}},kM=(e,t)=>{let{repo:r}=t.payload;return{...e,repo:r}},pT=(e,t,r)=>{let n=Wr(e),a=pf(e),
 i={pointer:t,length:r};if(!a[t])return Tt(e,{lengths:[...n,i]});let s=n.map(l=>l.pointer===t?i:l);return Tt(e,{lengths:s})},
-TM=(e,t)=>{let{value:r,pointerKey:n}=t,a=dT(e,n);if(!a)return e;let{key:i,scope:o,node:s}=a;if(s.isDerived)return e;let l=Hr(
+SM=(e,t)=>{let{value:r,pointerKey:n}=t,a=dT(e,n);if(!a)return e;let{key:i,scope:o,node:s}=a;if(s.isDerived)return e;let l=Hr(
 e),c={pointer:i,value:r},d=o0(e)[i];if(!d){let v=$f(e,o.key).reduce((b,T)=>{if(Ic(T.node)){let k=T.index+1,S=Bs(T),$=Ke(
-Ba(e,S));if(k>$)return pT(b,S,k)}return b},e);return Tt(v,{data:[...l,c]})}if(d.value===r)return e;let f=l.map(mM(c));return Tt(
-e,{data:f})},Gc=e=>(t,r,n)=>DR(e,t,r,n),kM=(e,t)=>{let r=dT(e,t.payload.pointerKey);if(!r)return e;let a=Hr(e).filter(i=>i.
-pointer!==r.key);return Tt(e,{data:a})},fT=(e,{pointerKey:t})=>{let r=SM(e,t),n=Hr(e),a=Wr(e),i=n.filter(s=>!r.has(s.pointer)),
-o=a.filter(s=>!r.has(s.pointer));return i.length===n.length&&o.length===a.length?e:Tt(e,{data:i,lengths:o})},SM=(e,t)=>{
+Ba(e,S));if(k>$)return pT(b,S,k)}return b},e);return Tt(v,{data:[...l,c]})}if(d.value===r)return e;let f=l.map(yM(c));return Tt(
+e,{data:f})},Gc=e=>(t,r,n)=>DR(e,t,r,n),EM=(e,t)=>{let r=dT(e,t.payload.pointerKey);if(!r)return e;let a=Hr(e).filter(i=>i.
+pointer!==r.key);return Tt(e,{data:a})},fT=(e,{pointerKey:t})=>{let r=xM(e,t),n=Hr(e),a=Wr(e),i=n.filter(s=>!r.has(s.pointer)),
+o=a.filter(s=>!r.has(s.pointer));return i.length===n.length&&o.length===a.length?e:Tt(e,{data:i,lengths:o})},xM=(e,t)=>{
 let r=new Set,n=a=>{if(!r.has(a)){r.add(a);for(let i of xt(e,a))n(i.key)}};return n(t),r},hT=(e,t,r)=>{let n=[],a=new Set,
 i=s=>{if(!a.has(s.key)){a.add(s.key),r(s)&&n.push(s.key);for(let l of xt(e,s.key))i(l)}},o=Rr(e,t);return Ee(o)&&i(o.right),
-n},EM=(e,t)=>{let{node:r,isIteration:n,key:a}=hM(e,t),{index:i}=t.payload,o=Hr(e),s=Wr(e),l=pf(e);if(!r.isRepeating||n)return e;
+n},_M=(e,t)=>{let{node:r,isIteration:n,key:a}=gM(e,t),{index:i}=t.payload,o=Hr(e),s=Wr(e),l=pf(e);if(!r.isRepeating||n)return e;
 let c=Gc(e),u=o.map(h=>{let{pointer:v}=h,b=sa(e,a,v);if(b>=i){let T=c(a,v,b+1);return{...h,pointer:T}}return h}),d=s.map(
 h=>{let{pointer:v,length:b}=h;if(a===v)return{pointer:v,length:b+1};let T=sa(e,a,v);if(T>=i){let k=c(a,v,T+1),S=Fn(e,k);
 return{length:b,pointer:Bs(S)}}return h}),f=Tt(e,{data:u,lengths:d});if(!l[a]){let h=Wr(f);return Tt(f,{lengths:[...h,{pointer:a,
 length:1}]})}return f},Mp=(e,{pointerKey:t,toIndex:r})=>{let n=Fn(e,t),a=n.key;if(!n.node.isRepeating)return e;let i=Hr(
 e),o=Wr(e),s=Gc(e),l=n.index,c=Math.min(l,r),u=Math.max(l,r),d=i.map(h=>{let{pointer:v}=h,b=sa(e,a,v);if(b>=c&&b<=u){let T=b===
 l?r:b>l?b-1:b+1,k=s(a,v,T);return{...h,pointer:k}}return h}),f=o.map(h=>{let{pointer:v}=h,b=sa(e,a,v);if(b>=c&&b<=u){let T=b===
-l?r:b>l?b-1:b+1,k=s(a,v,T),S=Fn(e,k);return{...h,pointer:Bs(S)}}return h});return Tt(e,{data:d,lengths:f})},xM=(e,{fromIndex:t,
+l?r:b>l?b-1:b+1,k=s(a,v,T),S=Fn(e,k);return{...h,pointer:Bs(S)}}return h});return Tt(e,{data:d,lengths:f})},AM=(e,{fromIndex:t,
 toIndex:r,pointerKey:n})=>{let a=Fn(e,n),i=a.key,o=Hr(e);if(!a.node.isRepeating)return e;let s=Gc(e),l=o.map(c=>{let{pointer:u}=c,
 d=sa(e,i,u);if(d===t||d===r){let h=s(i,u,d===t?r:t);return{...c,pointer:h}}return c});return Tt(e,{data:l})},mT=(e,{pointerKey:t})=>{
 var r;let{scope:n,isIteration:a,key:i}=q(e,t);if(!a){let h=`${t}[`,v=Hr(e).filter(T=>!T.pointer.startsWith(h)),b=Wr(e).filter(
@@ -3081,7 +3083,7 @@ T=>T.pointer!==t&&!T.pointer.startsWith(h));return Tt(e,{data:v,lengths:b})}let 
 e),l=Wr(e),c=n.index,u=Gc(e),d=s.flatMap(h=>{let{pointer:v}=h,b=sa(e,o,v);if(b===c)return[];if(b>c){let T=u(o,v,b-1);return{
 ...h,pointer:T}}return h}),f=l.flatMap(h=>{let{pointer:v,length:b}=h;if(o===v){let k=h.length-1;return k===0?[]:{pointer:v,
 length:k}}let T=sa(e,o,v);if(T===c)return[];if(T>c){let k=u(o,v,T-1),S=Fn(e,k);return{length:b,pointer:Bs(S)}}return h});
-return Tt(e,{data:d,lengths:f})},_M=(e,t)=>{let{pointerKey:r,toPointerKey:n,target:a}=t.payload,i=q(e,r),o=Xr(e,i.key);if(!o)
+return Tt(e,{data:d,lengths:f})},$M=(e,t)=>{let{pointerKey:r,toPointerKey:n,target:a}=t.payload,i=q(e,r),o=Xr(e,i.key);if(!o)
 return e;let s=q(e,n);if(!ja(i)||!ja(s)||i.key===s.key)return e;if(a==="into"){let l=UI(s),c=q(e,l);if(o.key===c.key)return e;
 let[u]=Lv(e,i,o,c);return u}if(a==="before"||a==="after"){if(hn(s))return e;let l=Xr(e,s.key);if(!l)return e;let c=i.scope.
 index,u=s.scope.index,d=a==="before"?-1:0,f=a==="after"?1:0;if(o.key===l.key){if(c===u)return e;let b=c<u?d:f,T=u+b;return T===
@@ -3090,52 +3092,52 @@ Lv=(e,t,r,n)=>{let{key:a,scope:i}=t;if(hw(e,a,n.key))return[e,a];let o=i.index,s
 d=`${n.key}[${s}]`,f=c.flatMap(T=>{if(sa(e,r.key,T.pointer)===o){let S=T.pointer.replace(a,d);return[T,{...T,pointer:S}]}
 return T}),h=u.flatMap(T=>{if(n.key===T.pointer){let k=T.length+1;return{pointer:T.pointer,length:k}}if(T.pointer.startsWith(
 a)){let k=T.pointer.replace(a,`${n.key}[${s}]`);return[T,{pointer:k,length:T.length}]}return T}),v=Tt(e,{data:f,lengths:h});
-if(!l[n.key]){let T=Wr(v);v=Tt(v,{lengths:[...T,{pointer:n.key,length:1}]})}return[mT(v,{pointerKey:a}),d]},AM=(e,t)=>{let{
-pointerKey:r,args:n}=t.payload;return Tt(e,n===void 0?{cursor:r}:{cursor:r,cursorArgs:n})},$M=new Set(["script","publish\
-Data"]),RM=(e,t)=>{let r=o0(e);return hT(e,t,n=>n.node.type===qr&&typeof n.node.variant=="string"&&$M.has(n.node.variant)).
-some(n=>{var a;let i=(a=r[n])==null?void 0:a.value;return typeof i=="object"&&i!==null&&i.status==="running"})},OM=(e,t)=>{
-let{pointerKey:r,args:n}=t.payload;if(!r)return e;let a=ff(e),i=hf(e),o=u=>hT(u,r,d=>d.node.type===$s).filter(d=>!RM(u,d)).
-reduce((d,f)=>fT(d,{pointerKey:f}),u);if(r===a&&IM(i,n))return o(e);let s=df(e),l=s0(e),c=Tt(e,{navStack:a?[...s,a]:s,navStackArgs:a?
-[...l,i]:l,cursor:r,cursorArgs:n});return o(c)},IM=(e,t)=>{let r=e??{},n=t??{},a=Object.keys(r),i=Object.keys(n);return a.
-length!==i.length?!1:a.every(o=>r[o]===n[o])},CM=e=>{let t=df(e),r=s0(e),n=t.slice(0,-1),a=r.slice(0,-1),i=t[n.length]||
+if(!l[n.key]){let T=Wr(v);v=Tt(v,{lengths:[...T,{pointer:n.key,length:1}]})}return[mT(v,{pointerKey:a}),d]},RM=(e,t)=>{let{
+pointerKey:r,args:n}=t.payload;return Tt(e,n===void 0?{cursor:r}:{cursor:r,cursorArgs:n})},OM=new Set(["script","publish\
+Data"]),IM=(e,t)=>{let r=o0(e);return hT(e,t,n=>n.node.type===qr&&typeof n.node.variant=="string"&&OM.has(n.node.variant)).
+some(n=>{var a;let i=(a=r[n])==null?void 0:a.value;return typeof i=="object"&&i!==null&&i.status==="running"})},CM=(e,t)=>{
+let{pointerKey:r,args:n}=t.payload;if(!r)return e;let a=ff(e),i=hf(e),o=u=>hT(u,r,d=>d.node.type===$s).filter(d=>!IM(u,d)).
+reduce((d,f)=>fT(d,{pointerKey:f}),u);if(r===a&&NM(i,n))return o(e);let s=df(e),l=s0(e),c=Tt(e,{navStack:a?[...s,a]:s,navStackArgs:a?
+[...l,i]:l,cursor:r,cursorArgs:n});return o(c)},NM=(e,t)=>{let r=e??{},n=t??{},a=Object.keys(r),i=Object.keys(n);return a.
+length!==i.length?!1:a.every(o=>r[o]===n[o])},PM=e=>{let t=df(e),r=s0(e),n=t.slice(0,-1),a=r.slice(0,-1),i=t[n.length]||
 pC(e),o=r[n.length];return Tt(e,{navStack:n,navStackArgs:a,cursor:i,cursorArgs:o})},gT=(e,t)=>{let r=q(e,t),{node:n,key:a,
-scope:i}=r,o=n.pageSize;if(o===void 0)return;let s=typeof o=="number"?o:Ke(br(e,o,i.key))||0;if(s<=0)return;let l=n.maxLength,
-c=l===void 0?void 0:typeof l=="number"?l:Ke(br(e,l,i.key)),u=c??1/0,d=n.data;if(dc(d)){let h=cr(e,a);if(Ee(h)&&Array.isArray(
+scope:i}=r,o=n.pageSize;if(o===void 0)return;let s=typeof o=="number"?o:Ke(wr(e,o,i.key))||0;if(s<=0)return;let l=n.maxLength,
+c=l===void 0?void 0:typeof l=="number"?l:Ke(wr(e,l,i.key)),u=c??1/0,d=n.data;if(dc(d)){let h=ur(e,a);if(Ee(h)&&Array.isArray(
 h.right)){let v=h.right.length;u=c!==void 0?Math.min(v,c):v}}let f=Ke(Ba(e,a));return{key:a,pageSizeValue:s,currentLength:f,
 totalLength:u}},yT=(e,t)=>{let{pointerKey:r,page:n}=t.payload,a=gT(e,r);if(!a)return e;let i=(n+1)*a.pageSizeValue;return pT(
-e,a.key,i)},NM=(e,t)=>{let{pointerKey:r}=t.payload,n=gT(e,r);if(!n)return e;let{currentLength:a,totalLength:i,pageSizeValue:o}=n;
-if(a>=i)return e;let s=Math.ceil(a/o)-1;return yT(e,{type:Pc,payload:{pointerKey:r,page:s+1}})},PM=(e=u$,t={},r)=>{let n={
-def:e,context:t,repo:r},i=_R(l=>{n=uT(n,l)}),o=()=>n;return i.getState=o,{api:i,getState:o,sel:l=>(...c)=>l(n,...c)}},MM=(e,t={})=>{
+e,a.key,i)},MM=(e,t)=>{let{pointerKey:r}=t.payload,n=gT(e,r);if(!n)return e;let{currentLength:a,totalLength:i,pageSizeValue:o}=n;
+if(a>=i)return e;let s=Math.ceil(a/o)-1;return yT(e,{type:Pc,payload:{pointerKey:r,page:s+1}})},DM=(e=u$,t={},r)=>{let n={
+def:e,context:t,repo:r},i=_R(l=>{n=uT(n,l)}),o=()=>n;return i.getState=o,{api:i,getState:o,sel:l=>(...c)=>l(n,...c)}},jM=(e,t={})=>{
 let{api:r,sel:n}=e,a=n(Rr);r.initAppInstance();let i=(o,s="")=>{Object.entries(o).forEach(([l,c])=>{var u;if(c!==void 0){
-let d=yr([s,l]),f=a(d);if(P(f)){if(String(f.left).endsWith("not found"))return;throw new Error(String(f.left))}let h=f.right;
+let d=vr([s,l]),f=a(d);if(P(f)){if(String(f.left).endsWith("not found"))return;throw new Error(String(f.left))}let h=f.right;
 if(h.node.isRecord&&Un.is(c)){let v=(u=h.node.recordKey)!=null?u:"key",b=h.node.recordValue;Object.entries(c).forEach(([
 T,k],S)=>{i(typeof b=="string"?{[v]:T,[b]:k}:{[v]:T,...Un.is(k)?k:{}},`${d}[${S}]`)})}else h.node.isRepeating&&x_.is(c)?
 c.forEach((v,b)=>{Au(v)?r.insertSlot(h.key,b):i(v,`${d}[${b}]`)}):h.node.isOwnScope?Un.is(c)&&i(c,`${d}[0]`):r.updateValue(
-h.key,c)}})};i(t)};var[m3,DM,g3]=Li("App"),[y3,jM,v3]=Li("Pointer"),vT=(e={})=>Mt(e)?{pointerKey:e}:e;var Dp=(e,t)=>{let r=Kf(e,t.key);if(!Ee(r)||r.right===void 0)return;let n=r.right,a=Kc(e,t.key);if(a.length===0)return{...n};
-let i=[];for(let o of a){let s=Dp(e,o);s&&i.push(s)}return{...n,_children:i}};var bT=(e,t)=>e.length===t.length&&e.every((r,n)=>Object.is(r,t[n])),wT=(e,t)=>Object.is(e,t)||Ou(e,t),LM=(e,t,r,n=wT)=>{
+h.key,c)}})};i(t)};var[y3,LM,v3]=Li("App"),[b3,UM,w3]=Li("Pointer"),vT=(e={})=>Mt(e)?{pointerKey:e}:e;var Dp=(e,t)=>{let r=Kf(e,t.key);if(!Ee(r)||r.right===void 0)return;let n=r.right,a=Kc(e,t.key);if(a.length===0)return{...n};
+let i=[];for(let o of a){let s=Dp(e,o);s&&i.push(s)}return{...n,_children:i}};var bT=(e,t)=>e.length===t.length&&e.every((r,n)=>Object.is(r,t[n])),wT=(e,t)=>Object.is(e,t)||Ou(e,t),FM=(e,t,r,n=wT)=>{
 let a=(0,Wi.useRef)(void 0),i=()=>{let o=e.getState(),s=a.current;if(s&&s.state===o&&bT(s.inputs,r))return s.result;let l=t(
 o),c=s&&n(s.result,l)?s.result:l;return a.current={state:o,inputs:r,result:c},c};return(0,Wi.useSyncExternalStore)(e.subscribe,
-i,i)},UM=(e,t,r,n)=>{let a=(0,Wi.useRef)(void 0),i=()=>{let o=e.getState(),s=a.current,l=s&&bT(s.inputs,r)?s.snapshot:void 0,
+i,i)},BM=(e,t,r,n)=>{let a=(0,Wi.useRef)(void 0),i=()=>{let o=e.getState(),s=a.current,l=s&&bT(s.inputs,r)?s.snapshot:void 0,
 c=lR(l,o,t,n);return c!==l&&(s&&wT(s.snapshot.result,c.result)&&(c.result=s.snapshot.result),a.current={inputs:r,snapshot:c}),
-c.result};return(0,Wi.useSyncExternalStore)(e.subscribe,i,i)},[b3,w3]=Li("AppData",{ctx:{}}),T3={createAppInstance:Iu(),
-toOutputData:i0};var FM=(e,t)=>{switch(t){case"@root":return ST(e);case"@parent":return e.parentAppContext;case"@self":return e}return TT(
+c.result};return(0,Wi.useSyncExternalStore)(e.subscribe,i,i)},[T3,k3]=Li("AppData",{ctx:{}}),S3={createAppInstance:Iu(),
+toOutputData:i0};var HM=(e,t)=>{switch(t){case"@root":return ST(e);case"@parent":return e.parentAppContext;case"@self":return e}return TT(
 e,t)},TT=(e,t)=>e.name===t?e:e.parentAppContext?TT(e.parentAppContext,t):null,kT=(e,t)=>t===void 0||e.namespace===t?e:e.
-parent?kT(e.parent,t):null,Jf=(e="@self")=>{let t=DM(),r=FM(t,e);if(!r)throw new Error(`App context not found for search\
- param ${e}`);return r},BM=e=>{let{namespace:t,pointerKey:r}=vT(e),{name:n}=Jf(t),a=jM();if(r)return{namespace:n,pointerKey:r};
-let i=kT(a,n);if(!i)throw new Error(`Pointer context not found for namespace ${n}`);return i},HM=(e,t)=>{let{store:r}=Jf(
-t);return LM(r,e,[e])};var WM=(e,t)=>HM(e,t),qi=e=>t=>WM(e,t),qM=e=>BM(e).pointerKey,VM=(e,t)=>{let r=qM(t),{store:n}=Jf(vT(t).namespace);return UM(
-n,a=>e(a,r),[e,r],r)},re=e=>t=>VM(e,t),k3=re(q),S3=re(fw),E3=re(Bi),x3=re(XP),_3=re(tM);var A3=re(rM);var $3=re(x(Ba,Ke));var R3=qi(ff),O3=qi(hf),I3=qi(kw),C3=qi(Vf),N3=qi(GP),P3=qi(lC);var M3=re(Wf);var D3=re(KP),j3=re(YP);var L3=re(YC);var U3=re(pP),F3=re(iT),B3=re(Kc),H3=re(aT),W3=re(lP),q3=re(dP),V3=re(cP),z3=re(uP),Y3=re(Yc),K3=re(KC),G3=re(vP);var ST=e=>{let{parentAppContext:t}=e;return t?ST(t):e};var J3=re(wP),Z3=re(TP),X3=re(kP),Q3=re(SP),eB=re(EP),tB=re(xP),rB=re(_P),nB=re(AP),aB=re($P),iB=re(RP),oB=re(OP),sB=re(
-IP),lB=re(CP),cB=re(NP),uB=re(PP),dB=re(MP),pB=re(DP),fB=re(jP),hB=re(LP),mB=re(UP),gB=re(FP),yB=re(BP),vB=re(HP),bB=re(
-WP),wB=re(qP),TB=re(VP),kB=re(zP);var[SB,EB]=Li("form");var Qf=e=>e,KM=V(Qf,e=>Wt(e,t=>t.name)),GM=V(Qf,e=>e.reduce((t,r)=>(t[r.name]={allowedChildTypes:[],icon:r.icon||"extens\
-ion",color:r.color||"#9E9E9E",category:"plugins"},t),{})),JM=V(Qf,e=>e.map(t=>t.name)),ZM=V(KM,st,(e,t)=>e[t]),XM=[Rs,Os,
-Is,Pi,Cs,Ns,Ni,la,ca],QM=e=>{let t=[...XM,oa,"textContent","subsection",Ac,...JM(e)],r=GM(e),n=["appNode:folder",vs,la,ca];
+parent?kT(e.parent,t):null,Jf=(e="@self")=>{let t=LM(),r=HM(t,e);if(!r)throw new Error(`App context not found for search\
+ param ${e}`);return r},WM=e=>{let{namespace:t,pointerKey:r}=vT(e),{name:n}=Jf(t),a=UM();if(r)return{namespace:n,pointerKey:r};
+let i=kT(a,n);if(!i)throw new Error(`Pointer context not found for namespace ${n}`);return i},qM=(e,t)=>{let{store:r}=Jf(
+t);return FM(r,e,[e])};var VM=(e,t)=>qM(e,t),qi=e=>t=>VM(e,t),zM=e=>WM(e).pointerKey,YM=(e,t)=>{let r=zM(t),{store:n}=Jf(vT(t).namespace);return BM(
+n,a=>e(a,r),[e,r],r)},re=e=>t=>YM(e,t),E3=re(q),x3=re(fw),_3=re(Bi),A3=re(eM),$3=re(nM);var R3=re(aM);var O3=re(x(Ba,Ke));var I3=qi(ff),C3=qi(hf),N3=qi(kw),P3=qi(Vf),M3=qi(ZP),D3=qi(lC);var j3=re(Wf);var L3=re(JP),U3=re(GP);var F3=re(YC);var B3=re(hP),H3=re(iT),W3=re(Kc),q3=re(aT),V3=re(uP),z3=re(fP),Y3=re(dP),K3=re(pP),G3=re(Yc),J3=re(KC),Z3=re(wP);var ST=e=>{let{parentAppContext:t}=e;return t?ST(t):e};var X3=re(kP),Q3=re(SP),eB=re(EP),tB=re(xP),rB=re(_P),nB=re(AP),aB=re($P),iB=re(RP),oB=re(OP),sB=re(IP),lB=re(CP),cB=re(
+NP),uB=re(PP),dB=re(MP),pB=re(DP),fB=re(jP),hB=re(LP),mB=re(UP),gB=re(FP),yB=re(BP),vB=re(HP),bB=re(WP),wB=re(qP),TB=re(
+VP),kB=re(zP),SB=re(YP),EB=re(KP);var[xB,_B]=Li("form");var Qf=e=>e,JM=V(Qf,e=>Wt(e,t=>t.name)),ZM=V(Qf,e=>e.reduce((t,r)=>(t[r.name]={allowedChildTypes:[],icon:r.icon||"extens\
+ion",color:r.color||"#9E9E9E",category:"plugins"},t),{})),XM=V(Qf,e=>e.map(t=>t.name)),QM=V(JM,st,(e,t)=>e[t]),eD=[Rs,Os,
+Is,Pi,Cs,Ns,Ni,la,ca],tD=e=>{let t=[...eD,oa,"textContent","subsection",Ac,...XM(e)],r=ZM(e),n=["appNode:folder",vs,la,ca];
 return{app:{allowedChildTypes:n,icon:"dashboard",color:"#3468b2"},screen:{allowedChildTypes:["appNode:tabGroup","form","\
-flow",vr,...t],icon:"laptop_mac",color:"#6c46b9",category:"layout"},form:{allowedChildTypes:[...t],icon:"edit_square",color:"\
+flow",br,...t],icon:"laptop_mac",color:"#6c46b9",category:"layout"},form:{allowedChildTypes:[...t],icon:"edit_square",color:"\
 #ba6d36",category:"layout"},"appNode:folder":{allowedChildTypes:n,icon:"folder",color:"#b8853d",label:"Folder"},"appNode\
 :tabGroup":{allowedChildTypes:["appNode:tab"],icon:"tab_group",color:"#4650b9",category:"layout",label:"Tab Group"},"app\
-Node:tab":{allowedChildTypes:[...t,vr],icon:"tab",color:"#5e66ba",label:"Tab"},content:{allowedChildTypes:[],icon:"html",
+Node:tab":{allowedChildTypes:[...t,br],icon:"tab",color:"#5e66ba",label:"Tab"},content:{allowedChildTypes:[],icon:"html",
 color:"#a6593f",category:"content",label:"Html Content"},textContent:{allowedChildTypes:[],icon:"newsmode",color:"#a1456\
-3",category:"content"},subsection:{allowedChildTypes:["appNode:tabGroup","form","flow",vr,...t],icon:"mobile_layout",color:"\
+3",category:"content"},subsection:{allowedChildTypes:["appNode:tabGroup","form","flow",br,...t],icon:"mobile_layout",color:"\
 #3686a1",category:"layout",label:"Container"},tree:{allowedChildTypes:[...t],icon:"account_tree",color:"#00695c",category:"\
 layout"},flow:{allowedChildTypes:["flowStep:aiQuery","flowStep:aiChat","flowStep:fetchData","flowStep:imageGeneration","\
 flowStep:audioGeneration","flowStep:transcribe","flowStep:publishData","flowStep:script","repeat","appNode:tabGroup","fo\
@@ -3154,14 +3156,14 @@ icon:"attach_file",color:"#a18636",category:"input"},temporalInput:{allowedChild
 category:"input"},selectInput:{allowedChildTypes:[],icon:"arrow_drop_down_circle",color:"#ac4d39",category:"input"},variable:{
 allowedChildTypes:[],icon:"data_object",color:"#5c8599",category:"special"},function:{allowedChildTypes:[],icon:"functio\
 n",color:"#7b1fa2",category:"special"},const:{allowedChildTypes:[],icon:"pin",color:"#455a64",category:"special"},...r}},
-eD=e=>Vb({t:zb({rootType:"app",nodeTypes:e,iterationLabel:"@(value.label || value.name || 'New ' + (value.variant || val\
+rD=e=>Vb({t:zb({rootType:"app",nodeTypes:e,iterationLabel:"@(value.label || value.name || 'New ' + (value.variant || val\
 ue.type)) + (value.isRepeating ? '[...]' : '')",nounLabel:"@value.variant || value.type",label:"App Config"})}),Uv={anonOnly:"\
-public",hybrid:"public",userOnly:"private"},tD="data-degraded-node",rD=`<div ${tD}="true" role="alert" style="margin:8px\
+public",hybrid:"public",userOnly:"private"},nD="data-degraded-node",aD=`<div ${nD}="true" role="alert" style="margin:8px\
  0;padding:8px 12px;border:1px solid #e6b800;border-radius:6px;background:#fff8e1;color:#8a6d00;font-size:0.875rem;">\u26A0\uFE0F \
-This part of the page couldn't be displayed.</div>`,nD=e=>({type:oa,name:e,htmlTemplate:rD}),aD=Jc.intersection([Jc.partial(
-{value:Sc}),Un]),iD=mP(aD),oD=e=>typeof e=="string"&&e.length>0?`unnamed_${e.replace(/[^A-Za-z0-9_]/g,"_")}`:"unnamed",sD=(e,t,r={})=>{
+This part of the page couldn't be displayed.</div>`,iD=e=>({type:oa,name:e,htmlTemplate:aD}),oD=Jc.intersection([Jc.partial(
+{value:Sc}),Un]),sD=yP(oD),lD=e=>typeof e=="string"&&e.length>0?`unnamed_${e.replace(/[^A-Za-z0-9_]/g,"_")}`:"unnamed",cD=(e,t,r={})=>{
 let n=(h,v=!1)=>{var b;let{t:T=[],value:k}=h,S=T.length>0?T.map(A=>n(A)):void 0,$;try{$=a(k)}catch(A){if(!r.lenient)throw A;
-return nD((b=k.name)!=null?b:"unnamed")}let N={...$,...v||$.name?{}:{name:oD(k.id)},children:S};return N.submitObjectType&&
+return iD((b=k.name)!=null?b:"unnamed")}let N={...$,...v||$.name?{}:{name:lD(k.id)},children:S};return N.submitObjectType&&
 (N.children||(N.children=[]),N.children=[...N.children,...qb()]),N},a=h=>{let v=i(h),b=RA.decode(v);if(V_(b))return b.right;
 let T=z_(b.left),k=gp(b.left),S=b.left.some(N=>N.context.some(A=>A.key==="columnBreaks")),$='Check that your node has a \
 valid "type" property.';throw S&&($="columnBreaks format mismatch. System expects number[] (e.g., [2, 5, 7]) but you pro\
@@ -3169,15 +3171,15 @@ vided responsive objects. Convert to legacy format or update types."),new Error(
 \u{1F4CD} Location: ${k||"root"}
 \u{1F4A1} Fix: ${$}
 \u{1F4CB} Node: ${JSON.stringify(v,null,2).substring(0,500)}`)},i=h=>{let v=o(h),{name:b="",id:T,...k}=v;return{name:b,...k}},
-o=h=>{let{type:v,...b}=h,T=ZM(t,v);if(T){let{parameters:S={},description:$,icon:N,image:A,...L}=b;if(__.is(S))return{type:oa,
+o=h=>{let{type:v,...b}=h,T=QM(t,v);if(T){let{parameters:S={},description:$,icon:N,image:A,...L}=b;if(__.is(S))return{type:oa,
 htmlTemplate:`@${v}(${T.parameters.map(B=>S[B.name||""]||"undefined").join(",")})`,pluginName:v,...L}}let k=xb(v);if(k.variant!==
 void 0)return{type:k.type,variant:k.variant,...b};if(v==="image"||v==="textContent")return{type:oa,...b};if(!l$.is(v))throw new Error(
 `Invalid node type: ${v}`);if(v===_c)return{...h,isRepeating:!0};if(v===Ec){let{appLogo:S,...$}=h,N={type:v,...$},A=N.authMode;
-return A&&Uv[A]&&(N={...N,authMode:Uv[A]}),N}return h},s={def:eD(QM(t)),instance:e},l=iD(s,"t");if(P(l))return Pe(`Inval\
+return A&&Uv[A]&&(N={...N,authMode:Uv[A]}),N}return h},s={def:rD(tD(t)),instance:e},l=sD(s,"t");if(P(l))return Pe(`Inval\
 id design node: ${l.left}`);let c=l.right,{value:u={type:"app",name:""},...d}=c,f={value:{...u,name:""},...d};try{return R(
-n(f,!0))}catch(h){return Pe(S_(h))}},lD=e=>e!==void 0&&!(typeof e=="object"&&e!==null&&!Array.isArray(e)&&Object.keys(e).
+n(f,!0))}catch(h){return Pe(S_(h))}},uD=e=>e!==void 0&&!(typeof e=="object"&&e!==null&&!Array.isArray(e)&&Object.keys(e).
 length===0),ns=e=>{var t;if(!e||!e.data||e.data.length===0)return;let r=(t=e.data.find(o=>o.pointer==="value"))==null?void 0:
-t.value,n=lD(r),i={def:Vb({t:zb({rootType:"app",nodeTypes:{}})}),instance:e};if(n){let o=q(i,"t");return Dp(i,o)}else{let o=q(
+t.value,n=uD(r),i={def:Vb({t:zb({rootType:"app",nodeTypes:{}})}),instance:e};if(n){let o=q(i,"t");return Dp(i,o)}else{let o=q(
 i,"t"),s=Kc(i,o.key);if(s.length===0)return{type:"folder",name:""};let l=[];for(let c of s){let u=Dp(i,c);u&&l.push(u)}return{
 type:"folder",_children:l}}},xT=e=>({versionId:e.versionId,apiVersion:e.apiVersion,minClientVersion:e.minClientVersion,appConfig:ns(
 e.appConfig),users:ns(e.users),objectTypes:ns(e.objectTypes),objectInstances:ns(e.objectInstances),plugins:ns(e.plugins)}),
@@ -3185,38 +3187,38 @@ _T=(e,t,r,n)=>{let{_children:a,...i}=e;if(r.push({pointer:`${t}.value`,value:i})
 panded`,value:!0});let o=`${t}.t`;n.push({pointer:o,length:a.length}),a.forEach((s,l)=>{let c=`${o}[${l}]`;_T(s,c,r,n)})}},
 as=(e,t,r)=>{if(!e)return{};let n=[],a=[],{_children:i,...o}=e;o.type==="folder"&&Object.keys(o).length===1||n.push({pointer:"\
 value",value:o}),i&&i.length>0&&(n.push({pointer:"expanded",value:!0}),a.push({pointer:"t",length:i.length}),i.forEach((c,u)=>{
-_T(c,`t[${u}]`,n,a)}));let l={data:n,lengths:a};return t&&(l.cursor=t),r&&(l.navStack=r),l},cD=e=>({versionId:e.versionId,
+_T(c,`t[${u}]`,n,a)}));let l={data:n,lengths:a};return t&&(l.cursor=t),r&&(l.navStack=r),l},dD=e=>({versionId:e.versionId,
 apiVersion:e.apiVersion,minClientVersion:e.minClientVersion,appConfig:as(e.appConfig,e.appConfig?"t[0]":void 0),users:as(
 e.users,e.users?"t[0]":void 0),objectTypes:as(e.objectTypes,e.objectTypes?"t[0]":void 0),objectInstances:as(e.objectInstances,
-e.objectInstances?"t[0].t[0]":void 0),plugins:as(e.plugins,e.plugins?"t[0]":void 0)});var uD="\0ORGIGGLY_SANDBOXED_WIDGET\0",_B=kt.intersection([kt.type({kind:kt.literal("sandboxed-widget"),pluginName:kt.string,
+e.objectInstances?"t[0].t[0]":void 0),plugins:as(e.plugins,e.plugins?"t[0]":void 0)});var pD="\0ORGIGGLY_SANDBOXED_WIDGET\0",$B=kt.intersection([kt.type({kind:kt.literal("sandboxed-widget"),pluginName:kt.string,
 params:kt.UnknownRecord}),kt.partial({embedsThirdPartyMedia:kt.boolean,connections:kt.array(Hb),widgetOwner:kt.string,widgetVersion:kt.number,
-frameSize:Wb})]),dD=(e,t,{embedsThirdPartyMedia:r,connections:n,widgetOwner:a,widgetVersion:i,frameSize:o}={})=>{let s={
+frameSize:Wb})]),fD=(e,t,{embedsThirdPartyMedia:r,connections:n,widgetOwner:a,widgetVersion:i,frameSize:o}={})=>{let s={
 kind:"sandboxed-widget",pluginName:e,params:t,...r?{embedsThirdPartyMedia:!0}:{},...n?.length?{connections:n}:{},...a!==
-void 0?{widgetOwner:a}:{},...a!==void 0&&i!==void 0?{widgetVersion:i}:{},...o!==void 0?{frameSize:o}:{}};return uD+JSON.
-stringify(s)};var pD=({name:e,htmlTemplate:t,parameters:r,runtime:n,embedsThirdPartyMedia:a,connections:i,widgetOwner:o,widgetVersion:s,
-frameSize:l})=>(...c)=>{let u=r.reduce((d,f,h)=>(d[f.name||`param${h}`]=c[h],d),{});return n==="sandboxed"?dD(e,u,{embedsThirdPartyMedia:a,
-connections:i,widgetOwner:o,widgetVersion:s,frameSize:l}):String(PO(nf(t),u))},fD=e=>e.reduce((t,r)=>(t[r.name]=pD(r),t),
-{});var hD=te.intersection([te.type({name:te.string}),Sc]),mD=te.intersection([Sc,Un]),gD=te.union([te.literal("text"),te.literal(
-"number"),te.literal("boolean"),te.literal("temporal")]),AB=gD.types.map(e=>e.value);var yD=te.type({pointer:te.string,value:te.unknown}),vD=te.type({pointer:te.string,length:te.number}),is=te.partial({cursor:te.string,
-navStack:te.array(te.string),data:te.array(yD),lengths:te.array(vD)}),$B=te.intersection([te.type({versionId:te.string,appConfig:is,
+void 0?{widgetOwner:a}:{},...a!==void 0&&i!==void 0?{widgetVersion:i}:{},...o!==void 0?{frameSize:o}:{}};return pD+JSON.
+stringify(s)};var hD=({name:e,htmlTemplate:t,parameters:r,runtime:n,embedsThirdPartyMedia:a,connections:i,widgetOwner:o,widgetVersion:s,
+frameSize:l})=>(...c)=>{let u=r.reduce((d,f,h)=>(d[f.name||`param${h}`]=c[h],d),{});return n==="sandboxed"?fD(e,u,{embedsThirdPartyMedia:a,
+connections:i,widgetOwner:o,widgetVersion:s,frameSize:l}):String(PO(nf(t),u))},mD=e=>e.reduce((t,r)=>(t[r.name]=hD(r),t),
+{});var gD=te.intersection([te.type({name:te.string}),Sc]),yD=te.intersection([Sc,Un]),vD=te.union([te.literal("text"),te.literal(
+"number"),te.literal("boolean"),te.literal("temporal")]),RB=vD.types.map(e=>e.value);var bD=te.type({pointer:te.string,value:te.unknown}),wD=te.type({pointer:te.string,length:te.number}),is=te.partial({cursor:te.string,
+navStack:te.array(te.string),data:te.array(bD),lengths:te.array(wD)}),OB=te.intersection([te.type({versionId:te.string,appConfig:is,
 users:is,objectTypes:is,objectInstances:is,plugins:is}),te.partial({apiVersion:te.string,minClientVersion:te.number})]),
-bD=te.intersection([te.type({id:te.string,pointer:te.string,type:te.union([te.literal("user"),te.literal("group")])}),te.partial(
-{name:te.string,email:te.string,isAdmin:te.boolean,usernames:te.string})]);var wD=e=>e,AT=V(wD,e=>e.fields.filter(t=>b$.is(t))),$T=V(AT,e=>Wt(e,t=>t.name)),IB=V($T,st,(e,t)=>e[t]),TD=e=>{let t=e.
+TD=te.intersection([te.type({id:te.string,pointer:te.string,type:te.union([te.literal("user"),te.literal("group")])}),te.partial(
+{name:te.string,email:te.string,isAdmin:te.boolean,usernames:te.string})]);var kD=e=>e,AT=V(kD,e=>e.fields.filter(t=>b$.is(t))),$T=V(AT,e=>Wt(e,t=>t.name)),NB=V($T,st,(e,t)=>e[t]),SD=e=>{let t=e.
 map(RT).filter(ro);return ya(["name",...t]).map(n=>`value.${n}`).join(" || ")},RT=e=>{let t=$T(e),r=t.name||t.Name;if(r)
-return r.name;let n=AT(e)[0];return n&&(n.type==="text"||n.type==="number")?n.name:"id"};var OT=["type","_scope","_groupKey"],CB=new Set(OT);var kD=e=>ro(e.type)&&ro(e.id),SD=e=>e,IT=V(SD,e=>e.types),NB=V(IT,TD),ED=V(IT,e=>Wt(e,t=>t.name)),xD=V(ED,st,(e,t)=>e[t]),
-PB=V(xD,e=>e&&RT(e));var CT=e=>e,_D=V(CT,e=>e.nodes),AD=V(CT,e=>e.plugins),DB=V(_D,AD,(e,t)=>ya([...e.map(r=>r.name),...t.map(r=>r.name)]));var $D=(e,t)=>({metaModel:e,repo:{objects:t}}),RD=e=>e,zs=e=>V(RD,t=>{let{data:r=[]}=t??{};return r.map(n=>_u(n.value)?{
-...n.value,pointer:n.pointer}:n.value).filter(e.is)}),OD=zs(_A),ID=zs(mD),CD=zs(v$),UB=zs(hD),eh=zs(bD),NT=e=>e,PT=(e,{lenient:t}={})=>{
-let r=e.versionId,n=e.apiVersion,a=CD(e.plugins),i=ID(e.objectInstances).filter(kD),o=sD(e.appConfig,a,{lenient:t});return P(
-o)?o:R({appConfig:o.right,users:e.users,objectTypes:OD(e.objectTypes),objectInstances:i,plugins:a,versionId:r,apiVersion:n})},
-ND=V(NT,e=>PT(e)),FB=V(NT,e=>PT(e,{lenient:!0})),MT=e=>e,PD=V(MT,e=>({types:e.objectTypes})),BB=V(MT,PD,(e,t)=>$D(t,e.objectInstances)),
+return r.name;let n=AT(e)[0];return n&&(n.type==="text"||n.type==="number")?n.name:"id"};var OT=["type","_scope","_groupKey"],PB=new Set(OT);var ED=e=>ro(e.type)&&ro(e.id),xD=e=>e,IT=V(xD,e=>e.types),MB=V(IT,SD),_D=V(IT,e=>Wt(e,t=>t.name)),AD=V(_D,st,(e,t)=>e[t]),
+DB=V(AD,e=>e&&RT(e));var CT=e=>e,$D=V(CT,e=>e.nodes),RD=V(CT,e=>e.plugins),LB=V($D,RD,(e,t)=>ya([...e.map(r=>r.name),...t.map(r=>r.name)]));var OD=(e,t)=>({metaModel:e,repo:{objects:t}}),ID=e=>e,zs=e=>V(ID,t=>{let{data:r=[]}=t??{};return r.map(n=>_u(n.value)?{
+...n.value,pointer:n.pointer}:n.value).filter(e.is)}),CD=zs(_A),ND=zs(yD),PD=zs(v$),BB=zs(gD),eh=zs(TD),NT=e=>e,PT=(e,{lenient:t}={})=>{
+let r=e.versionId,n=e.apiVersion,a=PD(e.plugins),i=ND(e.objectInstances).filter(ED),o=cD(e.appConfig,a,{lenient:t});return P(
+o)?o:R({appConfig:o.right,users:e.users,objectTypes:CD(e.objectTypes),objectInstances:i,plugins:a,versionId:r,apiVersion:n})},
+MD=V(NT,e=>PT(e)),HB=V(NT,e=>PT(e,{lenient:!0})),MT=e=>e,DD=V(MT,e=>({types:e.objectTypes})),WB=V(MT,DD,(e,t)=>OD(t,e.objectInstances)),
 Zc=e=>e,DT=e=>{let[t]=Oc(e);return t},th=e=>e.replace(/\.?value$/,""),jT=V(eh,e=>Wt(e,t=>th(t.pointer)));var rh=V(Zc,jT,st,(e,t,r)=>{let n=t[r];if(!n)return;let{id:a,name:i=a,type:o,isAdmin:s}=n;if(o!=="group")return;let l=r?
-rh(e,DT(r)):void 0;return{id:a,name:i,parent:l,isAdmin:s}}),MD=V(Zc,jT,st,(e,t,r)=>{let n=t[r];if(!n)return;let{id:a,name:i=a,
+rh(e,DT(r)):void 0;return{id:a,name:i,parent:l,isAdmin:s}}),jD=V(Zc,jT,st,(e,t,r)=>{let n=t[r];if(!n)return;let{id:a,name:i=a,
 email:o,type:s,isAdmin:l}=n;if(s!=="user"||!o)return;let c=rh(e,DT(r));return{id:a,name:i,email:o,parent:c,isAdmin:l}}),
-LT=V(eh,e=>Sn(e,t=>t.type)),UT=V(Zc,LT,(e,t)=>(t.user||[]).flatMap(({pointer:a})=>{let i=MD(e,th(a));return i?[i]:[]})),
-HB=V(Zc,LT,(e,t)=>t.group.flatMap(({pointer:n})=>{let a=rh(e,th(n));return a?[a]:[]})),DD=V(UT,e=>Wt(e,t=>t.email)),jD=V(
-UT,e=>Wt(e,t=>t.name)),WB=V(jD,st,(e,t)=>e[t]),qB=V(DD,st,(e,t)=>e[t]),Fv=e=>(e??"").split(/[\s,]+/).map(t=>t.trim().toLowerCase()).
-filter(t=>t&&t!=="anon"),VB=V(eh,st,(e,t)=>{var r;let n=t.trim().toLowerCase();if(!n||n==="anon")return;let a=e.find(i=>i.
-type==="user"&&Fv(i.usernames).includes(n));if(a)return{id:a.id,name:(r=a.name)!=null?r:a.id,usernames:Fv(a.usernames)}});var dp="__orgigglyRuleModule";var zB=29*24*60*60*1e3;var Bv="the module threw something that can't be read",YB=`"use strict";
+LT=V(eh,e=>Sn(e,t=>t.type)),UT=V(Zc,LT,(e,t)=>(t.user||[]).flatMap(({pointer:a})=>{let i=jD(e,th(a));return i?[i]:[]})),
+qB=V(Zc,LT,(e,t)=>t.group.flatMap(({pointer:n})=>{let a=rh(e,th(n));return a?[a]:[]})),LD=V(UT,e=>Wt(e,t=>t.email)),UD=V(
+UT,e=>Wt(e,t=>t.name)),VB=V(UD,st,(e,t)=>e[t]),zB=V(LD,st,(e,t)=>e[t]),Fv=e=>(e??"").split(/[\s,]+/).map(t=>t.trim().toLowerCase()).
+filter(t=>t&&t!=="anon"),YB=V(eh,st,(e,t)=>{var r;let n=t.trim().toLowerCase();if(!n||n==="anon")return;let a=e.find(i=>i.
+type==="user"&&Fv(i.usernames).includes(n));if(a)return{id:a.id,name:(r=a.name)!=null?r:a.id,usernames:Fv(a.usernames)}});var dp="__orgigglyRuleModule";var KB=29*24*60*60*1e3;var Bv="the module threw something that can't be read",GB=`"use strict";
 (() => {
   const g = globalThis;
   const stringify = JSON.stringify;
@@ -3533,27 +3535,27 @@ it as a record, then writes the server-stamped `id`/`createdAt`/`createdBy` back
 ess snackbar. Returns the published record. Throws when there is no submit context or the publish fails \u2014 so a failing `\
 submit()` aborts the action's `navigate` step.",availableIn:["content:action"],examples:["submit()"],status:"legacy",use:"\
 a declared action or a flow `script` step that calls `publishData({type, data: {...}})` with the inputs named explicitly"}],
-LD=Ys.filter(e=>e.async).map(e=>e.name),KB=Ys.filter(e=>!e.async).map(e=>e.name),UD=e=>FT.some(t=>t===e),FD=e=>UD(e)?Ys.
-filter(t=>t.availableIn.includes(e)).map(t=>t.name):[],BD=Object.fromEntries(Ys.map(e=>[e.name,async()=>{throw new Error(
-`${e.name} isn't available in a test pack: stub it in hosts.asyncHosts`)}])),HD=e=>{if(!P(e))return e;let t=e.left;return{
+FD=Ys.filter(e=>e.async).map(e=>e.name),JB=Ys.filter(e=>!e.async).map(e=>e.name),BD=e=>FT.some(t=>t===e),HD=e=>BD(e)?Ys.
+filter(t=>t.availableIn.includes(e)).map(t=>t.name):[],WD=Object.fromEntries(Ys.map(e=>[e.name,async()=>{throw new Error(
+`${e.name} isn't available in a test pack: stub it in hosts.asyncHosts`)}])),qD=e=>{if(!P(e))return e;let t=e.left;return{
 left:"failingExpression"in t?{message:t.message,expression:a$(t.failingExpression)}:{message:t.message,expression:t.source}}},
-WD=e=>{if(!("$now"in e))return e;let{$now:t,...r}=e;if("now"in r&&r.now!==t)throw new Error(`orgPack: context sets both \
-$now (${String(t)}) and now (${String(r.now)}) \u2014 pass one.`);return{...r,now:t}},qD=(e,t={})=>{var r,n,a,i;let o=ND(
-cD(e));if(P(o))throw new Error(`org config failed to decode: ${String(o.left)}`);let s=o.right.appConfig,l=new Set(["sto\
+VD=e=>{if(!("$now"in e))return e;let{$now:t,...r}=e;if("now"in r&&r.now!==t)throw new Error(`orgPack: context sets both \
+$now (${String(t)}) and now (${String(r.now)}) \u2014 pass one.`);return{...r,now:t}},zD=(e,t={})=>{var r,n,a,i;let o=MD(
+dD(e));if(P(o))throw new Error(`org config failed to decode: ${String(o.left)}`);let s=o.right.appConfig,l=new Set(["sto\
 rage","realtime","callable"].flatMap(A=>W$(s,A).map(L=>L.typeName))),c=[...new Set(((r=t.records)!=null?r:[]).map(A=>A.type).
 filter(A=>!l.has(A)))];if(c.length)throw new Error(`orgPack: record type(s) ${c.join(", ")} are not declared as a dataso\
 urce by any node in this config \u2014 the live app would never load them. Declare a data node (e.g. a subsection with data: \
 {dataType, source: "storage"}) or remove the fixture records.`);let u=(n=t.records)!=null?n:[],d=u.filter(A=>A.isDeleted!==
 !0),f=sI(o.right.objectTypes),h=u.filter(A=>A.isDeleted===!0&&f.has(A.type)),v={objects:[...o.right.objectInstances,...d],
-...h.length?{deleted:h}:{}},b=WD(t.plugins?{...fD(o.right.plugins),...t.context}:(a=t.context)!=null?a:{}),T=PM(s,b,v);MM(
+...h.length?{deleted:h}:{}},b=VD(t.plugins?{...mD(o.right.plugins),...t.context}:(a=t.context)!=null?a:{}),T=DM(s,b,v);jM(
 T,(i=t.init)!=null?i:{});let k=()=>T.getState(),S=[],$=A=>{let L=Wa(k(),A);return Ee(L)&&L.right===!0},N=A=>{let L=q(k(),
-A);for(;L;){if($(L.key))return!1;L=Xr(k(),L.key)}return!0};return{...T,evalAt:(A,L="")=>Ke(br(k(),A.startsWith("@")?A:`@${A}`,
-L)),value:A=>Ke(cr(k(),A)),lengthOf:A=>Ke(Ba(k(),A)),setValue:(A,L)=>{T.api.updateValue(A,L)},clearValue:A=>{T.api.clearSubtree(
+A);for(;L;){if($(L.key))return!1;L=Xr(k(),L.key)}return!0};return{...T,evalAt:(A,L="")=>Ke(wr(k(),A.startsWith("@")?A:`@${A}`,
+L)),value:A=>Ke(ur(k(),A)),lengthOf:A=>Ke(Ba(k(),A)),setValue:(A,L)=>{T.api.updateValue(A,L)},clearValue:A=>{T.api.clearSubtree(
 A)},setCursor:(A,L)=>{T.api.setCursor(A,L)},isVisible:N,visibleChildren:A=>N(A)?Bi(k(),A).map(L=>L.key):[],runningSlot:A=>{
-let L=ss(k(),"",A);if(L===void 0)throw new Error(`runningSlot: no node named "${A}" in this org`);return oM(k(),L)},showsAnswerProgress:A=>{
-let L=ss(k(),"",A);if(L===void 0)throw new Error(`showsAnswerProgress: no node named "${A}"`);return cM(k(),L)},childKeys:A=>xt(
+let L=ss(k(),"",A);if(L===void 0)throw new Error(`runningSlot: no node named "${A}" in this org`);return lM(k(),L)},showsAnswerProgress:A=>{
+let L=ss(k(),"",A);if(L===void 0)throw new Error(`showsAnswerProgress: no node named "${A}"`);return dM(k(),L)},childKeys:A=>xt(
 k(),A).map(L=>L.key),renderHtml:A=>{let L=q(k(),A).node.htmlTemplate;if(typeof L!="string")throw new Error(`no htmlTempl\
-ate at pointer "${A}"`);let B=nf(L);if(!B.startsWith("@"))return B;let G=Ke(br(k(),B,A));if(G!==void 0&&typeof G!="strin\
+ate at pointer "${A}"`);let B=nf(L);if(!B.startsWith("@"))return B;let G=Ke(wr(k(),B,A));if(G!==void 0&&typeof G!="strin\
 g")throw new Error(`htmlTemplate at "${A}" evaluated to a non-string (${JSON.stringify(G)}); the renderer rejects it. Wr\
 ap a html\`\u2026\` result in a template: @\`\${html\`\u2026\`}\``);return String(G)},widgetCommands:S,nodeAt:A=>q(k(),A).
 node,runScriptAt:(A,L,B,G)=>{let H=B??q(k(),A).node.script;if(typeof H!="string"||H.length===0)throw new Error(`no scrip\
@@ -3562,9 +3564,9 @@ A,String(tt));if(Bt===void 0)throw new Error(`clearValues: no node named "${Stri
 forEach(tt=>T.api.clearSubtree(tt))},ae=async(Te,Je,Ze)=>{let tt=ss(k(),A,String(Te));if(tt===void 0)throw new Error(`se\
 ndToWidget: no node named "${String(Te)}" is in scope here`);if(!q(k(),tt).node.pluginName)throw new Error(`sendToWidget\
 : "${String(Te)}" is not a widget node`);S.push({widget:String(Te),key:tt,command:String(Je),...Ze===void 0?{}:{args:Ze}})},
-X=async Te=>{T.api.updateValue(q(k(),A).key,Te)},Oe=async Te=>{T.api.bulkAction(UR(k(),A,Te))};return WI(k(),A,H,{...L,asyncHosts:{
-...BD,clearValues:he,sendToWidget:ae,setValue:X,setValues:Oe,...L.asyncHosts}},G).then(HD)}}},VD=["id",...OT],Hv=e=>Object.
-fromEntries(Object.entries(e).filter(([t])=>!VD.includes(t))),Wv=e=>typeof e=="object"&&e!==null&&!Array.isArray(e),zD=(e=[])=>{
+X=async Te=>{T.api.updateValue(q(k(),A).key,Te)},Ie=async Te=>{T.api.bulkAction(UR(k(),A,Te))};return WI(k(),A,H,{...L,asyncHosts:{
+...WD,clearValues:he,sendToWidget:ae,setValue:X,setValues:Ie,...L.asyncHosts}},G).then(qD)}}},YD=["id",...OT],Hv=e=>Object.
+fromEntries(Object.entries(e).filter(([t])=>!YD.includes(t))),Wv=e=>typeof e=="object"&&e!==null&&!Array.isArray(e),KD=(e=[])=>{
 let t=new Map(e.map(({id:o,type:s,...l})=>[`${s}/${o}`,l])),r=[],n=(o,s)=>{let l=String(s);if(typeof s!="string"||l.split(
 "/").some(c=>c.length===0))throw new Error(`${o}: path "${l}" has an empty segment`);return l};return{writes:r,record:o=>t.
 get(o),asyncHosts:{setRealtime:async(o,s)=>{if(n("setRealtime",o),!Wv(s))throw new Error("setRealtime: `value` must be a\
@@ -3573,57 +3575,57 @@ var l;if(n("updateRealtime",o),!Wv(s))throw new Error("updateRealtime: `patch` m
 if(c.length===0)throw new Error("updateRealtime: `patch` must have at least one field");if(c.some(f=>f.includes("/")))throw new Error(
 "updateRealtime: patch top-level fields only");let u=Hv(s);r.push({kind:"update",path:String(o),value:u});let d={...(l=t.
 get(String(o)))!=null?l:{}};return Object.entries(u).forEach(([f,h])=>{h===null?delete d[f]:d[f]=h}),t.set(String(o),d),
-u}}}};var YD=(e,t,r)=>{if(t.size===0)return`No ${r}s declared. Add a declaration to satisfy the reference.`;let n=[...t].map(o=>({
+u}}}};var GD=(e,t,r)=>{if(t.size===0)return`No ${r}s declared. Add a declaration to satisfy the reference.`;let n=[...t].map(o=>({
 p:o,d:I0(e,o)})).sort((o,s)=>o.d-s.d),a=n[0];if(a&&a.d<=3)return`Closest ${r}: \`${a.p}\`. Either rename the reference or\
  add \`${e}\` to the org config.`;let i=n.slice(0,5).map(o=>o.p).join(", ");return`Available ${r}s: ${i}. Either rename \
-the reference or add \`${e}\`.`};var KD=["objectType","objectInstance","field","plugin","record","user"],GB=new Set([...DA,...jA,...Object.keys(Qp),...KD,
-...Object.keys(Eb)]);var GD=e=>e.includes(PA)||e.includes("$")||e.includes("@")||e.includes("{"),JD=e=>{var t;let n=(e.startsWith("/")?e.slice(
+the reference or add \`${e}\`.`};var JD=["objectType","objectInstance","field","plugin","record","user"],ZB=new Set([...DA,...jA,...Object.keys(Qp),...JD,
+...Object.keys(Eb)]);var ZD=e=>e.includes(PA)||e.includes("$")||e.includes("@")||e.includes("{"),XD=e=>{var t;let n=(e.startsWith("/")?e.slice(
 1):e).split(".");return((t=n[n.length-1])!=null?t:"").replace(/\[\d+\]$/g,"")};var ia=e=>typeof e=="object"&&e!==null&&typeof e.type=="string",BT=new Set(["navigate","replaceScreen","pushCursor","set\
-Cursor"]),ZD=new Set(["replaceScreen","setCursor"]);var nh=e=>Array.isArray(e.arguments)?e.arguments:[],XD=e=>{if(!ia(e))return;let t=e.value;if(typeof t=="string")return t;
+Cursor"]),QD=new Set(["replaceScreen","setCursor"]);var nh=e=>Array.isArray(e.arguments)?e.arguments:[],ej=e=>{if(!ia(e))return;let t=e.value;if(typeof t=="string")return t;
 if(typeof t=="object"&&t!==null){let r=t.cooked;if(typeof r=="string")return r}},ah=e=>{if(ia(e)){if(e.type==="Literal"&&
 typeof e.value=="string")return e.value;if(e.type==="TemplateLiteral"&&Array.isArray(e.expressions)&&e.expressions.length===
-0&&Array.isArray(e.quasis))return XD(e.quasis[0])}},QD=e=>(t,r)=>{var n;let a=[],[i,o]=nh(t);if(i===void 0)return a.push(
+0&&Array.isArray(e.quasis))return ej(e.quasis[0])}},tj=e=>(t,r)=>{var n;let a=[],[i,o]=nh(t);if(i===void 0)return a.push(
 {path:r.path,kind:"host-arg-missing",message:`\`${e}()\` needs a target \u2014 the screen (or named node) to move to.`,fixHint:`\
 Write \`${e}('screenName')\`; a Back button is \`back()\`.`,severity:"error"}),a;ia(o)&&o.type==="Literal"&&a.push({path:r.
 path,kind:"host-arg-type",message:`\`${e}\`'s second argument must be an object of nav args, not a literal.`,fixHint:`e.\
 g. \`${e}('detail', {id: $params.id})\`.`,severity:"error"});let s=ah(i);if(s!==void 0&&s.length===0)return a.push({path:r.
 path,kind:"host-arg-missing",message:`\`${e}()\` needs a target \u2014 the screen (or named node) to move to.`,fixHint:`\
-Write \`${e}('screenName')\`; a Back button is \`back()\`.`,severity:"error"}),a;if(s===void 0||r.navTargets===void 0||GD(
-s))return a;let l=JD(s);return l.length===0?a:r.navTargets.has(l)?(ZD.has(e)&&((n=r.flowBearing)==null?void 0:n.has(l))===
+Write \`${e}('screenName')\`; a Back button is \`back()\`.`,severity:"error"}),a;if(s===void 0||r.navTargets===void 0||ZD(
+s))return a;let l=XD(s);return l.length===0?a:r.navTargets.has(l)?(QD.has(e)&&((n=r.flowBearing)==null?void 0:n.has(l))===
 !0&&a.push({path:r.path,kind:"action-replace-into-flow",message:`\`${e}("${s}")\` replaces into a screen that contains a \
 flow \u2014 replace skips the flow-state reset, so re-entering shows the previous run's completed step instead of a fresh flo\
 w.`,fixHint:`Use \`navigate("${s}")\` (push resets flow state under the target and gives Back a nav-stack entry).`,severity:"\
 warning"}),a):(a.push({path:r.path,kind:"missing-screen",message:`\`${e}("${s}")\` does not match any named node in appCo\
-nfig \u2014 the call will fail at runtime.`,fixHint:YD(l,r.navTargets,"navigation target"),severity:"error"}),a)},ej=(e,t)=>nh(
+nfig \u2014 the call will fail at runtime.`,fixHint:GD(l,r.navTargets,"navigation target"),severity:"error"}),a)},rj=(e,t)=>nh(
 e).length===0?[]:[{path:t.path,kind:"host-arg-type",message:"`back()` takes no arguments \u2014 it always goes back one nav-s\
 tack entry.",fixHint:"Use `back()`; to go to a specific screen use `navigate('screen')`.",severity:"warning"}],pp=(e,t)=>{
 if(!ia(e)||e.type!=="ObjectExpression")return;let r=Array.isArray(e.properties)?e.properties:[];for(let n of r){if(!ia(n)||
 n.type!=="Property"||n.computed===!0)continue;let a=n.key;if((ia(a)?a.type==="Identifier"&&typeof a.name=="string"?a.name:
-ah(a):void 0)===t)return n.value}},tj=e=>ia(e)?e.type==="ObjectExpression"?[e]:e.type==="ArrayExpression"&&Array.isArray(
+ah(a):void 0)===t)return n.value}},nj=e=>ia(e)?e.type==="ObjectExpression"?[e]:e.type==="ArrayExpression"&&Array.isArray(
 e.elements)?e.elements.filter(t=>ia(t)&&t.type==="ObjectExpression"):[]:[],qv=(e,t)=>(r,n)=>{var a;let i=n.objectTypeFieldTypes,
 [o]=nh(r),s=ah(pp(o,"type"));if(i===void 0||s===void 0)return[];let l=i.get(s);if(l===void 0)return[];let c=(a=[...l].find(
-([,u])=>u.kind==="builtin"&&u.name==="parentRef"))==null?void 0:a[0];return c===void 0?[]:tj(pp(o,t)).filter(u=>pp(u,"_p\
+([,u])=>u.kind==="builtin"&&u.name==="parentRef"))==null?void 0:a[0];return c===void 0?[]:nj(pp(o,t)).filter(u=>pp(u,"_p\
 arent")!==void 0).map(()=>({path:n.path,kind:"tree-mixed-parent-spellings",message:`${e} writes \`_parent\` on a \`${s}\`\
 , but \`${s}\` declares the \`parentRef\` field \`${c}\`, so the tree reads only \`${c}\` and ignores \`_parent\`.`,fixHint:`\
 Write the parent's id to \`${c}\` instead (\`${c}: <parent id>\`), or remove the \`parentRef\` field from \`${s}\` to use\
- the implicit \`_parent\` link everywhere.`,severity:"error"}))},JB=new Map([...[...BT].map(e=>[e,QD(e)]),["back",ej],["\
-publishData",qv("publishData","data")],["updateData",qv("updateData","patch")]]),ZB=new RegExp(`\\b(?:${[...BT].join("|")}\
-)\\(`);var HT=1024*1024,rj=1024*HT;var XB={free:250*HT,paid:5*rj};var nj=WT.keyof({Person:null});var aj=M.intersection([M.type({name:M.string}),M.partial({type:M.string})]),qT=M.intersection([M.type({name:M.string,fields:M.array(
-aj)}),M.partial({description:M.string,wellKnown:nj})]),ij=M.keyof({appFeature:null,none:null}),oj=M.keyof({host:null,global:null,
-user:null,group:null}),sj=M.partial({types:M.array(qT),scope:oj,nav:ij,plugins:M.array(M.string)}),lj=M.intersection([M.type(
-{screen:M.string,title:M.string}),M.partial({pic:M.string})]),cj=M.intersection([M.type({name:M.string,shape:M.union([M.string,
-M.record(M.string,M.string)])}),M.partial({description:M.string})]),uj=M.intersection([M.type({types:M.array(M.string),screens:M.array(
-M.string)}),M.partial({functions:M.array(M.string),plugins:M.array(M.string),nav:M.array(lj),notifications:M.array(M.string),
-slots:M.array(cj)})]),dj=M.partial({entities:M.array(M.string),seedSlots:M.array(M.string),labels:M.array(M.string)});var pj=M.intersection([M.type({name:M.string,hostType:qT,slot:M.string,fn:M.string}),M.partial({description:M.string})]),
-fj=M.intersection([M.type({id:M.string,version:M.number,description:M.string,requires:sj,provides:uj}),M.partial({params:dj,
-seams:M.array(pj)})]),hj=M.partial({nav:M.array(M.unknown),navFolder:M.string,notifications:M.array(M.unknown)}),mj=M.partial(
+ the implicit \`_parent\` link everywhere.`,severity:"error"}))},XB=new Map([...[...BT].map(e=>[e,tj(e)]),["back",rj],["\
+publishData",qv("publishData","data")],["updateData",qv("updateData","patch")]]),QB=new RegExp(`\\b(?:${[...BT].join("|")}\
+)\\(`);var HT=1024*1024,aj=1024*HT;var e4={free:250*HT,paid:5*aj};var ij=WT.keyof({Person:null});var oj=M.intersection([M.type({name:M.string}),M.partial({type:M.string})]),qT=M.intersection([M.type({name:M.string,fields:M.array(
+oj)}),M.partial({description:M.string,wellKnown:ij})]),sj=M.keyof({appFeature:null,none:null}),lj=M.keyof({host:null,global:null,
+user:null,group:null}),cj=M.partial({types:M.array(qT),scope:lj,nav:sj,plugins:M.array(M.string)}),uj=M.intersection([M.type(
+{screen:M.string,title:M.string}),M.partial({pic:M.string})]),dj=M.intersection([M.type({name:M.string,shape:M.union([M.string,
+M.record(M.string,M.string)])}),M.partial({description:M.string})]),pj=M.intersection([M.type({types:M.array(M.string),screens:M.array(
+M.string)}),M.partial({functions:M.array(M.string),plugins:M.array(M.string),nav:M.array(uj),notifications:M.array(M.string),
+slots:M.array(dj)})]),fj=M.partial({entities:M.array(M.string),seedSlots:M.array(M.string),labels:M.array(M.string)});var hj=M.intersection([M.type({name:M.string,hostType:qT,slot:M.string,fn:M.string}),M.partial({description:M.string})]),
+mj=M.intersection([M.type({id:M.string,version:M.number,description:M.string,requires:cj,provides:pj}),M.partial({params:fj,
+seams:M.array(hj)})]),gj=M.partial({nav:M.array(M.unknown),navFolder:M.string,notifications:M.array(M.unknown)}),yj=M.partial(
 {appConfig:M.array(M.unknown),objectTypes:M.array(M.unknown),objectInstances:M.array(M.unknown),plugins:M.array(M.unknown),
-shell:hj}),QB=M.type({manifest:fj,body:mj});var e4=new Uint32Array([1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,
+shell:gj}),t4=M.type({manifest:mj,body:yj});var r4=new Uint32Array([1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,
 310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,
 1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,
 773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,
 3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,
-1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298]);var t4=[...w$];var gj={if:{min:3,max:3},and:{min:0,max:null},or:{min:0,max:null},length:{min:1,max:1},sum:{min:1,max:1},avg:{min:1,max:1},
+1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298]);var n4=[...w$];var vj={if:{min:3,max:3},and:{min:0,max:null},or:{min:0,max:null},length:{min:1,max:1},sum:{min:1,max:1},avg:{min:1,max:1},
 min:{min:0,max:null},max:{min:0,max:null},first:{min:1,max:1},last:{min:1,max:1},flatten:{min:1,max:1},clamp:{min:3,max:3},
 split:{min:1,max:2},join:{min:1,max:2},concat:{min:0,max:null},upper:{min:1,max:1},lower:{min:1,max:1},floor:{min:1,max:1},
 ceil:{min:1,max:1},round:{min:1,max:1},abs:{min:1,max:1},pow:{min:2,max:2},exp:{min:1,max:1},log:{min:1,max:2},sqrt:{min:1,
@@ -3635,7 +3637,7 @@ min:1,max:1},escapeHtml:{min:1,max:1},safeCssColor:{min:1,max:2},urlEncode:{min:
 min:1,max:2},progressRing:{min:1,max:2},sparkline:{min:1,max:2},now:{min:0,max:0},nextOccurrence:{min:3,max:4},byId:{min:2,
 max:2},forEach:{min:2,max:2},filter:{min:2,max:2},map:{min:2,max:2},reduce:{min:2,max:3},times:{min:2,max:2},every:{min:2,
 max:2},some:{min:2,max:2},find:{min:2,max:2},findIndex:{min:2,max:2},count:{min:1,max:2},groupBy:{min:2,max:2},sumBy:{min:2,
-max:2}};var r4=new Set(Ys.map(e=>e.name));var n4=new Map(FT.map(e=>[e,new Set(FD(e))])),a4=new Set(LD);var i4=new Map(Object.entries(gj));var yj=[{attribute:"data-action",label:"Declared action",html:'<button data-action="openTab" data-param-id="${id}">Open<\
+max:2}};var a4=new Set(Ys.map(e=>e.name));var i4=new Map(FT.map(e=>[e,new Set(HD(e))])),o4=new Set(FD);var s4=new Map(Object.entries(vj));var bj=[{attribute:"data-action",label:"Declared action",html:'<button data-action="openTab" data-param-id="${id}">Open<\
 /button>',purpose:"Invoke a named action declared in the node's `actions` field \u2014 a `script`; to move screens it calls `\
 navigate('screen')`, usually as the last line. `data-param-*` values are render-time interpolated literals, read into `$\
 params` with no click-time evaluation. If the action declares `confirm`, the click asks first and the script runs only o\
@@ -3665,7 +3667,7 @@ s on `rel=` too",status:"legacy"},{attribute:"rel",label:"Navigate from list ite
 From a repeating section \u2014 the destination inherits the current item's scope. Resolves *relative to the clicked row*, so\
  it can only reach a screen nested inside that same subsection",status:"legacy"},{attribute:"rel",label:"Seed a form tar\
 get",html:'<a rel="formScreen" param="expression">Edit</a>',purpose:"Writes the evaluated value at the destination point\
-er before navigating. **Forms only** \u2014 a flow reads `data-args`/`$args`, never `param`",status:"legacy"}],o4=yj.map(
+er before navigating. **Forms only** \u2014 a flow reads `data-args`/`$args`, never `param`",status:"legacy"}],l4=bj.map(
 e=>e.attribute).filter((e,t,r)=>r.indexOf(e)===t),Xc=[{id:"rel",tokens:["rel="],attributes:["rel"],fixHint:'Declare an a\
 ction whose script ends with navigate("screen") and reference it via data-action instead.',prompt:{order:1,line:'`rel="s\
 creen"` / `href="screen" data-args=\u2026` \u2192 an action whose script calls `navigate(\'screen\', {id: $params.id})`'}},
@@ -3684,11 +3686,11 @@ ead.",prompt:{order:4,line:'`data-speak=\u2026` \u2192 an action whose `script` 
 ion="stop"` \u2192 `stopSpeech()`'}},{id:"href-pop",tokens:['href="@pop"'],attributes:[],prompt:{order:6,line:'`href="@p\
 op"` \u2192 an action whose script is `back()`'}},{id:"href-submit",tokens:['href="@submit"'],attributes:[],prompt:{order:5,
 line:'`href="@submit"` \u2192 an action whose `script` calls `publishData({type, data: {\u2026}})`, naming each input'}}],
-vj=Object.fromEntries(Xc.map(e=>[e.id,e]));var s4=Xc.flatMap(e=>[...e.tokens]),l4=Xc.filter(e=>e.prompt!==void 0).sort((e,t)=>e.prompt.order-t.prompt.order).map(e=>e.
-prompt.line);var c4=vj.rel,u4=Xc.filter(e=>e.id!=="rel"&&e.attributes.length>0);var bj=["versionId","apiVersion","appConfig","objectTypes","objectInstances","plugins","users"],wj=["orgSummary","minCli\
-entVersion"],d4=[...bj,...wj];var p4=new Map(Object.entries(LA));var f4=new Map(Object.entries(UA)),h4=new Map(Object.entries(FA).map(([e,t])=>[e,Object.entries(t)])),Vv,m4=Object.entries(
-(Vv=BA.objectTypeField)!=null?Vv:{});var Tj=["archiveData","archiveId"],g4=["archiveType",...Tj];var y4=bc.Allow.OBJ|bc.Allow.ARR;var v4=[...Sb].filter(e=>e!=="variable");var kj="| `customize` | `feature`, `reason` | declares that you are changing an installed feature's own nodes. Without i\
-t, the closing gate refuses any change inside a `feature-\u2026` folder |",b4=`
+wj=Object.fromEntries(Xc.map(e=>[e.id,e]));var c4=Xc.flatMap(e=>[...e.tokens]),u4=Xc.filter(e=>e.prompt!==void 0).sort((e,t)=>e.prompt.order-t.prompt.order).map(e=>e.
+prompt.line);var d4=wj.rel,p4=Xc.filter(e=>e.id!=="rel"&&e.attributes.length>0);var Tj=["versionId","apiVersion","appConfig","objectTypes","objectInstances","plugins","users"],kj=["orgSummary","minCli\
+entVersion"],f4=[...Tj,...kj];var h4=new Map(Object.entries(LA));var m4=new Map(Object.entries(UA)),g4=new Map(Object.entries(FA).map(([e,t])=>[e,Object.entries(t)])),Vv,y4=Object.entries(
+(Vv=BA.objectTypeField)!=null?Vv:{});var Sj=["archiveData","archiveId"],v4=["archiveType",...Sj];var b4=bc.Allow.OBJ|bc.Allow.ARR;var w4=[...Sb].filter(e=>e!=="variable");var Ej="| `customize` | `feature`, `reason` | declares that you are changing an installed feature's own nodes. Without i\
+t, the closing gate refuses any change inside a `feature-\u2026` folder |",T4=`
 
 ## Installed features
 
@@ -3697,10 +3699,10 @@ inside one only when the request needs it, and declare the change first:
 
 | op | fields | what it does |
 |---|---|---|
-${kj}`;var w4=new Set("a an the and or for of to in on with my our your me i we it its this that app apps application something\
+${Ej}`;var k4=new Set("a an the and or for of to in on with my our your me i we it its this that app apps application something\
  some thing things help keep can like want make build create need would should could be is are was let lets using use si\
-mple new tool tools just also all any".split(" ")),Sj=e=>e.length>4&&e.endsWith("ies")?`${e.slice(0,-3)}y`:e.length>3&&e.
-endsWith("s")&&!e.endsWith("ss")?e.slice(0,-1):e;var Ej=[[["chat","tutor","talk","conversation","speak","spoken","voice"],["ai-chat"]],[["ai","generate","generated","gen\
+mple new tool tools just also all any".split(" ")),xj=e=>e.length>4&&e.endsWith("ies")?`${e.slice(0,-3)}y`:e.length>3&&e.
+endsWith("s")&&!e.endsWith("ss")?e.slice(0,-1):e;var _j=[[["chat","tutor","talk","conversation","speak","spoken","voice"],["ai-chat"]],[["ai","generate","generated","gen\
 erator","smart"],["ai-query","image-generation"]],[["image","picture","photo","camera","illustrated"],["image-generation",
 "ai-query"]],[["game","party","multiplayer","player","live","realtime","round"],["realtime","transitions"]],[["quiz","re\
 vise","revision","flashcard","exam","study","learn","lesson"],["flows","tabs"]],[["booking","book","schedule","calendar",
@@ -3708,38 +3710,38 @@ vise","revision","flashcard","exam","study","learn","lesson"],["flows","tabs"]],
 ["push"]],[["video","call","youtube"],["video"]],[["music","song","audio","jingle","playlist","podcast"],["audio"]],[["m\
 ap","trip","travel","holiday","itinerary","route"],["maps"]],[["login","member","private","pin"],["org-login","auth-priv\
 ate"]],[["team","group","share","shared","friend"],["group-scoped","realtime"]],[["personal","journal","diary"],["user-s\
-coped"]]],T4=new Map(Ej.flatMap(([e,t])=>e.map(r=>[Sj(r),t])));var Ti=1024*1024,k4={flat:[{type:/^image\//,maxBytes:10*Ti},{type:/^audio\//,maxBytes:10*Ti},{type:/^video\//,maxBytes:30*
-Ti}],images:[{type:/^image\//,maxBytes:10*Ti}],audio:[{type:/^audio\//,maxBytes:5*Ti}]},S4=30*Ti;var xj=Ge.intersection([Ge.type({name:Ge.string}),Ge.partial({parent:Ge.union([Ge.string,Ge.null])})]),_j=Ge.type({orgIds:Ge.array(
-Ge.string)}),E4=Ge.partial({folders:Ge.record(Ge.string,xj),containers:Ge.record(Ge.string,_j),folderOrder:Ge.array(Ge.string)});var zT=I.keyof({new:null,claimed:null,"fixed-draft":null,published:null,closed:null});var Aj=I.keyof({fixed:null,"wont-fix":null,duplicate:null,"not-a-bug":null,forwarded:null});var $j=I.keyof({problem:null,idea:null}),Z=e=>I.union([e,I.null]),Rj=I.intersection([I.type({qualifiedOrgId:I.string}),I.partial(
-{configSource:Z(I.string),versionId:Z(I.string),previewDraft:Z(I.boolean),variant:Z(I.string)})]),Oj=I.intersection([I.type(
-{name:I.string,captured:I.boolean}),I.partial({owner:Z(I.string),hostKey:Z(I.string),fullscreen:Z(I.boolean)})]),Ij=I.intersection(
+coped"]]],S4=new Map(_j.flatMap(([e,t])=>e.map(r=>[xj(r),t])));var Ti=1024*1024,E4={flat:[{type:/^image\//,maxBytes:10*Ti},{type:/^audio\//,maxBytes:10*Ti},{type:/^video\//,maxBytes:30*
+Ti}],images:[{type:/^image\//,maxBytes:10*Ti}],audio:[{type:/^audio\//,maxBytes:5*Ti}]},x4=30*Ti;var Aj=Ge.intersection([Ge.type({name:Ge.string}),Ge.partial({parent:Ge.union([Ge.string,Ge.null])})]),$j=Ge.type({orgIds:Ge.array(
+Ge.string)}),_4=Ge.partial({folders:Ge.record(Ge.string,Aj),containers:Ge.record(Ge.string,$j),folderOrder:Ge.array(Ge.string)});var zT=I.keyof({new:null,claimed:null,"fixed-draft":null,published:null,closed:null});var Rj=I.keyof({fixed:null,"wont-fix":null,duplicate:null,"not-a-bug":null,forwarded:null});var Oj=I.keyof({problem:null,idea:null}),Z=e=>I.union([e,I.null]),Ij=I.intersection([I.type({qualifiedOrgId:I.string}),I.partial(
+{configSource:Z(I.string),versionId:Z(I.string),previewDraft:Z(I.boolean),variant:Z(I.string)})]),Cj=I.intersection([I.type(
+{name:I.string,captured:I.boolean}),I.partial({owner:Z(I.string),hostKey:Z(I.string),fullscreen:Z(I.boolean)})]),Nj=I.intersection(
 [I.type({pathname:I.string}),I.partial({search:Z(I.string),pointerKey:Z(I.string),screenLabel:Z(I.string),widgets:Z(I.array(
-Oj))})]),Cj=I.partial({buildCommit:I.string,buildTimestamp:I.string,capabilityVersion:I.number,userAgent:I.string,platform:I.string,
+Cj))})]),Pj=I.partial({buildCommit:I.string,buildTimestamp:I.string,capabilityVersion:I.number,userAgent:I.string,platform:I.string,
 language:I.string,timezone:I.string,viewport:I.type({w:I.number,h:I.number}),dpr:I.number,standalone:I.boolean,online:I.boolean,
-touch:I.boolean});var Nj=I.keyof({gap:null,friction:null,bug:null,docs:null}),Pj=I.intersection([I.type({kind:Nj}),I.partial({model:Z(I.string),
-ogVersion:Z(I.string),pluginVersion:Z(I.string),app:Z(I.string)})]),Mj=I.intersection([I.type({idea:I.string,firstName:I.string}),
-I.partial({audience:Z(I.string),tracks:Z(I.string),privacy:Z(I.string),feel:Z(I.string),extra:Z(I.string)})]),Dj=I.intersection(
+touch:I.boolean});var Mj=I.keyof({gap:null,friction:null,bug:null,docs:null}),Dj=I.intersection([I.type({kind:Mj}),I.partial({model:Z(I.string),
+ogVersion:Z(I.string),pluginVersion:Z(I.string),app:Z(I.string)})]),jj=I.intersection([I.type({idea:I.string,firstName:I.string}),
+I.partial({audience:Z(I.string),tracks:Z(I.string),privacy:Z(I.string),feel:Z(I.string),extra:Z(I.string)})]),Lj=I.intersection(
 [I.type({sentAt:I.string,expiresAt:I.string}),I.partial({name:Z(I.string),declinedAt:Z(I.string),via:Z(I.keyof({username:null,
-email:null})),missing:Z(I.boolean)})]),jj=I.intersection([I.type({at:I.string}),I.partial({name:Z(I.string),closed:Z(I.boolean)})]),
-Lj=I.intersection([I.type({at:I.string}),I.partial({choice:Z(I.number),text:Z(I.string)})]),Uj=I.intersection([I.type({text:I.string,
-askedAt:I.string,askedBy:I.string}),I.partial({choices:Z(I.array(I.string)),answer:Z(Lj)})]);var YT=I.keyof({reporter:null,builder:null}),Fj=I.partial({screenshot:I.type({path:I.string,bytes:I.number,w:I.number,h:I.number}),
+email:null})),missing:Z(I.boolean)})]),Uj=I.intersection([I.type({at:I.string}),I.partial({name:Z(I.string),closed:Z(I.boolean)})]),
+Fj=I.intersection([I.type({at:I.string}),I.partial({choice:Z(I.number),text:Z(I.string)})]),Bj=I.intersection([I.type({text:I.string,
+askedAt:I.string,askedBy:I.string}),I.partial({choices:Z(I.array(I.string)),answer:Z(Fj)})]);var YT=I.keyof({reporter:null,builder:null}),Hj=I.partial({screenshot:I.type({path:I.string,bytes:I.number,w:I.number,h:I.number}),
 state:I.type({path:I.string,bytes:I.number})}),KT={statusNote:Z(I.string),branch:Z(I.string),prUrl:Z(I.string),resolution:Z(
-Aj),forwardedTo:Z(I.string),publicTitle:Z(I.string),publicLine:Z(I.string),creditName:Z(I.string),app:Z(I.string)},x4=I.intersection(
-[I.type({id:I.string,createdAt:I.string,reporterUid:I.string,description:I.string,target:Rj,location:Ij,status:zT}),I.partial(
-{reporterUsername:Z(I.string),reporterIsOwner:Z(I.boolean),emailUpdates:Z(I.boolean),kind:Z($j),forwardedFrom:Z(I.string),
-platform:Z(Pj),wish:Z(Mj),invite:Z(Dj),builderUid:Z(I.string),handedBack:Z(jj),noQuestions:Z(I.boolean),questions:Z(I.array(
-Uj)),waiting:Z(YT),client:Z(Cj),attachments:Z(Fj),...KT,statusUpdatedAt:Z(I.string),statusUpdatedBy:Z(I.string)})]),_4=I.intersection(
-[I.type({status:zT,statusUpdatedAt:I.string,statusUpdatedBy:I.string}),I.partial({...KT,waiting:Z(YT)})]);var Bj=[{key:"idea",label:"What's your idea, in a sentence a stranger would understand?",short:"your idea",required:!0},
+Rj),forwardedTo:Z(I.string),publicTitle:Z(I.string),publicLine:Z(I.string),creditName:Z(I.string),app:Z(I.string)},A4=I.intersection(
+[I.type({id:I.string,createdAt:I.string,reporterUid:I.string,description:I.string,target:Ij,location:Nj,status:zT}),I.partial(
+{reporterUsername:Z(I.string),reporterIsOwner:Z(I.boolean),emailUpdates:Z(I.boolean),kind:Z(Oj),forwardedFrom:Z(I.string),
+platform:Z(Dj),wish:Z(jj),invite:Z(Lj),builderUid:Z(I.string),handedBack:Z(Uj),noQuestions:Z(I.boolean),questions:Z(I.array(
+Bj)),waiting:Z(YT),client:Z(Pj),attachments:Z(Hj),...KT,statusUpdatedAt:Z(I.string),statusUpdatedBy:Z(I.string)})]),$4=I.intersection(
+[I.type({status:zT,statusUpdatedAt:I.string,statusUpdatedBy:I.string}),I.partial({...KT,waiting:Z(YT)})]);var Wj=[{key:"idea",label:"What's your idea, in a sentence a stranger would understand?",short:"your idea",required:!0},
 {key:"audience",label:"Who will use it, and what's the one thing they'll come to do?",short:"who will use it",required:!1},
 {key:"tracks",label:"What does it need to keep track of? (members, fixtures, recipes, \u2026)",short:"what it keeps trac\
 k of",required:!1},{key:"privacy",label:"Does anything need to be private, or different for each person?",short:"what's \
 private",required:!1},{key:"feel",label:"What should it be called, and how should it feel?",short:"its name and feel",required:!1},
-{key:"extra",label:"Anything else we should know?",short:"anything else",required:!1}];var A4=Bj.map(e=>e.key).filter(e=>e!=="idea");var $4=24*60*60*1e3;var Hj=e=>`orgiggly/appFacets/${e}`;var R4=Hj("").replace(/\/$/,"");import Wj from"node:fs";var qj=e=>{if(e===null||typeof e!="object")return!1;let t=e.appConfig;if(!t||typeof t!="object")return!1;let r=t;return Array.
+{key:"extra",label:"Anything else we should know?",short:"anything else",required:!1}];var R4=Wj.map(e=>e.key).filter(e=>e!=="idea");var O4=24*60*60*1e3;var qj=e=>`orgiggly/appFacets/${e}`;var I4=qj("").replace(/\/$/,"");import Vj from"node:fs";var zj=e=>{if(e===null||typeof e!="object")return!1;let t=e.appConfig;if(!t||typeof t!="object")return!1;let r=t;return Array.
 isArray(r.data)&&Array.isArray(r.lengths)?!1:!!(Array.isArray(r._children)||r.type==="app")},GT=e=>e instanceof Error?e.
-message:String(e),ih=e=>typeof e=="object"&&e!==null&&!Array.isArray(e),Vj=e=>ih(e)&&qj(e),zj=e=>ih(e)&&ih(e.appConfig)&&
-Array.isArray(e.appConfig.data)&&Array.isArray(e.appConfig.lengths),JT=e=>{let t;try{t=Wj.readFileSync(e,"utf8")}catch(n){
+message:String(e),ih=e=>typeof e=="object"&&e!==null&&!Array.isArray(e),Yj=e=>ih(e)&&zj(e),Kj=e=>ih(e)&&ih(e.appConfig)&&
+Array.isArray(e.appConfig.data)&&Array.isArray(e.appConfig.lengths),JT=e=>{let t;try{t=Vj.readFileSync(e,"utf8")}catch(n){
 return Pe(`cannot read ${e}: ${GT(n)}`)}let r;try{r=JSON.parse(t)}catch(n){return Pe(`${e} is not valid JSON: ${GT(n)}`)}
-return Vj(r)?R(r):zj(r)?R(xT(r)):Pe(`${e} is not an org config (no appConfig in tree or pointer format)`)};var H4=e=>{let t=typeof e=="string"&&!e.startsWith("file:")?e:Yj(e),r=JT(t);if(P(r))throw new Error(r.left);return r.right};export{qD as createOrgPackApi,zD as createRealtimeStore,H4 as loadOrgTree};
+return Yj(r)?R(r):Kj(r)?R(xT(r)):Pe(`${e} is not an org config (no appConfig in tree or pointer format)`)};var q4=e=>{let t=typeof e=="string"&&!e.startsWith("file:")?e:Gj(e),r=JT(t);if(P(r))throw new Error(r.left);return r.right};export{zD as createOrgPackApi,KD as createRealtimeStore,q4 as loadOrgTree};
 /*! Bundled license information:
 
 react/cjs/react.production.js:

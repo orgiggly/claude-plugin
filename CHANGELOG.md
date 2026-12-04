@@ -3,6 +3,10 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.62.0
+
+- **AI steps can find real links.** An `aiQuery` step that must point at something real (a product page to buy, a venue, an article) can set `webSearch: true`: the model searches the live web, reads the pages, and copies URLs only from what it found instead of making them up. `maxSearches` (default 5, at most 10) caps how many searches one run makes; each search adds a small charge.
+
 ## 0.61.0
 
 - **Widgets open at the right height on a first visit.** Checking an app now warns about any widget that doesn't say how tall it will be (`frameSize`), because without it the widget starts small and jumps, pushing the page down. Claude measures the widget and adds it, and `og widget deploy` now reminds you to. If the widget's height follows its content, `"frameSize": {}` says so.

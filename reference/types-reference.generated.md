@@ -1214,7 +1214,7 @@ type FlowStepBaseOptions = CommonOptions & {
   noCreditsDescription?: string;
 };
 
-/** AI query with structured output. Child nodes placed on the step are its running slot: the web UI renders them in place of the spinner while the step runs. While running, the step's value is { status: "running", partial?, ready? }, so a formula reads myStep.partial.x (the answer so far) and myStep.ready (the finished parts); both are undefined until the answer starts and once the step stops running. */
+/** AI query with structured output. Child nodes placed on the step are its running slot: the web UI renders them in place of the spinner while the step runs. While running, the step's value is { status: "running", partial?, ready? }, so a formula reads myStep.partial.x (the answer so far) and myStep.ready (the finished parts); both are undefined until the answer starts and once the step stops running. The model can always run one quick search for titles, links and snippets while answering; set webSearch for a live search that reads pages and returns real links. */
 type AiQueryStepOptions = FlowStepBaseOptions & {
   type: "aiQuery";
   /**
@@ -1246,6 +1246,19 @@ type AiQueryStepOptions = FlowStepBaseOptions & {
    * Examples: @`{ name: string; // catchy recipe name\n  prepTime: number; // minutes }`
    */
   typeDescription?: string;
+  /**
+   * When true, the model searches the live web (Anthropic web search) and reads the pages it finds, so a result can carry real links. Searches cost credits on top of the tokens.
+   * `true`: Searches the live web, so answers can carry real links
+   * `false`: No live web search (default)
+   * Use it when a result must point at something real: a product page, a venue, an article. The model is told to copy URLs only from its search results and never to invent one, so a field it could not find comes back empty. Prices and stock come from the pages it read and may be stale: show them as a guide. Each search adds a small charge on top of the text it reads; `maxSearches` caps the count.
+   */
+  webSearch?: boolean;
+  /**
+   * Most live web searches one run may make when webSearch is on. Default 5, at most 10.
+   * Cap on live web searches per run. Defaults to 5, at most 10.
+   * Bounds what a run costs. A list of several real items usually needs about one search per item, so raise it for a longer list.
+   */
+  maxSearches?: number;
   /**
    * When true, skip AI calls and return mockResults instead.
    * `true`: Returns `mockResults` instead of calling the AI
