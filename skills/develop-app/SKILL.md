@@ -251,6 +251,15 @@ mentioning the repo.
   read the config. If an old `notes.md` is there, fold what it says into
   `CLAUDE.md` and tell the user you did.
 
+### Another session may be working on it
+
+The user may have a watcher (`/watch-reports`) running in another session, fixing reports
+on the same apps. An app has one draft, so on **MAINTAIN** hold it before fetching:
+`og session hold {username}/{appname}`. Exit 2 names the live session that holds it:
+tell the user, and don't edit the app here, since that session is. When you're done (the
+change published or left as a draft, and committed), run
+`og session release {username}/{appname}`; it names anything not yet saved.
+
 ### Make sure it's in git (the "before" snapshot)
 
 Check once whether the working directory is a git repo:
@@ -1199,6 +1208,9 @@ og fetch-org {username}/{appname} --tree --pretty --output {appname}/config.json
 git add {appname}/config.json && git commit -m "chore({appname}): sync config after admin edits"
 ```
 
+When the repo has a remote, push the commit too, and `git pull --rebase` first so
+another session's commits in the same repo don't collide.
+
 If the working directory isn't a git repo, skip this — the updated
 `{appname}/config.json` is still on disk in the app folder.
 
@@ -1247,6 +1259,8 @@ Every time, git or not, bring `{appname}/CLAUDE.md` up to date before you
 finish (commit it with the config when you're in git):
 
 - Add one line under **Changes**: the date, what changed, and why.
+- Rewrite **Where I left off**: what's in the draft, what's waiting on whom, any
+  half-done idea. Another session picks the app up from this alone.
 - Fix whatever the change made untrue: a new data type, a scope that moved
   from per-user to shared, a gotcha you hit.
 

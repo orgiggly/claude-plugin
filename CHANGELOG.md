@@ -3,6 +3,12 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.63.0
+
+- **Run more than one watcher at once.** `/watch-reports` can now run in two sessions side by side, say a terminal and a cloud session. Only one session can claim a report, and while one session is working on an app the others leave that app's reports alone, so no two sessions ever edit the same draft. `og session list` shows your sessions and what each is working on.
+- **A stopped session loses nothing.** Each app's `CLAUDE.md` now keeps a **Where I left off** note, updated after every draft and publish, so another session can pick the app up from where the first one stopped.
+- **Ending a session checks your work is saved.** `og session end` (and `og session release`) won't let go of an app while it has uncommitted or unpushed changes, or a draft newer than its last commit, and tells you the command that fixes each.
+
 ## 0.62.0
 
 - **AI steps can find real links.** An `aiQuery` step that must point at something real (a product page to buy, a venue, an article) can set `webSearch: true`: the model searches the live web, reads the pages, and copies URLs only from what it found instead of making them up. `maxSearches` (default 5, at most 10) caps how many searches one run makes; each search adds a small charge.

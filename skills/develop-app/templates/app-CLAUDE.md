@@ -19,5 +19,9 @@ folder, and what it reads. Otherwise: "Hand-edited — edit config.json."}
 ## Gotchas
 - {anything the next session must know before changing it}
 
+## Where I left off
+{what's in the draft, what's waiting on whom, any half-done idea; "Nothing open." when the
+live app is all there is}
+
 ## Changes
 - {YYYY-MM-DD} — {what changed and why}

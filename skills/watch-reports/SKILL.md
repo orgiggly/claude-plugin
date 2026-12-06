@@ -8,6 +8,8 @@ allowed-tools:
   - Bash(git status:*)
   - Bash(git add:*)
   - Bash(git commit:*)
+  - Bash(git pull:*)
+  - Bash(git push:*)
   - Read
   - Write
   - Edit
@@ -114,18 +116,60 @@ og report update <ref> --status closed --resolution not-a-bug --note "Thanks for
 og report update <ref> --status closed --resolution wont-fix --note "Thanks for the idea. The list stays short on purpose, so we won't add this."
 ```
 
+## Several sessions on one queue
+
+The user may run more than one watcher at once: two terminals, or a cloud session beside
+a local one. They share the queue, and an app has **one draft**, so two sessions editing
+one app overwrite each other. Builder sessions keep them apart:
+
+- **The session names itself.** Claude Code gives each session an id, and every report
+  and session command picks it up. There's nothing to carry.
+- **Hold an app before touching it.** Run `og session hold {username}/{appname}` before
+  fetching or editing it (claiming a report holds its app too). A wish's new app is held
+  as soon as `create-org` has made it. Exit 2 names another live session holding it:
+  that app's reports are that session's work, so leave the report and restart the watch (§5).
+- **A claim refused with exit 2** means another session claimed the report first, or
+  holds its app. Restart the watch without comment.
+- **A stopped session's apps:** once `og session list` shows it lapsed (○, not seen for
+  15 minutes), its holds and claims count for nothing, and a plain `og session hold`
+  takes its app. `--take-over` is only for a session the user tells you has stopped but
+  that still shows live (●); never use it on a session that may still be working.
+- **Git:** commit only inside the folders of apps this session holds, and run
+  `git pull --rebase` before every `git push`, so two sessions' commits in one repo
+  don't collide.
+- **Keep the app's memory current, all the time.** After every draft and every publish,
+  update `{appname}/CLAUDE.md`: one line under **Changes**, and **Where I left off**
+  (what's in the draft, what's waiting on whom, any half-done idea). Commit and push it.
+  A session that stops mid-work then loses nothing: the next one starts from that file.
+- **Release each app when you're done with it** (published, closed, or left at
+  `fixed-draft` for the user): `og session release {username}/{appname}`. A hold outlasts
+  the report, and while it stands other sessions skip that app's reports. It exits 2
+  while the work isn't saved (uncommitted, unpushed, or a draft newer than the last
+  commit) and names each fix: do the fixes, never `--force`.
+- **End the session when the watcher stops** (the user says so, or the session is
+  ending): `og session end`. It checks every held app the same way, warns about claimed
+  reports with no recent note, and releases everything. Fix what it reports instead of
+  forcing it.
+
 ## 1. Start
 
 1. Run `og whoami`. If it says not signed in or no name claimed (or `og`
    isn't found), tell the user to type `/orgiggly` first, and stop. Otherwise note their
    name (the `{username}` below).
-2. Run `og report list --json`. Its `orgs` array is the set of apps being watched. If it
+2. Run `og session start --label "<a few words: what this watcher is for>"`. It records
+   this session so others can see it (**Several sessions on one queue** above).
+3. Run `og report list --json`. Its `orgs` array is the set of apps being watched. If it
    is empty, the user has no apps to watch yet: say so, and stop.
-3. **Crash recovery.** Run `og report list --status claimed --json`. `watch` returns only
-   new reports, so a report claimed by an earlier session that ended mid-fix shows up only
-   here. Offer the claimed reports in one `AskUserQuestion`, and handle any the user picks
-   from step 2.1 onwards.
-4. Run `og report watch --json` with **`run_in_background: true`**. Say one line,
+4. **Crash recovery.** Run `og report list --status claimed --json` and
+   `og session list --json`. `watch` returns only new reports, so a report claimed by an
+   earlier session that ended mid-fix shows up only here. Offer only those whose
+   `claimedBy` is not a live session other than this one (a live session's claims are its
+   own work), in one `AskUserQuestion`. For each one the user picks, hold its app first
+   with `og session hold {username}/{appname}` (a lapsed session's hold counts for
+   nothing, so no `--take-over`), read the app's `CLAUDE.md`
+   (**Where I left off** says what the stopped session was doing), then handle it from
+   step 2.1 onwards.
+5. Run `og report watch --json` with **`run_in_background: true`**. Say one line,
    "Watching N apps for issue reports.", then end the turn. When the command exits,
    Claude Code wakes this session up.
 
@@ -134,7 +178,7 @@ og report update <ref> --status closed --resolution wont-fix --note "Thanks for 
 Read the background task's output. The first line is a progress message (stderr), then the
 JSON, pretty-printed over several lines (stdout); skip warnings also go to stderr.
 
-- **Exit 3** (no report within the hour): restart the watch (step 1.4) without comment.
+- **Exit 3** (no report within the hour): restart the watch (step 1.5) without comment.
 - **Exit 1** (an error, or no app it can read): show the error in one sentence and
   restart once. A second exit 1 in a row: stop and tell the user. Never loop on a hard
   error.
@@ -164,7 +208,8 @@ JSON, pretty-printed over several lines (stdout); skip warnings also go to stder
      **A report with a `wish` block on `mock/wishes` is a wish** (`show` prints
      `wish: yes`): don't claim it here, follow **A wish** below instead.
   3. Run `og report update <ref> --status claimed --note "<one line for the reporter>"`
-     (**Writing for the reporter** above: thank them, say you're on it).
+     (**Writing for the reporter** above: thank them, say you're on it). Exit 2 means
+     another session has it, or holds its app: restart the watch without comment.
   4. If it's a duplicate, not a bug, or something you won't fix:
      `og report update <ref> --status closed --resolution <duplicate|not-a-bug|wont-fix> --note "<why, politely>"`,
      then restart the watch.
@@ -262,7 +307,8 @@ line, except the short summary at step 6.
    in its own folder (`{newapp}/`). Pick the app name yourself. Create it **for the wish**:
    `og create-org {username} {newapp} --data "{newapp}/config.json" --draft --for-wish <ref>`.
    It lives in your namespace but belongs to the wish owner, so it counts against their
-   plan, never yours; you stay its builder. If it's refused because the wish owner has no
+   plan, never yours; you stay its builder. Hold it straight away:
+   `og session hold {username}/{newapp} --folder {newapp}`. If it's refused because the wish owner has no
    free app slot, say so in one `AskUserQuestion` and stop: don't build it as your own app.
    Don't touch the wishes app, any other app, or any file outside that folder.
 6. **First version saved.** Once develop-app's draft is created and `og check-draft`
@@ -308,9 +354,11 @@ sits beside this skill (`../develop-app/SKILL.md` from this skill's base directo
 owns how to fetch, edit, validate, test and publish an app. Don't improvise those steps.
 This loop adds only the report bookkeeping around them.
 
-1. **Fetch** the app into its folder, draft first (develop-app Step 2). If the folder
-   already exists, fetch anyway: the live app is the truth, and a stale local copy would
-   undo someone else's change.
+1. **Fetch** the app into its folder, draft first (develop-app Step 2), once this session
+   holds it (the claim took the hold; a report you didn't claim needs
+   `og session hold {username}/{appname}` first). If the folder already exists, fetch
+   anyway: the live app is the truth, and a stale local copy would undo someone else's
+   change.
 
    ```bash
    og fetch-org {username}/{appname} --draft --tree --pretty --output {appname}/config.json 2>/dev/null \
@@ -334,6 +382,10 @@ This loop adds only the report bookkeeping around them.
 
    Use the **qualified** `/{username}/{appname}` preview link. A short alias silently
    shows the published version.
+
+   Then update `{appname}/CLAUDE.md` (**Where I left off**: the draft is waiting for the
+   user's yes, and what it changes), commit and push it, as **Several sessions on one
+   queue** says.
 
 **Several reports on one app** go into the same folder and the same draft. Claim each
 one, fix them all, run one validate/test/draft pass, mark each `fixed-draft`, then ask
@@ -382,8 +434,11 @@ Ask with **one** `AskUserQuestion`: "Publish the fix for <ref> (<one line>)? Pre
   If `promote-draft` refuses because the app has no description (older apps may not),
   write one as develop-app's Step 6 says and run it again with `--description`.
 
-  Then do develop-app's after-steps: the git commit if the folder is in a repo, and one
-  line under **Changes** in `{appname}/CLAUDE.md` naming the report it fixed.
+  Then do develop-app's after-steps: one line under **Changes** in `{appname}/CLAUDE.md`
+  naming the report it fixed, its **Where I left off** brought up to date, and the git
+  commit (then `git pull --rebase` and `git push` when the repo has a remote). Then
+  `og session release {username}/{appname}`, unless another report on the app is still
+  yours to finish.
 - **No / later:** leave the report at `fixed-draft`. The draft and the folder stay as
   they are; the next session's crash recovery won't list it (it isn't `claimed`), but
   `og report list` will.
@@ -403,8 +458,10 @@ Ask with **one** `AskUserQuestion`: "Publish the fix for <ref> (<one line>)? Pre
 ## 5. Always restart
 
 After every outcome (published, left at draft, closed, forwarded, exit 3, or a recovered
-error), run step 1.4 again before going quiet. Leaving the watch stopped is the one way
-this skill silently breaks. Stopping is the user's call: they say so, or end the session.
+error), release the app if you're done with it, then run step 1.5 again before going
+quiet. Leaving the watch stopped is the one way this skill silently breaks. Stopping is
+the user's call: they say so, or end the session. When they stop it, run
+`og session end` and fix whatever it reports.
 
 ## Notes
 

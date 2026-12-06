@@ -1582,6 +1582,13 @@ type CallableButtonOptions = CommonOptions & {
    */
   onSuccessNavigate?: string;
   /**
+   * Optional script run after the call succeeds, in the button's own scope, before any onSuccessNavigate. The same raw `;`-separated host-function language as a content action's script, with the same hosts (setValues, clearValues, setAppValue, navigate, …). A failing script shows in a snackbar; the call itself has still succeeded.
+   * Script run after the call succeeds, e.g. to clear the flag that opened this panel. Written raw, not as an @formula.
+   * Runs in the button's scope, so inside a repeating row `setValues({ flag: false })` writes that row's own field, as a content action's would. It runs before `onSuccessNavigate`, and not at all when the call fails.
+   * Examples: setValues({ confirmLetUs: false }), clearValues('confirmLetUs')
+   */
+  onSuccessScript?: string;
+  /**
    * Optional snackbar message shown on success. Can be a formula or template string.
    * Snackbar message shown on success.
    * Template string: an `@` prefix makes the value a backtick template, so `${...}` interpolates; a plain string with no `@` is used verbatim.

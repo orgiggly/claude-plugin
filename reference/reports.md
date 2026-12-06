@@ -36,14 +36,81 @@ Every command addresses a report by its **ref**: `<owner>/<slug>/<reportId>`, fo
 | `published` | The fix is live |
 | `closed` | Won't fix, duplicate, not a bug, or forwarded |
 
+## Claims: one session per report
+
+Several sessions can watch the same apps at once, and `watch` wakes them all on the same
+report. Only one of them can claim it.
+
+- **Claiming is all-or-nothing.** `og report update <ref> --status claimed` records which
+  session claimed it (`claimedBy`). If another session already holds the claim, the command
+  exits **2** with "already claimed by another session" and changes nothing. Leave that
+  report and go back to `watch`.
+- **Which session you are:** a Claude Code session is named by its own id, which `og` reads
+  by itself. `--session <id>` names one explicitly. With no session id (a plain terminal),
+  the claim gets a made-up id, which the command prints: pass it as `--session` to the
+  report's later moves.
+- **Later moves are the claimer's.** Moving a claimed report to `fixed-draft` or `published`
+  from any other session exits 2. `--take-over` moves it anyway and hands the claim to your
+  session; use it only when the claiming session has stopped. `closed` is never held back.
+  A claim by one of your own sessions that has gone quiet (see below) lapses, and needs no
+  `--take-over`.
+- `og report show` prints who holds the claim.
+
+## Several sessions: `og session`
+
+Each builder session on your account is recorded at `orgiggly.com`, with the apps it holds.
+Sessions see each other there; only your own account can read or write them.
+
+- **A session is live while it is seen.** Every `og report update` and every `og report watch`
+  marks the session as seen, and `watch` does so every 5 minutes while it waits. A session not
+  seen for **15 minutes** has lapsed: its holds and claims count for nothing. Lapsed sessions
+  are forgotten a day later.
+- **Holding an app.** `og session hold <owner/slug>` holds an app for this session, so other
+  sessions leave its reports and its draft alone. While another live session holds it, the
+  command exits **2** and names the holder; `--take-over` takes it from a session that has
+  stopped. Claiming a report holds its app (for a wish, the app it became) automatically.
+  `published` or `closed` ends the claim, but the app stays held until `og session release
+  [app]` lets go of it (or of every app), or the session lapses.
+- **What `watch` does with holds.** A report on an app another live session holds is left to
+  that session, and so is a report another live session claimed (an answered wish, say).
+  Reports on the apps this session holds come first. When a holder lapses, its reports come
+  back to everyone on the next 5-minute tick.
+- **Claiming a held app's report.** `og report update … --status claimed` exits 2 while another
+  live session holds the report's app.
+- **Wish queues are never held.** `mock/wishes` and `mock/issues` are queues, not apps, so a
+  wish holds only the app it became.
+- **Letting go only once the work is saved.** Whoever holds an app next starts from what is
+  saved, so `og session release` and `og session end` exit **2** while a held app has:
+  uncommitted changes in its folder, commits touching it that aren't pushed (a branch with no
+  upstream counts; a repository with no remote at all only warns), or a draft saved after the
+  folder's last commit. Each line names the command
+  that fixes it. `--force` goes ahead anyway and says what it left behind.
+- **The app's folder.** `og session hold` records where the app lives on this machine:
+  `--folder <dir>`, else `./<slug>` if it exists, else the current folder when it is named for
+  the app. An app held by a claim is looked for the same way. With no folder found, or a folder
+  outside git, the check warns instead of refusing.
+- **Ending a session.** `og session end` checks every app the session holds, warns about each
+  report it still has claimed with no status note in the last hour (the reporter would see a
+  stale status), then releases every app and removes the session.
+
+| Command | Does | Exit codes |
+|---|---|---|
+| `og session start [--label <text>] [--json]` | Records this session (or refreshes it), forgets long-lapsed ones and prints the id. | 0 ok, 1 error |
+| `og session hold <owner/slug> [--take-over] [--folder <dir>]` | Holds an app for this session and records its local folder. | 0 ok, 1 error, 2 held by another live session |
+| `og session release [owner/slug] [--force]` | Lets go of one app, or every app, once its work is saved. | 0 ok, 1 error, 2 unsaved work |
+| `og session end [--force] [--json]` | Ends this session once every held app's work is saved: releases them all and removes the session. | 0 ok, 1 error, 2 unsaved work |
+| `og session list [--prune] [--json]` | Your sessions: live (●) or lapsed (○), what each holds and claimed. `--prune` forgets every lapsed one now. | 0 ok, 1 error |
+
+Every `og session` command takes `--session <id>`; inside Claude Code the id is read by itself.
+
 ## Commands
 
 | Command | Does | Exit codes |
 |---|---|---|
 | `og report list [--org <owner/slug>]… [--status <s>]… [--json]` | Reports across your apps, newest first. Default: every status but `closed`. Apps you can't read are skipped with a warning. | 0 ok, 1 error |
 | `og report show <ref> [--out <dir>] [--json]` | Prints one report and downloads its screenshot and `state.json`. Their paths are printed last, one per line. | 0 ok, 1 error |
-| `og report update <ref> --status <s> [--note <text>] [--branch <name>] [--pr <url>]` | Moves the status. The note is at most 1000 characters, usually one line; a wish's summary of what was built (at `fixed-draft`) runs to a few lines, which its owner sees with their line breaks. On a wish it also takes `--public-title`, `--public-line`, `--credit-name` and `--app` (see Wishes). | 0 ok, 1 error, 2 illegal move |
-| `og report watch [--org <owner/slug>]… [--timeout <sec>] [--json] [--no-wishes]` | Waits until a `new` report exists, prints it and exits. The oldest one already waiting wins. `--no-wishes` leaves wishes out. | 0 report, 1 error, 3 timeout (default 3600s) |
+| `og report update <ref> --status <s> [--note <text>] [--branch <name>] [--pr <url>]` | Moves the status. The note is at most 1000 characters, usually one line; a wish's summary of what was built (at `fixed-draft`) runs to a few lines, which its owner sees with their line breaks. On a wish it also takes `--public-title`, `--public-line`, `--credit-name` and `--app` (see Wishes). `--session <id>` and `--take-over`: see Claims. | 0 ok, 1 error, 2 illegal move, or claimed by another session |
+| `og report watch [--org <owner/slug>]… [--timeout <sec>] [--json] [--no-wishes] [--session <id>]` | Waits until a `new` report exists, prints it and exits. The oldest one already waiting wins, after this session's own apps. `--no-wishes` leaves wishes out. Reports another live session holds are left to it (see Several sessions). | 0 report, 1 error, 3 timeout (default 3600s) |
 | `og report forward <ref> [--note <text>]` | Hands a report you can't fix to Orgiggly (see below). Yours stays open until Orgiggly's copy is resolved. | 0 ok, 1 error, 2 past `claimed` or already forwarded |
 
 - **Attachments:** `show` saves attachments to `~/orgiggly-reports/<reportId>/` unless you
