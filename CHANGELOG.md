@@ -3,6 +3,12 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.64.0
+
+- **The wish owner makes their app live.** When you build an app for someone's wish, `/watch-reports` now stops once the first version is ready to try: it gives the app its logo and description, and tells the wish owner to tap **Make it live** when they're happy. You're no longer asked whether to put it live.
+- **"Not yet" is its own answer.** When a wish or report needs something Orgiggly apps can't do yet, close it with `--resolution not-yet` and say what it would need. The person reads "Orgiggly can't do this yet" instead of "won't", and `og report list --resolution not-yet` lists every one of them.
+- **Auto-accept wishes that fit.** Start the watcher as `/watch-reports auto-accept` and it accepts a wish that clearly fits without asking you, writing the public title, line and credit itself. It still asks when the wish needs something Orgiggly can't do, a similar app exists, the app limit would be hit, it has questions, or the public words might not suit a public page.
+
 ## 0.63.0
 
 - **Run more than one watcher at once.** `/watch-reports` can now run in two sessions side by side, say a terminal and a cloud session. Only one session can claim a report, and while one session is working on an app the others leave that app's reports alone, so no two sessions ever edit the same draft. `og session list` shows your sessions and what each is working on.

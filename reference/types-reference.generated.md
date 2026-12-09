@@ -71,9 +71,10 @@ interface CallableSource {
    */
   functionName?: string;
   /**
-   * Formula (prefix with @) producing the args object passed to the callable
-   * Formula producing the arguments object passed to the callable.
-   * Examples: @({ bio: bio })
+   * Formula (prefix with @) producing extra args for the callable, evaluated in the data node's scope and merged under the fixed { variant, qualifiedOrgId, uid }.
+   * Formula producing extra arguments for the callable, such as a search box's text. Changing it calls the callable again.
+   * Must give a plain object. The fixed keys always win, so an app cannot ask for another user's data. A change calls again after 300 ms, so typing makes one call. A node on a screen not shown adds nothing.
+   * Examples: @({ q: query })
    */
   args?: string;
 }
@@ -100,8 +101,9 @@ interface Layout {
    * `grid`: Children fill a fixed grid of cells in order.
    * `spatial`: Children are positioned explicitly by their own `place` — a seating plan, a board.
    * `flow`: Children pack into as many columns as fit at `minColumnWidth`, wrapping to one column on a narrow screen. `maxColumns` is ignored — the tile-gallery mode.
+   * `row`: Children sit in one line that scrolls sideways and snaps to each child — a shelf of cards. `minColumnWidth`, when set, is each child's width; `maxColumns` is ignored.
    */
-  mode?: "columns" | "grid" | "spatial" | "flow";
+  mode?: "columns" | "grid" | "spatial" | "flow" | "row";
   /**
    * Narrowest a column may get, in px, before the layout drops to fewer columns.
    * This is what makes a multi-column layout collapse gracefully on a phone rather than squeezing. In `mode: "flow"` it is the ONE knob: the browser packs as many columns of at least this width as fit.

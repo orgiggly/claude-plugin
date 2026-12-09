@@ -654,6 +654,14 @@ Four different things — and none of them is "a node's place in the output obje
 
 Always say which.
 
+### "private" / owner-only
+
+Two different things, often wanted together:
+- **Private app** — `authMode: "private"`: a visitor must sign in before any screen renders. Who may *open* the app.
+- **Owner-only push** — `pushOwnerOnly: true` on the app node (#3448): only the app's creator and admins may turn on its notifications, so its pushes can carry what only they may see. Mirrored at publish to the admin-only `pushPolicy` node, which `registerPushToken` checks (`cloud-functions/src/pushPolicy.ts`). Who may *subscribe*.
+
+Neither one makes an app's published data private. Say "private app" only for the sign-in gate.
+
 ---
 
 ## Maintenance

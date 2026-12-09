@@ -470,10 +470,10 @@ signIn({ title: 'Where shall we send your app?', message: "We'll email you when 
 ### `enablePush` _(async)_
 
 ```
-enablePush(): "subscribed" | "denied" | "unavailable" | "ios-not-installed" | "preview"
+enablePush(): "subscribed" | "denied" | "unavailable" | "ios-not-installed" | "preview" | "owner-only"
 ```
 
-Asks for notification permission (only if it hasn't been asked) and registers this device for the org's pushes — the header bell's subscribe, as a button the org can place where it matters (🔔 Remind me). The device is registered against the visitor's auth uid, which is what a transition rule's `notifyTo` names. Content actions only, because the permission prompt needs a tap. Returns what happened, so store it and word the button from it: `subscribed`; `denied` (blocked — they must re-enable it in browser or phone settings); `unavailable` (this browser has no web push); `ios-not-installed` (iPhone/iPad in a browser tab — web push works only once the site is added to the home screen); `preview` (a design preview, nothing registered).
+Asks for notification permission (only if it hasn't been asked) and registers this device for the org's pushes — the header bell's subscribe, as a button the org can place where it matters (🔔 Remind me). The device is registered against the visitor's auth uid, which is what a transition rule's `notifyTo` names. Content actions only, because the permission prompt needs a tap. Returns what happened, so store it and word the button from it: `subscribed`; `denied` (blocked — they must re-enable it in browser or phone settings); `unavailable` (this browser has no web push); `ios-not-installed` (iPhone/iPad in a browser tab — web push works only once the site is added to the home screen); `preview` (a design preview, nothing registered); `owner-only` (the app's notifications are for its owner and admins only, `pushOwnerOnly`).
 
 **Examples:**
 
