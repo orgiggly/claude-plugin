@@ -117,7 +117,7 @@ Every `og session` command takes `--session <id>`; inside Claude Code the id is 
 | `og report list [--org <owner/slug>]… [--status <s>]… [--resolution <r>]… [--json]` | Reports across your apps, newest first. Default: every status but `closed`. `--resolution` keeps only reports that ended that way, across every status unless `--status` is given, and adds the builder's note to the table. Apps you can't read are skipped with a warning. | 0 ok, 1 error |
 | `og report show <ref> [--out <dir>] [--json]` | Prints one report and downloads its screenshot and `state.json`. Their paths are printed last, one per line. | 0 ok, 1 error |
 | `og report update <ref> --status <s> [--note <text>] [--branch <name>] [--pr <url>]` | Moves the status. The note is at most 1000 characters, usually one line; a wish's summary of what was built (at `fixed-draft`, or `published` for an app in beta) runs to a few lines, which its owner sees with their line breaks. On a wish it also takes `--public-title`, `--public-line`, `--credit-name` and `--app` (see Wishes). `--session <id>` and `--take-over`: see Claims. | 0 ok, 1 error, 2 illegal move, or claimed by another session |
-| `og report watch [--org <owner/slug>]… [--timeout <sec>] [--json] [--no-wishes] [--session <id>]` | Waits until a `new` report exists, prints it and exits. The oldest one already waiting wins, after this session's own apps. `--no-wishes` leaves wishes out. Reports another live session holds are left to it (see Several sessions). | 0 report, 1 error, 3 timeout (default 3600s) |
+| `og report watch [--org <owner/slug>]… [--timeout <sec>] [--json] [--no-wishes] [--session <id>] [--skip <ref>]…` | Waits until a `new` report exists, prints it and exits. The oldest one already waiting wins, after this session's own apps. `--no-wishes` leaves wishes out; `--skip` leaves out one report (see Drain runs). Reports another live session holds are left to it (see Several sessions). | 0 report, 1 error, 3 timeout (default 3600s) |
 | `og report forward <ref> [--note <text>]` | Hands a report you can't fix to Orgiggly (see below). Yours stays open until Orgiggly's copy is resolved. | 0 ok, 1 error, 2 past `claimed` or already forwarded |
 
 - **Attachments:** `show` saves attachments to `~/orgiggly-reports/<reportId>/` unless you
@@ -130,6 +130,13 @@ Every `og session` command takes `--session <id>`; inside Claude Code the id is 
 
   Progress and warnings go to stderr. Run `watch` in the background and restart it after
   every report.
+- **Drain runs.** A builder session started as `/watch-reports drain` (usually by a
+  schedule, with nobody at the keyboard) asks nothing. It watches in the foreground with
+  `--timeout 60`, handles each report, and ends with `og session end` once a watch times
+  out. A report it leaves for you (a wish it won't accept on its own, anything it would
+  otherwise ask about or decline) stays `new`, so it passes that ref as `--skip <ref>` to
+  every later watch in the run: a skipped report is never returned and never counted as
+  waiting. A fix to an app not in beta stops at `fixed-draft`; a beta app's fix goes live.
 
 ## Platform bugs: `og report forward`
 

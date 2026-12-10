@@ -3,6 +3,11 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.66.0
+
+- **Scheduled builder runs.** Start the watcher as `/watch-reports drain` (add `auto-accept` to accept wishes that clearly fit) and it works through every report waiting without asking you anything, then stops. Anything it would have asked about stays waiting for you, a fix to an app not in beta waits as a draft for your yes, and a beta app's fix goes live. Run it from a scheduled task, twice a day, and the daily digest shows what it left.
+- **`og report watch --skip <ref>`** leaves out a report you've already looked at.
+
 ## 0.65.0
 
 - **New apps start in beta.** Claude puts a change live as soon as it checks out, and tells you. `og set-org-meta <app> --beta off` brings back the preview step.
