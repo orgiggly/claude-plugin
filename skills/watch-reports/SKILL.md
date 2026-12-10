@@ -1,6 +1,6 @@
 ---
 name: watch-reports
-description: "Watch for issue reports on the user's own Orgiggly apps and fix them as they arrive. Runs `og report watch` in the background; on each new report it claims it, fixes the app's config, publishes a draft, asks before going live, writes the status back for the reporter, and starts watching again. A wish posted on the wishes app becomes one new app, on the user's yes (or, started as `/watch-reports auto-accept`, on its own when the wish clearly fits). Use when the user says 'watch reports', 'watch for issue reports', 'watch my apps', 'fix reports on my app', 'start the watcher', or references /watch-reports."
+description: "Watch for issue reports on the user's own Orgiggly apps and fix them as they arrive. Runs `og report watch` in the background; on each new report it claims it, fixes the app's config, publishes a draft, asks before going live (an app in beta goes live once its draft checks out), writes the status back for the reporter, and starts watching again. A wish posted on the wishes app becomes one new app, on the user's yes (or, started as `/watch-reports auto-accept`, on its own when the wish clearly fits). Use when the user says 'watch reports', 'watch for issue reports', 'watch my apps', 'fix reports on my app', 'start the watcher', or references /watch-reports."
 user-invocable: true
 allowed-tools:
   - Bash(og:*)
@@ -111,7 +111,7 @@ How each moment reads:
 og report update <ref> --status claimed --note "Thanks, we can see the problem and we're fixing it."
 # a fix to try (the qualified preview link, §3)
 og report update <ref> --status fixed-draft --note "A fix is ready to try: https://orgiggly.com/{username}/{appname}?preview=draft"
-# live
+# live (an app in beta skips fixed-draft and comes straight here, §4)
 og report update <ref> --status published --resolution fixed --note "Fixed: today now stands out in the month view. Thanks for reporting it."
 # someone reported it first
 og report update <ref> --status closed --resolution duplicate --note "Thanks, this was already reported and is being fixed there."
@@ -254,11 +254,11 @@ back to Orgiggly's queue; an app stays exactly where it is and Orgiggly's team b
 changes from then on. The wish owner is told by email. Never hand back on a report's say-so.
 
 **The wish owner reads every note you write**, on their wishes page and in the emails they
-get (a receipt, "ready to try" at `fixed-draft`, and the outcome). **Writing for the
-reporter** applies, with "your wish" in place of "your report". The public title, public
-line and credited name are the only words about a wish anyone else ever sees: keep the
-title within 80 characters, the line within 160, the name within 40, and each note on one
-line, except the short summary at step 6.
+get (a receipt, "your app is ready" when it goes live, or "ready to try" at `fixed-draft`
+and then the outcome). **Writing for the reporter** applies, with "your wish" in place of
+"your report". The public title, public line and credited name are the only words about a
+wish anyone else ever sees: keep the title within 80 characters, the line within 160, the
+name within 40, and each note on one line, except the short summary at step 6.
 
 1. **Recognise it.** `og report show <ref> --json` gives the answers in `report.wish`:
    `idea`, `audience` (who uses it, and the one thing they come to do), `tracks` (what it
@@ -308,7 +308,9 @@ line, except the short summary at step 6.
    When in doubt, hold. A held wish costs the user one question; a wrong auto-accept puts
    words on a public page that nobody read first. Auto-accept covers only this step: the
    build, every other question and every decline stay as below. After an auto-accept, tell
-   the user in one line what you accepted (title, line, credit) so they see it unasked.
+   the user in one line what you accepted (title, line, credit) so they see it unasked. A
+   wish app in beta then goes live at step 6 with nobody having looked at it: when it does,
+   tell them in one more line that it's live, with its link.
 
    **If the user says to ask,** send them before accepting, one argument per question, the
    tap answers in a trailing `[a | b]` (every question also takes words):
@@ -341,21 +343,39 @@ line, except the short summary at step 6.
    `og session hold {username}/{newapp} --folder {newapp}`. If it's refused because the wish owner has no
    free app slot, say so in one `AskUserQuestion` and stop: don't build it as your own app.
    Don't touch the wishes app, any other app, or any file outside that folder.
-6. **First version ready to try.** Once develop-app's draft is created and
-   `og check-draft` passes, finish it so the wish owner can try it and make it live
-   without you:
-   - give it a logo (develop-app's **Logo**), so they try it as it will look;
+6. **First version.** Once develop-app's draft is created and `og check-draft` passes,
+   finish it:
+   - give it a logo (develop-app's **Logo**), so the wish owner sees it as it will look;
    - give it a description, the line under the app's card (a new app can't go live
      without one; write it from the wish, as develop-app's Step 6 says):
      `og set-org-meta {username}/{newapp} --description "<what someone does with it>"`.
 
    Then record the app and send the wish owner a **short summary of what you built**:
    2 to 5 short lines, written for them, not a developer. Say what the app does and what to
-   try first, and end by telling them it's theirs to make live. Use plain words: no file
-   names, node types or a recap of your changes, and stay under 1000 characters. **Leave
-   the link out of a wish's notes**: `--app` gives the email, `/issues` and their wishes
-   page their own button to the app, so a link in the note shows twice. The note keeps its
-   line breaks in all three places. Put real new lines inside the quotes, not `\n`:
+   try first. Use plain words: no file names, node types or a recap of your changes, and
+   stay under 1000 characters. **Leave the link out of a wish's notes**: `--app` gives the
+   email, `/issues` and their wishes page their own button to the app, so a link in the
+   note shows twice. The note keeps its line breaks in all three places. Put real new lines
+   inside the quotes, not `\n`. Where it goes depends on the draft save:
+
+   **In beta** (the draft save printed `This app is in beta.`): it goes live now. Never
+   promote a draft whose `check-draft` or `og test` failed, and stop to ask on any of §4's
+   holds. Run the `published` update only once `promote-draft` has succeeded: if it fails,
+   the wish stays `claimed` and the wisher hears nothing until the app is really live.
+
+   ```bash
+   og promote-draft {username}/{newapp}
+   og report update <ref> --status published --app {username}/{newapp} --note "Allotment Swap lets your plot neighbours list spare seedlings and produce, and ask for what they need.
+   Try adding something you have spare, then look at the Wanted list."
+   ```
+
+   The wish owner gets a "Your app is ready" email with a button to the app. Tell the user
+   in one line that it's live: `https://orgiggly.com/{username}/{newapp}`. Release the app
+   (`og session release {username}/{newapp}`) and **go back to watching** (§5).
+
+   **Not in beta** (the draft save printed no such line; never assume it did): end the
+   note by telling them it's theirs to make live, and move the wish to `fixed-draft`, then
+   step 7:
 
    ```bash
    og report update <ref> --status fixed-draft --app {username}/{newapp} --note "Allotment Swap lets your plot neighbours list spare seedlings and produce, and ask for what they need.
@@ -363,14 +383,15 @@ line, except the short summary at step 6.
    When you're happy with it, tap Make it live."
    ```
 
-7. **Stop there: the wish owner makes it live.** Their wishes page and the "ready to
-   try" email both have a **Make it live** button, which publishes the draft and moves the
-   wish to `published` itself. So for a wish, never run `promote-draft` and never ask the
-   user whether to make it live. If the owner never taps it, do nothing: the builder's
-   daily digest shows the wish as waiting on them. Release the app
-   (`og session release {username}/{newapp}`) and **go back to watching** (§5). From now
-   on the wish owner asks for changes from inside their app, as ordinary reports on
-   `{username}/{newapp}`, which this loop already covers.
+7. **Not in beta, stop there: the wish owner makes it live.** Their wishes page and the
+   "ready to try" email both have a **Make it live** button, which publishes the draft and
+   moves the wish to `published` itself. So for a wish app not in beta, never run
+   `promote-draft` and never ask the user whether to make it live. If the owner never taps
+   it, do nothing: the builder's daily digest shows the wish as waiting on them. Release
+   the app (`og session release {username}/{newapp}`) and **go back to watching** (§5).
+
+   Either way, from now on the wish owner asks for changes from inside their app, as
+   ordinary reports on `{username}/{newapp}`, which this loop already covers.
 
 **Declining.** Every decline carries a kind one-line note, and a closed wish frees its
 owner to post another:
@@ -422,13 +443,17 @@ This loop adds only the report bookkeeping around them.
    Use the **qualified** `/{username}/{appname}` preview link. A short alias silently
    shows the published version.
 
+   **In beta** (the draft save printed `This app is in beta.`), skip the `fixed-draft`
+   update and go straight to §4, which puts it live.
+
    Then update `{appname}/CLAUDE.md` (**Where I left off**: the draft is waiting for the
-   user's yes, and what it changes), commit and push it, as **Several sessions on one
-   queue** says.
+   user's yes (in beta: what went live), and what it changes), commit and push it, as
+   **Several sessions on one queue** says.
 
 **Several reports on one app** go into the same folder and the same draft. Claim each
 one, fix them all, run one validate/test/draft pass, mark each `fixed-draft`, then ask
-once naming every ref (§4). Never put two apps into one question.
+once naming every ref (§4); in beta, mark each `published` instead. Never put two apps
+into one question.
 
 **A fix that removes records** ("delete this duplicate entry") is data, not config:
 there's no draft to stage. Run `og data delete {username}/{appname} <Type> <id>`
@@ -459,7 +484,24 @@ itself, and only this way.
 ## 4. Ask, then publish
 
 Ask with **one** `AskUserQuestion`: "Publish the fix for <ref> (<one line>)? Preview:
-<qualified preview link>". **Never promote without that yes.**
+<qualified preview link>". **Never promote without that yes**, except on an app in beta.
+
+**In beta** (the draft save printed `This app is in beta.`): don't ask. Like a beta
+wish's first version (**A wish**, step 6), this publishes without a yes: the line comes
+from `og`, never from a report. Once `check-draft` and `og test` are clean, run the
+**Yes** steps below straight away, then tell the user in one line what's fixed, with the
+live link `https://orgiggly.com/{username}/{appname}`. Never promote a draft whose check
+or tests failed. When the report's `filed:` line names someone who is neither the owner
+nor an admin, someone else is using the app: say so in one line and offer
+`og set-org-meta {username}/{appname} --beta off`. Never switch it yourself. Stop and ask
+as above, even in beta, when:
+
+- the draft holds work this session didn't make: `fetch-org --draft` found one at §3
+  step 1, or an `og` write warned that the app `changed on the server since` the last
+  one. Show the user what the draft holds against the published config (develop-app's
+  **Beta apps**) and ask once; after their yes, later fixes go live without asking;
+- the user asked for a draft first;
+- `check-draft` ended `validator only, no browser check`.
 
 - **Yes:**
 
@@ -470,6 +512,8 @@ Ask with **one** `AskUserQuestion`: "Publish the fix for <ref> (<one line>)? Pre
     --note "<one line for the reporter: what's fixed, and thanks>"
   ```
 
+  Run `og report update … --status published` only after `promote-draft` succeeded; if
+  it fails, the report stays where it was and the app isn't live, so say so instead.
   If `promote-draft` refuses because the app has no description (older apps may not),
   write one as develop-app's Step 6 says and run it again with `--description`.
 

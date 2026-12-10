@@ -215,7 +215,7 @@ traverse:ll,sequence:m.sequence,bimap:mu,mapLeft:gu,alt:Vh,extend:yu,chainRec:vu
 getApplySemigroup)((0,m.getApplicativeValidation)(e))(t)};m.getValidationSemigroup=BE;var WE=function(e,t){return(0,Hh.getApplicativeMonoid)(
 (0,m.getApplicativeValidation)(e))(t)};m.getValidationMonoid=WE;function HE(e){var t=(0,m.getApplicativeValidation)(e).ap,
 r=(0,m.getAltValidation)(e).alt;return{URI:m.URI,_E:void 0,map:Dt,of:m.of,chain:m.flatMap,bimap:mu,mapLeft:gu,reduce:to,
-foldMap:ro,reduceRight:no,extend:yu,traverse:ll,sequence:m.sequence,chainRec:vu,throwError:m.throwError,ap:t,alt:r}}});var Me=Ye(w=>{"use strict";var Ue=w&&w.__extends||function(){var e=function(t,r){return e=Object.setPrototypeOf||{__proto__:[]}instanceof
+foldMap:ro,reduceRight:no,extend:yu,traverse:ll,sequence:m.sequence,chainRec:vu,throwError:m.throwError,ap:t,alt:r}}});var De=Ye(w=>{"use strict";var Ue=w&&w.__extends||function(){var e=function(t,r){return e=Object.setPrototypeOf||{__proto__:[]}instanceof
 Array&&function(n,a){n.__proto__=a}||function(n,a){for(var i in a)Object.prototype.hasOwnProperty.call(a,i)&&(n[i]=a[i])},
 e(t,r)};return function(t,r){if(typeof r!="function"&&r!==null)throw new TypeError("Class extends value "+String(r)+" is\
  not a constructor or null");e(t,r);function n(){this.constructor=t}t.prototype=r===null?Object.create(r):(n.prototype=r.
@@ -942,7 +942,7 @@ substring(0,e.lastIndexOf("e")))}catch{}i(String(h))}}let f=n;for(e[n]==="-"&&n+
 r&&!(ur.Allow.NUM&t)&&a("Unterminated number literal");try{return JSON.parse(e.substring(f,n))}catch{e.substring(f,n)===
 "-"&&a("Not sure what '-' is");try{return JSON.parse(e.substring(f,e.lastIndexOf("e")))}catch(v){i(String(v))}}},d=()=>{
 for(;n<r&&` 
-\r	`.includes(e[n]);)n++};return o()},hA=Xy;Pt.parse=hA});import{fileURLToPath as TL}from"node:url";var We=ne(Me(),1),ct=ne(Me(),1);var pl={done:!1,hasNext:!1};function Ru(e,...t){let r=e,n=t.map(i=>"lazy"in i?S1(i):void 0),a=0;for(;a<t.length;){if(n[a]===void 0||!E1(r)){let l=t[a];
+\r	`.includes(e[n]);)n++};return o()},hA=Xy;Pt.parse=hA});import{fileURLToPath as TL}from"node:url";var We=ne(De(),1),ct=ne(De(),1);var pl={done:!1,hasNext:!1};function Ru(e,...t){let r=e,n=t.map(i=>"lazy"in i?S1(i):void 0),a=0;for(;a<t.length;){if(n[a]===void 0||!E1(r)){let l=t[a];
 r=l(r),a+=1;continue}let i=[];for(let l=a;l<t.length;l++){let c=n[l];if(c===void 0||(i.push(c),c.isSingle))break}let o=[];
 for(let l of r)if(jm(l,o,i))break;let{isSingle:s}=i.at(-1);r=s?o[0]:o,a+=i.length}return r}function jm(e,t,r){if(r.length===
 0)return t.push(e),!1;let n=e,a=pl,i=!1;for(let[o,s]of r.entries()){let{index:l,items:c}=s;if(c.push(n),a=s(n,l,c),s.index+=
@@ -1978,7 +1978,7 @@ e,Te),an(e).time[t]}Fn(Ho,"Temporal.ZonedDateTime");var Ge=Object.freeze({__prot
 PlainDateTime:Lo,PlainMonthDay:Fo,PlainTime:Bo,PlainYearMonth:Wo,ZonedDateTime:Ho}),B6=class{toTemporalInstant(){return Qr(
 Xr(Date.prototype.valueOf.call(this)))}}.prototype.toTemporalInstant,k_=[Do,jo,Lo,Uo,Fo,Bo,Wo,Ho];for(let e of k_){let t=Object.
 getOwnPropertyDescriptor(e,"prototype");(t.configurable||t.enumerable||t.writable)&&(t.configurable=!1,t.enumerable=!1,t.
-writable=!1,Object.defineProperty(e,"prototype",t))}var Wr=ne(Me(),1);var Be=ne(Me(),1),p=ne(Me(),1),Ht=ne(Me(),1),yt=ne(Me(),1);var Mb=ne(Ey(),1),Db=ne(xy(),1),jb=ne(Ry(),1),Lb=ne(Iy(),1),Ub=ne(Ny(),1);var qd=class{add(t,r,n){if(typeof arguments[0]!="string")for(let a in arguments[0])this.add(a,arguments[0][a],arguments[1]);else
+writable=!1,Object.defineProperty(e,"prototype",t))}var Wr=ne(De(),1);var Be=ne(De(),1),p=ne(De(),1),Ht=ne(De(),1),yt=ne(De(),1);var Mb=ne(Ey(),1),Db=ne(xy(),1),jb=ne(Ry(),1),Lb=ne(Iy(),1),Ub=ne(Ny(),1);var qd=class{add(t,r,n){if(typeof arguments[0]!="string")for(let a in arguments[0])this.add(a,arguments[0][a],arguments[1]);else
 (Array.isArray(t)?t:[t]).forEach(function(a){this[a]=this[a]||[],r&&this[a][n?"unshift":"push"](r)},this)}run(t,r){this[t]=
 this[t]||[],this[t].forEach(function(n){n.call(r&&r.context?r.context:r,r)})}},Vd=class{constructor(t){this.jsep=t,this.
 registered={}}register(...t){t.forEach(r=>{if(typeof r!="object"||!r.name||!r.init)throw new Error("Invalid JSEP plugin \
@@ -2064,7 +2064,7 @@ e.QUMARK_CODE){this.index++;let n=r.node,a=this.gobbleExpression();if(a||this.th
 this.code===e.COLON_CODE){this.index++;let i=this.gobbleExpression();if(i||this.throwError("Expected expression"),r.node=
 {type:P_,test:n,consequent:a,alternate:i},n.operator&&e.binary_ops[n.operator]<=.9){let o=n;for(;o.right.operator&&e.binary_ops[o.
 right.operator]<=.9;)o=o.right;r.node.test=o.right,o.right=r.node,r.node=n}}else this.throwError("Expected :")}})}};fe.plugins.
-register(M_);var Kb=ne(Me(),1),be=ne(Me(),1),St=ne(Me(),1),Oe=ne(Me(),1),Ua=ne(Me(),1),rw=ne(Me(),1);var D_=(e,t,r)=>{if(t.length===1&&t[0]===r){let n=!1;try{let a={};e(a)===a&&(n=!0)}catch{}if(n){let a;try{throw new Error}catch(i){
+register(M_);var Kb=ne(De(),1),be=ne(De(),1),St=ne(De(),1),Oe=ne(De(),1),Ua=ne(De(),1),rw=ne(De(),1);var D_=(e,t,r)=>{if(t.length===1&&t[0]===r){let n=!1;try{let a={};e(a)===a&&(n=!0)}catch{}if(n){let a;try{throw new Error}catch(i){
 ({stack:a}=i)}console.warn(`The result function returned its own inputs without modification. e.g
 \`createSelector([state => state.todos], todos => todos)\`
 This could lead to inefficient memoization and unnecessary re-renders.
@@ -2100,7 +2100,7 @@ dependencies:S,dependencyRecomputations:()=>o,resetDependencyRecomputations:()=>
 resetRecomputations:()=>{i=0},memoize:d,argsMemoize:h})};return Object.assign(n,{withTypes:()=>n}),n}var K=zd(Yl),Y_=Object.
 assign((e,t=K)=>{F_(e,`createStructuredSelector expects first argument to be an object where each property is a selector\
 , instead received a ${typeof e}`);let r=Object.keys(e),n=r.map(i=>e[i]);return t(n,(...i)=>i.reduce((o,s,l)=>(o[r[l]]=s,
-o),{}))},{withTypes:()=>Y_});var rn=ne(Me(),1),Lw=ne(Bn(),1),Uw=ne(Bn(),1);var Bw=ne(Me(),1),Ww=ne(Me(),1),qw=ne(Bn(),1);var s0=ne(Me(),1),vt=ne(Me(),1);var Ys=ne(Me(),1),E0=ne(Me(),1);var ue=ne(Me(),1),Hi=ne(Me(),1);var zi=ne(Bn(),1);var Yi=ne(Bn(),1);var ah=ne(Bn(),1),oD=ne(Ql(),1),ih=ne(Ql(),1),NT=ne(Bn(),1),sD=ne(Ql(),1);var ru=ne(Me(),1),_t=ne(Me(),1),ae=ne(Me(),1);var D=ne(Me(),1),QT=ne(Me(),1);var _c=ne(rp(),1),ek=ne(rp(),1),Qe=ne(Me(),1),A=ne(Me(),1),C=ne(Me(),1),De=ne(Me(),1),Le=e=>({left:e}),hc=Le,O=e=>({right:e}),
+o),{}))},{withTypes:()=>Y_});var rn=ne(De(),1),Lw=ne(Bn(),1),Uw=ne(Bn(),1);var Bw=ne(De(),1),Ww=ne(De(),1),qw=ne(Bn(),1);var s0=ne(De(),1),vt=ne(De(),1);var Ys=ne(De(),1),E0=ne(De(),1);var ue=ne(De(),1),Hi=ne(De(),1);var zi=ne(Bn(),1);var Yi=ne(Bn(),1);var ah=ne(Bn(),1),oD=ne(Ql(),1),ih=ne(Ql(),1),NT=ne(Bn(),1),sD=ne(Ql(),1);var ru=ne(De(),1),_t=ne(De(),1),ae=ne(De(),1);var D=ne(De(),1),QT=ne(De(),1);var _c=ne(rp(),1),ek=ne(rp(),1),Qe=ne(De(),1),A=ne(De(),1),C=ne(De(),1),Me=ne(De(),1),Le=e=>({left:e}),hc=Le,O=e=>({right:e}),
 M=e=>"left"in e,Ae=e=>"right"in e;var Ze=e=>{if(Ae(e))return e.right;throw typeof e.left=="string"?new Error(e.left):e.left},wp=(e,t)=>Ae(e)?e.right:t;var mA=()=>Ge.Now.plainDateISO(),Wt=e=>e instanceof Ge.PlainDate,gA=e=>Ge.PlainDate.from(e),tb=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/,
 ds=e=>typeof e=="string"&&tb.test(e),mc=(e,t)=>typeof e=="string"?/^\d{4}-\d{2}-\d{2}$/.test(e)?Ge.PlainDate.from(e).toZonedDateTime(
 {timeZone:t,plainTime:{hour:0}}):tb.test(e)?Ge.PlainDateTime.from(e).toZonedDateTime(t):e.includes("[")?Ge.ZonedDateTime.
@@ -3812,11 +3812,11 @@ t apps"},{id:"health-habits",label:"Health & habits",description:"Fitness, habit
 {id:"clubs-groups",label:"Clubs & groups",description:"Apps for a team, club, class or family to run itself"},{id:"get-o\
 rganised",label:"Get organised",description:"Lists, planners, calendars, money splitting, CRM-ish tools"},{id:"read-expl\
 ore",label:"Read & explore",description:"Stories, guides, reference, podcasts, things to browse"},{id:"shops-services",label:"\
-Shops & services",description:"A business's own app: menus, bookings, products"}],AW=pL.map(e=>e.id);var fL=De.keyof({pending:null,in:null,out:null}),_i=De.refinement(De.number,e=>e>=0&&e<=1,"Unit"),hL=De.type({adult:_i,hate:_i,
-violence:_i,scam:_i,illegal:_i}),mL=De.type({category:De.string,confidence:_i,probabilities:De.record(De.string,De.number),
-flags:hL,flagged:De.boolean,contentHash:De.string,at:De.number,model:De.string}),xW=De.intersection([De.type({status:fL}),
-De.partial({category:De.string,categorySetBy:De.keyof({ai:null,owner:null}),ai:mL,featured:De.literal(!0),decidedBy:De.string,
-decidedAt:De.number,note:De.string})]);var $W=24*60*60*1e3;var gL=e=>`orgiggly/appFacets/${e}`;var RW=gL("").replace(/\/$/,"");import yL from"node:fs";var vL=e=>{if(e===null||typeof e!="object")return!1;let t=e.appConfig;if(!t||typeof t!="object")return!1;let r=t;return Array.
+Shops & services",description:"A business's own app: menus, bookings, products"}],AW=pL.map(e=>e.id);var fL=Me.keyof({pending:null,in:null,out:null}),_i=Me.refinement(Me.number,e=>e>=0&&e<=1,"Unit"),hL=Me.type({adult:_i,hate:_i,
+violence:_i,scam:_i,illegal:_i}),mL=Me.type({category:Me.string,confidence:_i,probabilities:Me.record(Me.string,Me.number),
+flags:hL,flagged:Me.boolean,contentHash:Me.string,at:Me.number,model:Me.string}),xW=Me.intersection([Me.type({status:fL}),
+Me.partial({category:Me.string,categorySetBy:Me.keyof({ai:null,owner:null}),ai:mL,featured:Me.literal(!0),signInRequired:Me.literal(
+!0),decidedBy:Me.string,decidedAt:Me.number,note:Me.string})]);var $W=24*60*60*1e3;var gL=e=>`orgiggly/appFacets/${e}`;var RW=gL("").replace(/\/$/,"");import yL from"node:fs";var vL=e=>{if(e===null||typeof e!="object")return!1;let t=e.appConfig;if(!t||typeof t!="object")return!1;let r=t;return Array.
 isArray(r.data)&&Array.isArray(r.lengths)?!1:!!(Array.isArray(r._children)||r.type==="app")},ok=e=>e instanceof Error?e.
 message:String(e),ph=e=>typeof e=="object"&&e!==null&&!Array.isArray(e),bL=e=>ph(e)&&vL(e),wL=e=>ph(e)&&ph(e.appConfig)&&
 Array.isArray(e.appConfig.data)&&Array.isArray(e.appConfig.lengths),sk=e=>{let t;try{t=yL.readFileSync(e,"utf8")}catch(n){

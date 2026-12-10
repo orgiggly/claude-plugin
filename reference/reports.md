@@ -32,7 +32,8 @@ Every command addresses a report by its **ref**: `<owner>/<slug>/<reportId>`, fo
 ## Statuses
 
 `new → claimed → fixed-draft → published`, and any status except `closed` can move to
-`closed`. Nothing moves backwards. The reporter sees the status and your note on `/issues`.
+`closed`. An app in beta skips `fixed-draft`: its fixes go from `claimed` straight to
+`published` once the draft checks out. Nothing moves backwards. The reporter sees the status and your note on `/issues`.
 
 | Status | Means |
 |---|---|
@@ -115,7 +116,7 @@ Every `og session` command takes `--session <id>`; inside Claude Code the id is 
 |---|---|---|
 | `og report list [--org <owner/slug>]… [--status <s>]… [--resolution <r>]… [--json]` | Reports across your apps, newest first. Default: every status but `closed`. `--resolution` keeps only reports that ended that way, across every status unless `--status` is given, and adds the builder's note to the table. Apps you can't read are skipped with a warning. | 0 ok, 1 error |
 | `og report show <ref> [--out <dir>] [--json]` | Prints one report and downloads its screenshot and `state.json`. Their paths are printed last, one per line. | 0 ok, 1 error |
-| `og report update <ref> --status <s> [--note <text>] [--branch <name>] [--pr <url>]` | Moves the status. The note is at most 1000 characters, usually one line; a wish's summary of what was built (at `fixed-draft`) runs to a few lines, which its owner sees with their line breaks. On a wish it also takes `--public-title`, `--public-line`, `--credit-name` and `--app` (see Wishes). `--session <id>` and `--take-over`: see Claims. | 0 ok, 1 error, 2 illegal move, or claimed by another session |
+| `og report update <ref> --status <s> [--note <text>] [--branch <name>] [--pr <url>]` | Moves the status. The note is at most 1000 characters, usually one line; a wish's summary of what was built (at `fixed-draft`, or `published` for an app in beta) runs to a few lines, which its owner sees with their line breaks. On a wish it also takes `--public-title`, `--public-line`, `--credit-name` and `--app` (see Wishes). `--session <id>` and `--take-over`: see Claims. | 0 ok, 1 error, 2 illegal move, or claimed by another session |
 | `og report watch [--org <owner/slug>]… [--timeout <sec>] [--json] [--no-wishes] [--session <id>]` | Waits until a `new` report exists, prints it and exits. The oldest one already waiting wins, after this session's own apps. `--no-wishes` leaves wishes out. Reports another live session holds are left to it (see Several sessions). | 0 report, 1 error, 3 timeout (default 3600s) |
 | `og report forward <ref> [--note <text>]` | Hands a report you can't fix to Orgiggly (see below). Yours stays open until Orgiggly's copy is resolved. | 0 ok, 1 error, 2 past `claimed` or already forwarded |
 
@@ -178,16 +179,22 @@ A wish moves through the same statuses, and some moves need more from you:
 | Move to | Needs | The person who posted it sees |
 |---|---|---|
 | `claimed` | `--public-title`, `--public-line`, `--credit-name` | Accepted, being built |
-| `fixed-draft` | `--app <owner/slug>` | Ready to try, with a button to the app (so leave links out of a wish's notes) and a **Make it live** button |
-| `published` | the app already recorded, or `--app` | Live (normally the wisher's own tap, not yours) |
+| `fixed-draft` | `--app <owner/slug>` | Ready to try, with a button to the app (so leave links out of a wish's notes) and a **Make it live** button. Only for an app not in beta |
+| `published` | the app already recorded, or `--app` | Live. An app in beta: straight from `claimed`, by you, and the wisher gets a "Your app is ready" email with a button to the app. Otherwise the wisher's own tap |
 | `closed` | `--resolution` and a kind `--note` | Why it wasn't built |
 
-- **The wisher makes it live, not you.** Stop at `fixed-draft`: their wishes page and the
-  "ready to try" email have a **Make it live** button, which publishes the draft and moves
-  the wish to `published`. So before `fixed-draft`, give the app its logo and its
+- **An app in beta goes live straight away.** Every new app starts in beta (its draft
+  saves print `This app is in beta.`). Once its draft checks out, give it its logo and
+  description, run `promote-draft`, then move the wish from `claimed` straight to
+  `published` with `--app <owner/slug>` and a note of a few lines on what was built (no
+  link, no "make it live"). The wisher gets a "Your app is ready" email with the note and
+  a button to the app.
+- **Not in beta, the wisher makes it live, not you.** Stop at `fixed-draft`: their wishes
+  page and the "ready to try" email have a **Make it live** button, which publishes the
+  draft and moves the wish to `published`. So before `fixed-draft`, give the app its logo and its
   description (`og set-org-meta <owner/slug> --description "<text>"`, the line under its
   card; with none, the wish's public line is used), and end the note by saying it's theirs
-  to make live. Don't run `promote-draft` for a wish or ask whether to. If they never tap
+  to make live. Don't run `promote-draft` for such a wish or ask whether to. If they never tap
   it, do nothing: the builder digest shows it.
 - **Auto-accept (`--auto-accepted`).** A builder session started as `/watch-reports
   auto-accept` claims a wish that clearly fits without asking anyone, and marks the claim
@@ -195,7 +202,8 @@ A wish moves through the same statuses, and some moves need more from you:
   and asks as usual when it needs something Orgiggly can't do yet, a close app already
   exists, the app limit would be hit, it has questions, or the public words could be
   unsuitable. `og report show` prints `accepted: on its own`, and the record carries
-  `autoAccepted: true`.
+  `autoAccepted: true`. On an app in beta, an auto-accepted wish then goes live with
+  nobody having looked at it.
 - **The public words are yours.** The title (at most 80 characters), the line (at most
   160) and the credit name (at most 40) are the only words about a wish that anyone else
   sees. Write them yourself; never copy the answers into them.

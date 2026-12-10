@@ -201,7 +201,8 @@ og fetch-org {username}/{appname} --draft --tree --pretty --output {appname}/con
   but first apply **The app limit** check above.
 
 When the draft fetch succeeds, the draft is what you'll build on, and the next
-`promote-draft` ships everything in it. If `{appname}/CLAUDE.md` or the user says
+`promote-draft` ships everything in it. On a beta app, that's a reason to ask
+before the first promote (Step 6, **Beta apps**). If `{appname}/CLAUDE.md` or the user says
 the draft holds a change they didn't approve (a declined fix, an abandoned
 experiment), ask whether to keep it. If not, discard it and fetch the published
 version instead:
@@ -1028,7 +1029,8 @@ for the right write.
 
 ## Step 6 — Publish (as a draft first)
 
-Publish to a draft so the user reviews before it goes live.
+Publish to a draft so the user reviews before it goes live. (On a beta app a
+checked draft goes live without that review: see **Beta apps** below.)
 
 ```bash
 # CREATE
@@ -1172,6 +1174,41 @@ og promote-draft {username}/{appname} --description "Log every set, see last tim
 
 Later publishes keep it. If the app has changed enough that it no longer fits,
 pass `--description` again with the new wording.
+
+### Beta apps — a checked draft goes live
+
+A draft save that prints `This app is in beta.` is for an app nobody relies on
+yet. Check the draft as above (`og check-draft`, with `--signed-in` and taps
+where the app needs them, and `og test {appname}`), fix and save again until
+both are clean, then run `og promote-draft {username}/{appname}` without asking
+(with `--description` on the app's first publish). Never promote a draft whose
+check or tests failed. Tell the user what changed in a line or two, with the
+live link `https://orgiggly.com/{username}/{appname}`, not the preview link. On
+the first publish of a session, add once: "This app is in beta, so changes go
+live once they check out; `og set-org-meta {username}/{appname} --beta off`
+brings back the preview step."
+
+Stop at the draft and ask, even on a beta app, when:
+
+- **the draft holds work you didn't make**: it already existed when Step 2
+  fetched it, or an `og` write warned that the app `changed on the server
+  since` the last one. Fetch the published config (`og fetch-org
+  {username}/{appname} --tree --pretty --output /tmp/{appname}-live.json`),
+  show the user what the draft holds against it, and ask once. After their yes
+  the draft is all yours, and later changes go live without asking.
+- **the user asked for a draft** ("just draft it", "let me look first").
+- **the render wasn't checked**: `check-draft` ended `validator only, no browser
+  check`.
+
+When records you fetch carry a `createdBy` that is neither the owner nor an
+admin (compare it with the username `og whoami` shows and the names
+`og admins {username}/{appname}` lists; if nothing settles it and the app has
+been live a while, ask the user once whether anyone else uses it yet),
+someone else is using the app: say so in one line and offer
+`og set-org-meta {username}/{appname} --beta off`. Never switch it yourself.
+
+Without the line, nothing changes: give the preview link and promote on the
+user's yes.
 
 ### Undo a publish
 
@@ -1441,7 +1478,8 @@ EOF
 - **Never publish an invalid config** — Step 5 must be clean first.
 - **A platform gap gets reported and told, not hidden** — see "When Orgiggly
   gets in your way".
-- **Draft before live** — default to `--draft`; only promote on the user's say-so.
+- **Draft before live** — default to `--draft`; only promote on the user's say-so,
+  or once the draft checks out on a beta app (Step 6, **Beta apps**).
 - **Smallest change that works** when maintaining — don't rewrite an app to add a
   tab.
 - **Never leave a generator in the scratchpad.** Scripts and data that build

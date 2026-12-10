@@ -262,11 +262,21 @@ Immutable per publish; new publishes overwrite. Distinct from the local in-memor
 
 > A mutable snapshot saved to Firebase under `orgiggly/orgs/{orgId}/apps/main/draft/` for later editing.
 
-"Server draft" — distinct from "local draft" (the localStorage edits Admin makes between saves). Publishing does NOT auto-clear server drafts.
+"Server draft" — distinct from "local draft" (the localStorage edits Admin makes between saves). Promoting a draft (`promote-draft`) publishes it and deletes it; a direct publish (`update-org` without `--draft`) leaves any server draft in place.
 
 *How we say it:* "Save it as a draft, I'll come back to it tomorrow." • "Promote the draft to publish."
 
 *Anchor:* `packages/firebase-admin/src/services/orgService.ts` (`saveDraft`, `fetchDraft`, `promoteDraft`)
+
+### Beta
+
+> An app flag (`orgiggly/orgs/{owner}/{app}/beta`, `true` or absent) meaning "no users to protect yet".
+
+Every new app starts in beta, so the plugin agent puts a checked change live without a preview step and says so. `og set-org-meta <app> --beta off` removes the slot and brings the preview step back. Internal: never shown on the Site, and wishers never see the word.
+
+*How we say it:* "It's still in beta, so go straight to live." • "Turn beta off once it has real users."
+
+*Anchor:* `database.rules.json` (`beta`), `og set-org-meta --beta`
 
 ### Plugin
 

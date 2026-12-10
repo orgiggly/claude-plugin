@@ -3,6 +3,12 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.65.0
+
+- **New apps start in beta.** Claude puts a change live as soon as it checks out, and tells you. `og set-org-meta <app> --beta off` brings back the preview step.
+- **A wish's first version goes live straight away.**
+- **Reports on a beta app go live once checked.** `/watch-reports` publishes the fix itself instead of waiting for a preview.
+
 ## 0.64.0
 
 - **The wish owner makes their app live.** When you build an app for someone's wish, `/watch-reports` now stops once the first version is ready to try: it gives the app its logo and description, and tells the wish owner to tap **Make it live** when they're happy. You're no longer asked whether to put it live.
