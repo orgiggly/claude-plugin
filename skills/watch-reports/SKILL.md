@@ -103,6 +103,11 @@ The person who filed the report reads every note you write: on the report's page
   idea ("Thanks for the idea…", "Added: …"). Close one you won't build with `wont-fix`, and
   use `not-a-bug` only when the app already does it (the reporter reads "It already works
   this way"). `kind` is the reporter's own label: go by what the description asks.
+- **A bug in an app built for a wish is free to its owner.** When the report is on an app
+  built for a wish and it's something the build got wrong (not a new idea), add `--fix` to
+  the update that claims it. The work on it then stays off the owner's build bill, and the
+  claim doesn't wait for an unpaid one. If the update refuses `--fix` because the report
+  isn't on a wish's app, run it again without.
 
 How each moment reads:
 
@@ -136,7 +141,11 @@ one app overwrite each other. Builder sessions keep them apart:
   as soon as `create-org` has made it. Exit 2 names another live session holding it:
   that app's reports are that session's work, so leave the report and restart the watch (§5).
 - **A claim refused with exit 2** means another session claimed the report first, or
-  holds its app. Restart the watch without comment.
+  holds its app (but see the build bill, below). Restart the watch without comment.
+- **A claim refused because the build bill isn't paid** (exit 2, `Refused: <app>'s build bill
+  isn't paid yet …`): the report is the owner's change to a wish app whose bill is still
+  owed. Changes wait until it's paid, so don't build it, and don't close or note it. Tell
+  the user once that it's waiting for payment, then restart the watch.
 - **A stopped session's apps:** once `og session list` shows it lapsed (○, not seen for
   15 minutes), its holds and claims count for nothing, and a plain `og session hold`
   takes its app. `--take-over` is only for a session the user tells you has stopped but
@@ -226,7 +235,8 @@ JSON, pretty-printed over several lines (stdout); skip warnings also go to stder
      `wish: yes`): don't claim it here, follow **A wish** below instead.
   3. Run `og report update <ref> --status claimed --note "<one line for the reporter>"`
      (**Writing for the reporter** above: thank them, say you're on it). Exit 2 means
-     another session has it, or holds its app: restart the watch without comment.
+     another session has it, or holds its app: restart the watch without comment. An
+     exit 2 that says the build bill isn't paid is the exception above.
   4. If it's a duplicate, not a bug, something you won't fix, or something Orgiggly can't do yet:
      `og report update <ref> --status closed --resolution <duplicate|not-a-bug|wont-fix|not-yet> --note "<why, politely>"`,
      then restart the watch.
@@ -583,6 +593,7 @@ run won't see a reply. The user picks up what you left in a session of their own
 | The wish owner's app limit, a close existing app, drafted questions | leave it `new` and skip it |
 | A duplicate, not-a-bug, won't-fix or not-yet | never close it: leave it `new` and skip it |
 | A fix that removes records | don't claim it: leave it `new` and skip it |
+| A claim refused because the build bill isn't paid | leave it `new`, skip it, and name it in the summary as waiting for its owner to pay. Each run tries the claim once, which is how a paid bill gets noticed; never retry it within the run |
 | Any of these found only after the claim (records to remove, the app limit) | leave it `claimed`, write **Where I left off** in `{appname}/CLAUDE.md`, release the app and skip it |
 | Publishing a fix to an app not in beta (§4) | stop at `fixed-draft` with the preview note; never `promote-draft`. The user says yes later |
 | A fix or a first version on an app in beta | goes live once its checks pass, exactly as §4 and **A wish** step 6 say |

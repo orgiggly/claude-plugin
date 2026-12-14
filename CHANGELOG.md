@@ -3,6 +3,10 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.67.0
+
+- **A wish app's owner pays its build bill before asking for changes.** Once billing is on, `og report update … --status claimed` refuses the owner's change request on a wish app whose bill is unpaid, and `/watch-reports` leaves it waiting and tells you, instead of building it for free. Bug reports from anyone else go ahead as before.
+
 ## 0.66.0
 
 - **Scheduled builder runs.** Start the watcher as `/watch-reports drain` (add `auto-accept` to accept wishes that clearly fit) and it works through every report waiting without asking you anything, then stops. Anything it would have asked about stays waiting for you, a fix to an app not in beta waits as a draft for your yes, and a beta app's fix goes live. Run it from a scheduled task, twice a day, and the daily digest shows what it left.
