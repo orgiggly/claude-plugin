@@ -54,6 +54,9 @@ The bridge API (all on the global `OrgigglyWidget`):
 | `channel.postImage(dataUrl)` | Uploads an image (e.g. `canvas.toDataURL()`); the node's value becomes `{ url, ext }`. |
 | `channel.setFullscreen(on)` | Asks the app to make the widget fill the screen, or go back. |
 | `OrgigglyWidget.onCommand(name, (args) => …)` | Handles `sendToWidget(<node name>, name, args)` from an app script. |
+| `OrgigglyWidget.startMicrophone()` / `stopMicrophone()` | Starts or stops listening to the viewer's microphone (see **Listening to the microphone** below). Call `startMicrophone` from a tap. |
+| `OrgigglyWidget.onMicrophoneState((state) => …)` | The microphone's state: `on`, `off`, `declined`, `blocked` or `unavailable`. |
+| `OrgigglyWidget.onAudio((samples, sampleRate) => …)` | Microphone sound while the state is `on`: a `Float32Array` of mono samples in -1…1, about every 40 ms. |
 | `OrgigglyWidget.onReportState(() => state)` | Gives an issue report the widget's own state (JSON: the current step, score, selection). Called when someone files "Suggest a change…"; keep it small and leave out anything private. |
 
 The frame resizes to the page's height on its own; keep `body` auto-height.
@@ -81,6 +84,8 @@ The frame resizes to the page's height on its own; keep `body` auto-height.
 - **No embedded players or signed-in services.** A user widget always gets the
   strictest sandbox: YouTube or Spotify players, and the viewer's connected
   accounts, are not available inside it. Use the app's own video and embed nodes.
+- **No `getUserMedia`.** Browsers refuse the microphone and camera inside the
+  widget's frame. Use `startMicrophone` and `onAudio` instead; there is no camera.
 
 The plugin ships a starter page, `reference/examples/widget-hello.html`: params in,
 a value out, and an action.
@@ -113,6 +118,8 @@ a value out, and an action.
   `widgetVersion` needs only 5.
 - `embedsThirdPartyMedia` and `connections` are first-party only; the validator
   rejects them on a plugin with `widgetOwner`.
+- `devices: ["microphone"]` lets the widget ask for the microphone, and needs
+  `"minClientVersion": 9` (see **Listening to the microphone**).
 
 **Set `frameSize` whenever the widget's height is predictable.** On someone's first
 visit the frame starts 150px tall and jumps when the page reports its height, which
@@ -174,6 +181,41 @@ the parameter as `"type": "text"`):
 `data` block, or that has records in `objectInstances` (see `og reference data`).
 A list of the records elsewhere in the app is such a binding, so a widget that
 shows one record needs nothing more.
+
+### Listening to the microphone
+
+A widget can hear the viewer's microphone, for a tuner, a level meter or a
+clapping game. The page never opens the device itself: the app does, after asking
+the viewer in its own words, and passes the sound in.
+
+1. Declare it on the plugin: `"devices": ["microphone"]`, and set the app's
+   `"minClientVersion": 9` (or higher). An older app would never answer.
+2. Listen for the answers at load, then ask from a tap:
+
+```js
+OrgigglyWidget.onMicrophoneState((state) => showMicState(state));
+OrgigglyWidget.onAudio((samples, sampleRate) => detectPitch(samples, sampleRate));
+startButton.addEventListener("click", () => OrgigglyWidget.startMicrophone());
+stopButton.addEventListener("click", () => OrgigglyWidget.stopMicrophone());
+```
+
+The first time, the viewer sees an Orgiggly dialog naming the app ("Use your
+microphone?"), and the browser may ask as well. Their answer is remembered for
+this app in that browser, so the next visit goes straight to `on`. While it
+listens, the app shows "Microphone on" with a Stop button above the widget.
+
+| State | Meaning |
+|---|---|
+| `on` | Listening; `onAudio` is getting chunks. |
+| `off` | Stopped: your `stopMicrophone`, or the viewer pressed Stop. |
+| `declined` | The viewer said "Not now". Asking again on this page gets `declined` at once; offer a fallback. |
+| `blocked` | The browser or the device refused the microphone. |
+| `unavailable` | No microphone, or the plugin doesn't declare `devices`. |
+
+The sound arrives raw: no echo cancelling, noise suppression or automatic gain,
+so an instrument sounds as it is. Chunks are 2048 samples (about 43 ms at
+48 kHz). In the test harness no app answers, so the state never arrives: give the
+page a way to work without the microphone, and try the real thing in the app.
 
 ## Testing locally
 

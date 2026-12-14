@@ -3,6 +3,10 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.68.0
+
+- **Widgets can listen to the microphone.** Declare `devices: ["microphone"]` on a sandboxed widget's plugin, set `minClientVersion` to 9, and call `startMicrophone()` from the widget. Orgiggly asks the person first, naming your app, then streams the sound into the widget through `onAudio`, and `onMicrophoneState` tells you when it's on, off or refused. Good for tuners, meters and anything that hears. `og reference widgets` has the details.
+
 ## 0.67.0
 
 - **A wish app's owner pays its build bill before asking for changes.** Once billing is on, `og report update … --status claimed` refuses the owner's change request on a wish app whose bill is unpaid, and `/watch-reports` leaves it waiting and tells you, instead of building it for free. Bug reports from anyone else go ahead as before.

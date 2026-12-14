@@ -24,9 +24,12 @@ var OrgigglyWidget = (() => {
   var index_exports = {};
   __export(index_exports, {
     CONNECTION_PROVIDERS: () => CONNECTION_PROVIDERS,
+    MICROPHONE_STATES: () => MICROPHONE_STATES,
     connectWidget: () => connectWidget,
+    onAudio: () => onAudio,
     onCommand: () => onCommand,
     onConnection: () => onConnection,
+    onMicrophoneState: () => onMicrophoneState,
     onReportState: () => onReportState,
     onSnapshot: () => onSnapshot,
     postImage: () => postImage,
@@ -34,7 +37,9 @@ var OrgigglyWidget = (() => {
     requestConnect: () => requestConnect,
     requestConnectionRefresh: () => requestConnectionRefresh,
     runAction: () => runAction,
-    setFullscreen: () => setFullscreen
+    setFullscreen: () => setFullscreen,
+    startMicrophone: () => startMicrophone,
+    stopMicrophone: () => stopMicrophone
   });
 
   // ../widget-bridge/src/reportState.ts
@@ -982,6 +987,13 @@ var OrgigglyWidget = (() => {
 
   // ../widget-bridge/src/messages.ts
   var CONNECTION_PROVIDERS = ["spotify"];
+  var MICROPHONE_STATES = [
+    "on",
+    "off",
+    "declined",
+    "blocked",
+    "unavailable"
+  ];
 
   // ../widget-bridge/src/index.ts
   var post = (message) => window.parent.postMessage(message, "*");
@@ -1029,6 +1041,21 @@ var OrgigglyWidget = (() => {
   };
   var requestConnectionRefresh = (provider) => post({ kind: "connectionRefresh", provider });
   var requestConnect = (provider) => post({ kind: "connect", provider });
+  var startMicrophone = () => post({ kind: "microphone", on: true });
+  var stopMicrophone = () => post({ kind: "microphone", on: false });
+  var onParentMessage = (kind, listener) => {
+    const handler2 = (event) => {
+      if (event.source !== window.parent) return;
+      const data = event.data;
+      if (data && typeof data === "object" && data.kind === kind) {
+        listener(data);
+      }
+    };
+    window.addEventListener("message", handler2);
+    return () => window.removeEventListener("message", handler2);
+  };
+  var onMicrophoneState = (listener) => onParentMessage("microphoneState", (m) => listener(m.state));
+  var onAudio = (listener) => onParentMessage("audio", (m) => listener(m.samples, m.sampleRate));
   var connectWidget = (onInit) => {
     window.addEventListener("message", (event) => {
       if (event.source !== window.parent) return;
