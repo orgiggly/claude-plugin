@@ -1,4 +1,4 @@
-> **Some commands named here are the Orgiggly team's own tools and aren't in your `og`:** `og feature` and `og issues`. They explain where things come from; `og --help` lists what you can run.
+> **Some commands named here are the Orgiggly team's own tools and aren't in your `og`:** `og feature`, `og issues` and `og inbox`. They explain where things come from; `og --help` lists what you can run.
 
 # Orgiggly Ubiquitous Language
 
@@ -555,7 +555,7 @@ The `transitionRulesMirror` CF triggers on a config publish (`latestVersion`), e
 - **Issue report** — stored at `orgiggly/orgs/{owner}/{slug}/issueReports/{id}` with a screenshot and client context, addressed by its ref `{owner}/{slug}/{reportId}`. Its status runs `new → claimed → fixed-draft → published`, or `→ closed` from any state. Its optional **kind** is the chip the reporter picked, `problem` or `idea` (write-once; absent when they picked neither); an idea is an enhancement request, and the emails and `/issues` word its outcome as one. It is deliberately *not* called an "issue" (see the disambiguation below).
 - **Target org** — the org a report is about. Its creator and `adminUids` are the report's owners: they can read it and move its status.
 - **Watcher** — `og report watch` (it blocks until a `new` report exists, then exits), and by extension the session running `/watch-reports` around it. The watcher is the only thing that writes status.
-- **`issues` org** — the read-only system org `mock/issues`, aliased to `orgiggly.com/issues` (`/issues/{owner}~{slug}` for one org).
+- **`issues` org** — the read-only system org `mock/issues` (a house app), aliased to `orgiggly.com/issues` (`/issues/{owner}~{slug}` for one org).
 
 *How we say it:* "Dave filed a report on webberoonies from his phone; the watcher claimed it." • "Track it on the issues org."
 
@@ -601,6 +601,33 @@ The `transitionRulesMirror` CF triggers on a config publish (`latestVersion`), e
 *How we say it:* "Jean posted a wish; david accepted it and built it as `david/choir-rota`." • "The wish owner tries the first version before it goes live."
 
 *Anchor:* `packages/shared/src/types/wish.ts`, `cloud-functions/src/wishes.ts`, `orgs/mock/wishes/`
+
+### House app / Dave's accounts
+
+> A **house app** is an app Orgiggly makes and runs for itself, like a shop's house brand: the homepage and the pages the platform's own features live on.
+
+- **House app** — one of the list `HOUSE_APPS` (`packages/shared/src/houseApps.ts`): `mock/orgiggly` (the homepage, `/`), `mock/issues` (`/issues`), `mock/wishes` (`/wishes`), `mock/owner` (owner dashboard), `mock/user` (every `/{username}` page), `mock/blog` (`/blog`), `dave/docs` (`/docs`), `dave/guides` (`/guides`), `dave/pitch` (`/pitch`). Membership is by the list, never by namespace: three live under `dave`, and most `mock/` orgs are showcase apps, not house apps. The **system orgs** (`mock/issues`, `mock/wishes`, `mock/user`: the callable-backed ones) are a subset.
+- **Adding one** — "add /abc to house apps": read `orgiggly/namespace/abc` for the app the short address points at, and add an entry with that id and `alias: "abc"` (a small PR).
+- **Dave's accounts** — `MY_ACCOUNTS` beside it, `dave` and `david`: the accounts whose apps are "your apps" in `og inbox`.
+
+*How we say it:* "Add /abc to house apps." • "`dave/docs` is a house app, so its reports aren't in Your apps."
+
+*Anchor:* `packages/shared/src/houseApps.ts`
+
+### Inbox / Inbox buckets
+
+> **`og inbox`** counts every open report on the platform (status `new`, `claimed` or `fixed-draft`), each in exactly one **inbox bucket**, and lists the `new` ones in Dave's buckets: what needs triage.
+
+- **Buckets**, checked in this order: **Platform** (on `mock/issues`: platform reports and forwarded copies) → **Wish queue** (a wish on `mock/wishes`) → **House apps** → **Wishes you build** (the app's `builderUid` is one of Dave's accounts) → **Your apps** (owned by one of Dave's accounts, with no other builder) → **Other builders** (everything else, a count; `--others` lists them).
+- A forwarded original (resolution `forwarded`) is not counted: its copy is, in Platform.
+- **Needs triage** = `new`; **in hand** = `claimed` or `fixed-draft`; **asked** = in hand and waiting on the reporter's answers. A `new` report on an app of the Dave account the checkout's `og` isn't signed in as is marked `as <account>` and counted apart ("3 more on david's apps"): it's triaged signed in as that account.
+- **Ready to close** = in hand, with at least one GitHub issue or PR naming the report and every one of them closed or merged: the work has shipped and only the closing note is left. `og inbox` counts these apart and lists them under their own heading; `/end-work` closes them as it merges, and `/triage-reports` closes what it missed.
+- Each in-hand row listed (Ready to close by default, all of them with `--all` or `--bucket`) shows the GitHub issues and PRs whose body names it (`→ #3551 open`, `→ PR #3573 merged`, `→ no issue`).
+- `/triage-reports` works the inbox; the wish queue stays with `/watch-reports`.
+
+*How we say it:* "Platform's empty; two on your apps." • "That one's in Other builders, so it's Sam's to triage."
+
+*Anchor:* `packages/cli/src/services/inboxService.ts`, `.claude/skills/triage-reports/SKILL.md`
 
 ---
 

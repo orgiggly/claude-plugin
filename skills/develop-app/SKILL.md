@@ -1054,7 +1054,8 @@ og check-draft {username}/{appname}
 It validates the draft against the app's **real saved records** (the validator
 alone only sees the config) and, when Playwright is installed, opens the draft
 preview **signed out** in a headless browser. It reports, one line each: page
-errors, `undefined`/`NaN` showing on the page, and images that don't load.
+errors, `undefined`/`NaN` showing on the page, a red "Error in …" box in place of
+an input or other node (also after each `--tap` step), and images that don't load.
 Exit 1 means a problem — fix it and publish the draft again. Quote its output to
 the user, and say plainly what it does and doesn't cover:
 

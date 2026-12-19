@@ -3,6 +3,16 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.69.0
+
+- **Builds follow the wish's heads-up.** Before sending a wish, its owner reads a heads-up: what the first version will do, what it leaves out and what was assumed. `/watch-reports` now builds to that, and tells them in one plain line wherever the app turned out different.
+- **`og login` works with any Orgiggly account.** It opens orgiggly.com in your browser, where you sign in with email or Google. `og login --google` still signs in with Google directly.
+- **`og check-draft` catches a red "Error in …" box** in place of an input or other part of the page, after each `--tap` step too.
+- **A button that calls the server can say what it's waiting for.** Set `busyMessage` on a `callableButton` ("Reading your wish, this takes about 10 seconds") and it shows under the button while the call runs.
+- **The validator says when a server button needs a newer app.** A config whose `callableButton` names a recently added call must set `minClientVersion` high enough, so someone on an old copy of the app gets an update instead of an error.
+- **`data-seek` jumps a video to a time**, for chapter chips under a film in a Content node.
+- **Cloud environments:** the README now walks through adding your repo to the environment, so you can build from the Claude app on your phone.
+
 ## 0.68.0
 
 - **Widgets can listen to the microphone.** Declare `devices: ["microphone"]` on a sandboxed widget's plugin, set `minClientVersion` to 9, and call `startMicrophone()` from the widget. Orgiggly asks the person first, naming your app, then streams the sound into the widget through `onAudio`, and `onMicrophoneState` tells you when it's on, off or refused. Good for tuners, meters and anything that hears. `og reference widgets` has the details.

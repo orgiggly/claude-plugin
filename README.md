@@ -59,7 +59,7 @@ sessions". A personal Pro or Max plan doesn't need this.
 
 1. **Get a sign-in token.** Open
    [orgiggly.com/connect/cli](https://www.orgiggly.com/connect/cli), sign in
-   with Google and copy the token. (Already signed in on a computer? `og token`
+   with email or Google and copy the token. (Already signed in on a computer? `og token`
    prints the same thing.) Treat it like a password: anyone holding it can act
    as you on Orgiggly. If it leaks, run `og logout --everywhere` on any machine
    where you're signed in: every token and login for your account stops
@@ -75,7 +75,17 @@ sessions". A personal Pro or Max plan doesn't need this.
 
    - **Environment variables:** `OG_TOKEN=<your token>`. Anyone who can use the
      environment can read its variables, so keep it to yourself.
-   - **Network access:** Custom, allowing at least these domains:
+   - **Repositories:** add your repo. Every session in the environment then
+     starts with it, on the computer and in the Claude app on your phone. A
+     private repo only appears in the list once the Claude GitHub App can see
+     it: on the new-session screen, follow the repo button's "Install the Claude
+     GitHub App" link, choose **Only select repositories** and add the repo.
+   - **Network access:** **Full**. Then Claude can open each new version of
+     your app in a browser and check it, so a new app goes live as soon as it
+     checks out, with no preview step.
+
+     Rather keep Claude to a short list? Choose **Limited**, leave **Allow
+     package managers** ticked, and allow at least these domains:
 
      | Domain | Used for |
      |---|---|
@@ -88,22 +98,15 @@ sessions". A personal Pro or Max plan doesn't need this.
 
      Optional: `raw.githubusercontent.com` (the plugin's "update available"
      check), and `generativelanguage.googleapis.com` or `api.replicate.com` if
-     you generate logos with your own Gemini or Replicate key.
+     you generate logos with your own Gemini or Replicate key. Limited is
+     enough to build, test and publish, but an app also needs `www.google.com`
+     to get past its loading screen, so Claude can't check it in a browser: it
+     sends you a preview link and asks before each version goes live.
 
-     **Custom or Full?** Custom with this list is enough to build, test and
-     publish apps. The one thing it can't do is let Claude look at a draft in a
-     browser: an app also needs `www.google.com` to get past its loading screen,
-     so Claude says it couldn't check the draft and asks you to open the
-     preview link yourself. That's a good way to start while you get to know
-     the plugin. Once you trust it, set Network access to **Full**, which lets
-     Claude reach any site, and it checks each draft itself.
-
-3. **Start a session on your repo and type `/orgiggly`.** It's the same on-ramp
-   as on your own machine, minus the install steps. Nothing makes you pick a
-   repo, so check the repo button next to the environment name before you start.
-   A private repo only appears there once the Claude GitHub App can see it: follow
-   the picker's "Install the Claude GitHub App" link, choose **Only select
-   repositories**, add the repo, then refresh the list.
+3. **Start a session in the environment and type `/orgiggly`.** It's the same
+   on-ramp as on your own machine, minus the install steps. Your repo comes with
+   the environment, so after this first session you can build from the Claude
+   app on your phone: pick the environment and say what you want.
 
 **Your apps live on the repo's `main` branch.** The cloud machine is thrown away
 when the session ends, and each new session starts from `main`. So after each
@@ -129,7 +132,7 @@ line (for example, bump the number), save the environment, and start a new
 session. With `raw.githubusercontent.com` allowed, Claude tells you when a new
 version is out.
 
-**Check new versions on your own device.** With Custom network access, Claude's
+**Check new versions on your own device.** With Limited network access, Claude's
 browser check can't load your app from inside a cloud session, so it asks you
 to open the preview link once. With Full access it checks the draft itself.
 
@@ -169,10 +172,13 @@ rather than hanging: add that domain to the environment and try again.
     sessions that used the plugin. That file never leaves your machine unless
     you send feedback.
 - **The `og` CLI** only goes online when Claude runs one of its commands:
-  - `og login` signs you in with Google in your browser (`accounts.google.com`,
-    `oauth2.googleapis.com`), after fetching Orgiggly's sign-in settings from
-    `www.orgiggly.com/cli/oauth-client.json`. It keeps the resulting credential
-    in `~/.orgiggly/`.
+  - `og login` opens `www.orgiggly.com/connect/cli` in your browser, where you
+    sign in with email or Google. The page sends the sign-in back to `og` on
+    your own computer (`127.0.0.1`), encrypted so your browser history never
+    holds it. It keeps the resulting credential in `~/.orgiggly/`.
+    `og login --google` signs in with Google directly instead
+    (`accounts.google.com`, `oauth2.googleapis.com`), after fetching Orgiggly's
+    sign-in settings from `www.orgiggly.com/cli/oauth-client.json`.
   - Every other command reads and writes your apps on Orgiggly's backend
     (Firebase: Auth, Realtime Database, Storage and Cloud Functions) as you,
     under the same security rules as the website. An app's config, data and

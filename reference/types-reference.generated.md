@@ -1548,7 +1548,7 @@ type CallableButtonOptions = CommonOptions & {
    * `socialUnfollow`: Stops following a person. Args: targetUid
    * `socialLike`: Likes an app. Args: orgId, the username/orgName pair
    * `socialUnlike`: Removes the caller's like from an app. Args: orgId
-   * A server-vetted allow-list, not a free-text name: adding a callable is a code change in both the web dispatcher and the admin picker.
+   * A server-vetted allow-list, not a free-text name: adding a callable is a code change in both the web dispatcher and the admin picker. An app older than a callable can't run it, so a config naming one added since the client gate must set `minClientVersion` to at least that callable's CALLABLE_MIN_CLIENT_VERSION entry (the validator says which).
    */
   functionName: "setUserProfile" | "triggerWorldcupSync" | "socialFollow" | "socialUnfollow" | "socialLike" | "socialUnlike";
   /**
@@ -1596,6 +1596,14 @@ type CallableButtonOptions = CommonOptions & {
    * Worth setting whenever `onSuccessNavigate` is not, or a successful call looks like nothing happening.
    */
   successMessage?: string;
+  /**
+   * Optional line shown under the button while the call runs, saying what the person is waiting for. Can be a formula or template string. Shown for the contained, outlined and text variants; menu and pill show only their spinner.
+   * A line under the button while the call runs.
+   * Template string: an `@` prefix makes the value a backtick template, so `${...}` interpolates; a plain string with no `@` is used verbatim.
+   * Worth setting on a call that takes more than a second or two, such as one that asks AI to read something: say what is happening and roughly how long, so the spinner alone does not look stuck.
+   * Examples: Reading your wish, this takes about 10 seconds
+   */
+  busyMessage?: string;
   /**
    * Button style. Filled buttons span the full width; outlined and text buttons size to their label, so several can sit in a row; menu shows only a ⋮ icon that opens a menu holding the action; pill is a compact rounded button with its own backing, for sitting over an image. Menu and pill report errors in a snackbar.
    * `contained`: A filled button across the full width, for a page's main action

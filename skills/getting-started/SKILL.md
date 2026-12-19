@@ -112,7 +112,8 @@ before doing anything else.
 - **"Not signed in", in a cloud session** (`CLAUDE_CODE_REMOTE` is `true`) →
   there's no browser to sign in with, so it's a token instead. Say:
 
-  > Open **orgiggly.com/connect/cli**, sign in with Google, and copy the token.
+  > Open **orgiggly.com/connect/cli**, sign in with email or Google, and copy the
+  > token.
   > Add it to this cloud environment's environment variables as
   > `OG_TOKEN=<the token>`, so every future session starts signed in. Treat it
   > like a password.
@@ -123,15 +124,16 @@ before doing anything else.
   `/orgiggly` there.
 
 - **"Not signed in"** (exit 1) → say in one line that Orgiggly runs entirely as
-  *them* — their own Google account, their own apps — then **run it yourself**:
+  *them* — their own Orgiggly account (email or Google), their own apps — then
+  **run it yourself**:
 
   ```bash
   og login
   ```
 
-  You can do this: `og login` opens **their** browser for Google sign-in and
-  waits for the callback, then stores a credential under `~/.orgiggly/`. Don't
-  pre-emptively hand it over because you "can't open a browser" — the command
+  You can do this: `og login` opens **their** browser at orgiggly.com, where they
+  sign in with email or Google and tap Continue. It waits for that, then stores
+  a credential under `~/.orgiggly/`. Don't pre-emptively hand it over because you "can't open a browser" — the command
   opens it, not you. Tell them a browser tab is about to open, then run it.
 
   Only if it **exits non-zero without having opened a browser** do you hand it

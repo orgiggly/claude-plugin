@@ -424,6 +424,7 @@ var OrgigglyWidget = (() => {
       targetStyle.cssText = sourceStyle.cssText;
       targetStyle.transformOrigin = sourceStyle.transformOrigin;
     } else {
+      const decls = [];
       getStyleProperties(options).forEach((name) => {
         let value = sourceStyle.getPropertyValue(name);
         if (name === "font-size" && value.endsWith("px")) {
@@ -436,8 +437,12 @@ var OrgigglyWidget = (() => {
         if (name === "d" && clonedNode.getAttribute("d")) {
           value = `path(${clonedNode.getAttribute("d")})`;
         }
-        targetStyle.setProperty(name, value, sourceStyle.getPropertyPriority(name));
+        if (value !== "") {
+          decls.push(name + ":" + value + (sourceStyle.getPropertyPriority(name) ? " !important" : ""));
+        }
       });
+      const inline = targetStyle.cssText;
+      targetStyle.cssText = (inline ? inline + ";" : "") + decls.join(";");
     }
   }
   function cloneInputValue(nativeNode, clonedNode) {
