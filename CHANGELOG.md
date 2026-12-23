@@ -3,6 +3,10 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.71.0
+
+- **A wish's owner can swap an assumption before sending.** Each assumption in the drafted spec can offer up to three alternatives; picking one swaps the line and sends the spec marked as tweaked. `og report show` lists each swap (`swapped: <ours> → <theirs>`), and `/watch-reports` builds to the swapped lines and checks they still fit together.
+
 ## 0.70.0
 
 - **Builds follow the agreed spec.** Before sending a wish, its owner now reads a spec drafted from their words and sends it as it is, tweaks it by hand, or sends their own words instead. `og report show` prints what they agreed, and `/watch-reports` builds to it.
