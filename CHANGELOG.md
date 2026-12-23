@@ -3,6 +3,10 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.70.0
+
+- **Builds follow the agreed spec.** Before sending a wish, its owner now reads a spec drafted from their words and sends it as it is, tweaks it by hand, or sends their own words instead. `og report show` prints what they agreed, and `/watch-reports` builds to it.
+
 ## 0.69.0
 
 - **Builds follow the wish's heads-up.** Before sending a wish, its owner reads a heads-up: what the first version will do, what it leaves out and what was assumed. `/watch-reports` now builds to that, and tells them in one plain line wherever the app turned out different.
