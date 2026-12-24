@@ -375,12 +375,15 @@ name within 40, and each note on one line, except the short summary at step 6.
 
    An auto-accept adds `--auto-accepted`, which records that nobody was asked.
 
-5. **Build** one new app under `{username}` with `develop-app`, from the approved brief,
+5. **Build** one new app with `develop-app`, from the approved brief,
    in its own folder (`{newapp}/`). Pick the app name yourself. Create it **for the wish**:
    `og create-org {username} {newapp} --data "{newapp}/config.json" --draft --for-wish <ref>`.
-   It lives in your namespace but belongs to the wish owner, so it counts against their
-   plan, never yours; you stay its builder. Hold it straight away:
-   `og session hold {username}/{newapp} --folder {newapp}`. If it's refused because the wish owner has no
+   The app is made in the **wish owner's** namespace, not yours, and belongs to them, so it
+   counts against their plan; you stay its builder. `create-org` prints the real id
+   (`Created jean/{newapp}, in the wisher's namespace`): that is `{wisher}/{newapp}` below,
+   and what develop-app calls `{username}/{appname}`. If the wish owner already has an app
+   with that name, pick another name and run it again. Hold it straight away:
+   `og session hold {wisher}/{newapp} --folder {newapp}`. If it's refused because the wish owner has no
    free app slot, say so in one `AskUserQuestion` and stop: don't build it as your own app.
    Don't touch the wishes app, any other app, or any file outside that folder.
 6. **First version.** Once develop-app's draft is created and `og check-draft` passes,
@@ -388,7 +391,7 @@ name within 40, and each note on one line, except the short summary at step 6.
    - give it a logo (develop-app's **Logo**), so the wish owner sees it as it will look;
    - give it a description, the line under the app's card (a new app can't go live
      without one; write it from the wish, as develop-app's Step 6 says):
-     `og set-org-meta {username}/{newapp} --description "<what someone does with it>"`.
+     `og set-org-meta {wisher}/{newapp} --description "<what someone does with it>"`.
 
    Then record the app and send the wish owner a **short summary of what you built**:
    2 to 5 short lines, written for them, not a developer. Say what the app does and what to
@@ -405,21 +408,21 @@ name within 40, and each note on one line, except the short summary at step 6.
    the wish stays `claimed` and the wisher hears nothing until the app is really live.
 
    ```bash
-   og promote-draft {username}/{newapp}
-   og report update <ref> --status published --app {username}/{newapp} --note "Allotment Swap lets your plot neighbours list spare seedlings and produce, and ask for what they need.
+   og promote-draft {wisher}/{newapp}
+   og report update <ref> --status published --app {wisher}/{newapp} --note "Allotment Swap lets your plot neighbours list spare seedlings and produce, and ask for what they need.
    Try adding something you have spare, then look at the Wanted list."
    ```
 
    The wish owner gets a "Your app is ready" email with a button to the app. Tell the user
-   in one line that it's live: `https://orgiggly.com/{username}/{newapp}`. Release the app
-   (`og session release {username}/{newapp}`) and **go back to watching** (§5).
+   in one line that it's live: `https://orgiggly.com/{wisher}/{newapp}`. Release the app
+   (`og session release {wisher}/{newapp}`) and **go back to watching** (§5).
 
    **Not in beta** (the draft save printed no such line; never assume it did): end the
    note by telling them it's theirs to make live, and move the wish to `fixed-draft`, then
    step 7:
 
    ```bash
-   og report update <ref> --status fixed-draft --app {username}/{newapp} --note "Allotment Swap lets your plot neighbours list spare seedlings and produce, and ask for what they need.
+   og report update <ref> --status fixed-draft --app {wisher}/{newapp} --note "Allotment Swap lets your plot neighbours list spare seedlings and produce, and ask for what they need.
    Try adding something you have spare, then look at the Wanted list.
    When you're happy with it, tap Make it live."
    ```
@@ -429,10 +432,10 @@ name within 40, and each note on one line, except the short summary at step 6.
    moves the wish to `published` itself. So for a wish app not in beta, never run
    `promote-draft` and never ask the user whether to make it live. If the owner never taps
    it, do nothing: the builder's daily digest shows the wish as waiting on them. Release
-   the app (`og session release {username}/{newapp}`) and **go back to watching** (§5).
+   the app (`og session release {wisher}/{newapp}`) and **go back to watching** (§5).
 
    Either way, from now on the wish owner asks for changes from inside their app, as
-   ordinary reports on `{username}/{newapp}`, which this loop already covers.
+   ordinary reports on `{wisher}/{newapp}`, which this loop already covers.
 
 **Declining.** Every decline carries a kind one-line note, and a closed wish frees its
 owner to post another:

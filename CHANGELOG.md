@@ -3,6 +3,11 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.73.0
+
+- **An app you build for a wish now lives in the wisher's namespace.** `og create-org … --for-wish <ref>` makes `jean/choir` rather than `you/choir`, and prints the id to use from then on. You're still its builder and an admin. Apps you've already built stay where they are. Older versions of the plugin can't create a wish's app any more, so update before you build one.
+- **The claude.ai connector can change a wish app you build**, by its full id (`jean/choir`).
+
 ## 0.72.0
 
 - **`og report show` says when a wish's owner swapped assumptions and then edited the spec by hand.** The swaps still show which lines started as our alternatives; the text is theirs, and `/watch-reports` builds to it.
