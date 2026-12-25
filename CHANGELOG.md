@@ -3,6 +3,10 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.74.0
+
+- **With auto-accept on, `/watch-reports` holds fewer wishes for you.** It no longer stops because a wish was rated "talk first", or because a similar public app exists: it borrows what works from that app and builds the wisher their own. A wish sent with its spec is built from the spec, with no questions. It still holds a wish that needs something Orgiggly can't do, has no free app slot, or could put unsuitable words on the public page.
+
 ## 0.73.0
 
 - **An app you build for a wish now lives in the wisher's namespace.** `og create-org … --for-wish <ref>` makes `jean/choir` rather than `you/choir`, and prints the id to use from then on. You're still its builder and an admin. Apps you've already built stay where they are. Older versions of the plugin can't create a wish's app any more, so update before you build one.
