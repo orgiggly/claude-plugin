@@ -3,6 +3,13 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.76.0
+
+- **A `selectInput` can take several answers.** Set `variant: "multiple"` and people can pick as many options as they like: a dropdown with ticks, a type-to-filter box, or a list of checkboxes with `idiom: "radio"`. The input's value is a list, empty once cleared. Before, it drew a pick-one dropdown whatever you set.
+- **The `realtime` reference explains `presence`:** how a live app shows who is here and who has gone away, what gets written and when, and how to remove a player who doesn't come back.
+- **Going back returns you to where you were in a long list**, with the browser's Back button or an action that calls `back()`. A screen opened with `navigate()` starts at the top.
+- **App tests accept `$variant` in `context`**, spelled the way your config reads it.
+
 ## 0.75.0
 
 - **A button that calls the server can be greyed out until it's ready.** Set `disabled` on a `callableButton` to `true` or a formula, such as `@trim(wish) == ''`, and taps do nothing while it's true. Older copies of the app ignore it, so the call itself must still refuse bad input.

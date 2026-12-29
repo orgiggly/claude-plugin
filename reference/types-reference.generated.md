@@ -1024,12 +1024,12 @@ type SelectInputOptions = InputOptions & {
   type: "selectInput";
   /**
    * `single`: The user picks one option
-   * `multiple`: The user can pick several options
+   * `multiple`: The user can pick several options; the value is a list
    */
   variant?: "single" | "multiple" | string;
   /**
    * `select`: Dropdown menu — the default
-   * `radio`: Every option visible as a radio button; best for two to four choices
+   * `radio`: Every option visible as a radio button (a checkbox when the variant is multiple); best for two to four choices
    * `combobox`: Type-to-filter box; best when the list is long
    * On touch devices a combobox renders as the plain dropdown instead, so focusing it never pops the virtual keyboard. Type-ahead is a desktop affordance.
    */

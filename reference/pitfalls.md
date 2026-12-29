@@ -100,8 +100,8 @@ Traps per node type: things a config can say that validate but don't behave the 
 
 - The choices go in `pickerValues`, never `options`. Each is a plain string (`["Small", "Medium", "Large"]`), or an object `{id, label}` when the stored value differs from the text shown; add `group` to divide a long list. The input's value is the string, or the picked option's `id`.
 - A select input has no `dataType`. To offer records, map them in a formula: `"pickerValues": "@filter($data.Team, true).map((t) => ({id: t.id, label: t.name}))"`, which stores the picked record's `id`.
-- It picks ONE value. There is no `multi` field, and `variant: "multiple"` passes validation but still renders a pick-one dropdown, so for "pick any of these" write one `booleanInput` per choice.
-- `idiom` sets the look: `"select"` (the default dropdown), `"radio"` for two to four choices, `"combobox"` (type to filter) for a long list.
+- It picks ONE value unless you set `variant: "multiple"` (there is no `multi` field). Then the input's value is a LIST of the picked strings or `id`s, `[]` once cleared: test it with `teams.includes('red')` or `length(teams) > 0`, never `teams == 'red'`, and save it to a `list<text>` field.
+- `idiom` sets the look: `"select"` (the default dropdown), `"radio"` for two to four choices (checkboxes when `variant` is `"multiple"`), `"combobox"` (type to filter) for a long list.
 
 ## Content node pitfalls
 

@@ -64,6 +64,21 @@ A `botActor` is a helperType beside `transitionRule` (same `promptHidden` + `ui.
 - **The mirror lives UNDER `transitionRules` (`transitionRules/botActors/{watchType}`) to inherit its admin-only RTDB lock** — no `database.rules.json` change, no rules deploy. Any new top-level mirror key still has to be added to `runRulesMirror`'s named-key `update()` literal AND the `Mirror` type.
 - **A phase a TIMER can close, or that bots must act in simultaneously, resolves in a Dealer botActor's onWrite rule.** A timer can't read the rail and the botActor writes ONE move per Game write for ONE seat — so HoV's pineapple Seal applies the bots' discards itself, and a fold-out (the shot clock can fold the last opponent) stops at `turnPhase: "foldOut"` for a Dealer Settle that reads every pile. An existing public rule can gain a conditional private side: a gated `privateReadUids`, condition `!due || readOk`, and `nextPrivate: due ? piles : {}` — `{}` writes nothing. (#2211, #2216)
 
+## Presence: who is here, and who has gone (`presence` app variable)
+
+Declare a top-level `variable` node named exactly `presence`, and set it when a player joins. The platform does the rest; nothing else in the app writes `online` or `awayAt`.
+
+```
+setAppValue("presence", {path: "Player/" + pid, value: {name: nm, gameId: code, joinedAt: now()}})
+```
+
+- **What it writes.** While this device is connected, the record at `path` is `value` plus `online: true`. When the connection drops (tab closed, network lost, phone locked), the server sets `online: false` and `awayAt` (a number: server time in milliseconds) and keeps the rest. Declare `online` (boolean) and `awayAt` (number) on the type.
+- **When it writes again.** On load, on every reconnect, when `value` changes, and when another device sharing the record marks it away. The variable survives a reload, so the player comes back by themselves, and a record a timer deleted while they were away is created again.
+- **Each write REPLACES the whole record with `value`.** `awayAt` goes, `createdAt` is stamped afresh, and any other field a script or rule put on the record is lost. Keep everything the record needs in `value`, and keep scores and seats on another record (the `Game`). Sort a roster on your own `joinedAt`, not `createdAt`.
+- **To leave, `setAppValue("presence", "")`.** That marks the record away at once (`online: false`, `awayAt`). It does NOT delete it, so clear the app's own room code too, and let the timer below remove it. Pointing `presence` at another path marks the old record away the same way.
+- **Remove or forfeit a player who stays away with an `onTimer` rule.** Leaving someone 5 minutes to come back: `{trigger: "onTimer", targetType: "Player", endOfLife: true, dueAt: "@$target.online == false ? $target.awayAt + 300000 : null", condition: "@$target.online == false", next: "@null"}`. Coming back makes `dueAt` null, which cancels it. In `og sim`, write `{online: false, awayAt: …}` to the record yourself to play a disconnect.
+- **Use this or `removeRealtimeOnDisconnect` for a record, not both.** That one deletes the record the moment the connection drops, so a locked phone loses its seat.
+
 ## Authoring the org config side
 
 - **An `onTimer` rule cannot read (`privateReadUids` is rejected: `transition-private-read-timer`) or write (`commitGuarded` never evaluates `nextPrivate` on the timer path) the private rail — so deal every per-player secret at Start and have the timer write only PUBLIC state for the next `onWrite` rule to fold in.** `dave/bandwagon` deals briefs to every seat inside `Start the session`'s `nextPrivate`; its timer (`Fill a stalled line`, onTimer) appends a filler line to a public `pendingFillers` array and can flip `phase` to `closing`, and `Write a line` (onWrite) reads $private + pendingFillers together to build the final lyric list.

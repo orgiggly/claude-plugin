@@ -76,12 +76,13 @@ leaveGroup({groupKey: curTabId})
 setAppValue(key: string, value: any): void
 ```
 
-Writes an app-level value to the given pointer key (relative to the app root). The value persists across reloads via the existing localStorage AppInstance rail. Use this for 'remember who I am' / 'remember last choice' identity write-back — at the end of a flow, or straight from a Content action's script.
+Writes an app-level value to the given pointer key (relative to the app root). The value persists across reloads via the existing localStorage AppInstance rail. Use this for 'remember who I am' / 'remember last choice' identity write-back — at the end of a flow, or straight from a Content action's script. One name is special: in a live (realtime) app, setting the `presence` variable to `{path: "Player/" + pid, value: {…}}` makes the platform keep that record marked `online` while this device is connected, and away when it isn't; `""` stops it.
 
 **Examples:**
 
 ```
 setAppValue("whoAmI", AuthorId)
+setAppValue("presence", {path: "Player/" + pid, value: {name, gameId: roomCode}})
 ```
 
 ### `setPresenceContext` _(async)_
@@ -285,7 +286,7 @@ entry = pushRealtime("Drawing", {url: image.url, gameId: roomCode})
 removeRealtimeOnDisconnect(path: string): void
 ```
 
-Registers a server-side rule that DELETES the realtime record at `path` (shaped `{Type}/{recordId}`, relative to the org's realtime root) when this client's connection drops — e.g. the tab closes or the network is lost. Call it right after `setRealtime` creates the record you want auto-cleaned (a player keyed by identity), so a player who leaves vanishes from the live roster instead of stranding it. You may only auto-remove records you own. The deletion is queued by the realtime server and fires on disconnect, not immediately — it is the wrong tool for removing a record right now.
+Registers a server-side rule that DELETES the realtime record at `path` (shaped `{Type}/{recordId}`, relative to the org's realtime root) when this client's connection drops — e.g. the tab closes or the network is lost. Call it right after `setRealtime` creates the record you want auto-cleaned (a player keyed by identity), so a player who leaves vanishes from the live roster instead of stranding it. You may only auto-remove records you own. The deletion is queued by the realtime server and fires on disconnect, not immediately — it is the wrong tool for removing a record right now. A phone that locks its screen counts as a disconnect too, so for a player who should get their seat back, use the `presence` variable instead (see `setAppValue`).
 
 **Examples:**
 
@@ -583,12 +584,13 @@ leaveGroup({groupKey: curTabId})
 setAppValue(key: string, value: any): void
 ```
 
-Writes an app-level value to the given pointer key (relative to the app root). The value persists across reloads via the existing localStorage AppInstance rail. Use this for 'remember who I am' / 'remember last choice' identity write-back — at the end of a flow, or straight from a Content action's script.
+Writes an app-level value to the given pointer key (relative to the app root). The value persists across reloads via the existing localStorage AppInstance rail. Use this for 'remember who I am' / 'remember last choice' identity write-back — at the end of a flow, or straight from a Content action's script. One name is special: in a live (realtime) app, setting the `presence` variable to `{path: "Player/" + pid, value: {…}}` makes the platform keep that record marked `online` while this device is connected, and away when it isn't; `""` stops it.
 
 **Examples:**
 
 ```
 setAppValue("whoAmI", AuthorId)
+setAppValue("presence", {path: "Player/" + pid, value: {name, gameId: roomCode}})
 ```
 
 ### `setPresenceContext` _(async)_
@@ -792,7 +794,7 @@ entry = pushRealtime("Drawing", {url: image.url, gameId: roomCode})
 removeRealtimeOnDisconnect(path: string): void
 ```
 
-Registers a server-side rule that DELETES the realtime record at `path` (shaped `{Type}/{recordId}`, relative to the org's realtime root) when this client's connection drops — e.g. the tab closes or the network is lost. Call it right after `setRealtime` creates the record you want auto-cleaned (a player keyed by identity), so a player who leaves vanishes from the live roster instead of stranding it. You may only auto-remove records you own. The deletion is queued by the realtime server and fires on disconnect, not immediately — it is the wrong tool for removing a record right now.
+Registers a server-side rule that DELETES the realtime record at `path` (shaped `{Type}/{recordId}`, relative to the org's realtime root) when this client's connection drops — e.g. the tab closes or the network is lost. Call it right after `setRealtime` creates the record you want auto-cleaned (a player keyed by identity), so a player who leaves vanishes from the live roster instead of stranding it. You may only auto-remove records you own. The deletion is queued by the realtime server and fires on disconnect, not immediately — it is the wrong tool for removing a record right now. A phone that locks its screen counts as a disconnect too, so for a player who should get their seat back, use the `presence` variable instead (see `setAppValue`).
 
 **Examples:**
 
@@ -986,12 +988,13 @@ leaveGroup({groupKey: curTabId})
 setAppValue(key: string, value: any): void
 ```
 
-Writes an app-level value to the given pointer key (relative to the app root). The value persists across reloads via the existing localStorage AppInstance rail. Use this for 'remember who I am' / 'remember last choice' identity write-back — at the end of a flow, or straight from a Content action's script.
+Writes an app-level value to the given pointer key (relative to the app root). The value persists across reloads via the existing localStorage AppInstance rail. Use this for 'remember who I am' / 'remember last choice' identity write-back — at the end of a flow, or straight from a Content action's script. One name is special: in a live (realtime) app, setting the `presence` variable to `{path: "Player/" + pid, value: {…}}` makes the platform keep that record marked `online` while this device is connected, and away when it isn't; `""` stops it.
 
 **Examples:**
 
 ```
 setAppValue("whoAmI", AuthorId)
+setAppValue("presence", {path: "Player/" + pid, value: {name, gameId: roomCode}})
 ```
 
 ### `setPresenceContext` _(async)_
@@ -1195,7 +1198,7 @@ entry = pushRealtime("Drawing", {url: image.url, gameId: roomCode})
 removeRealtimeOnDisconnect(path: string): void
 ```
 
-Registers a server-side rule that DELETES the realtime record at `path` (shaped `{Type}/{recordId}`, relative to the org's realtime root) when this client's connection drops — e.g. the tab closes or the network is lost. Call it right after `setRealtime` creates the record you want auto-cleaned (a player keyed by identity), so a player who leaves vanishes from the live roster instead of stranding it. You may only auto-remove records you own. The deletion is queued by the realtime server and fires on disconnect, not immediately — it is the wrong tool for removing a record right now.
+Registers a server-side rule that DELETES the realtime record at `path` (shaped `{Type}/{recordId}`, relative to the org's realtime root) when this client's connection drops — e.g. the tab closes or the network is lost. Call it right after `setRealtime` creates the record you want auto-cleaned (a player keyed by identity), so a player who leaves vanishes from the live roster instead of stranding it. You may only auto-remove records you own. The deletion is queued by the realtime server and fires on disconnect, not immediately — it is the wrong tool for removing a record right now. A phone that locks its screen counts as a disconnect too, so for a player who should get their seat back, use the `presence` variable instead (see `setAppValue`).
 
 **Examples:**
 
