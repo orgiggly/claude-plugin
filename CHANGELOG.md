@@ -3,6 +3,12 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.75.0
+
+- **A button that calls the server can be greyed out until it's ready.** Set `disabled` on a `callableButton` to `true` or a formula, such as `@trim(wish) == ''`, and taps do nothing while it's true. Older copies of the app ignore it, so the call itself must still refuse bad input.
+- **New formula `trim(text)`** strips spaces from both ends of a text, so a box holding only spaces counts as empty. Empty or missing text gives an empty text.
+- **A resting app no longer uses one of your plan's slots.** Rest an app on your page (orgiggly.com/<your username>) to make room; nothing in it is lost. `og whoami` lists resting apps separately, and says you can do this when you reach your app limit.
+
 ## 0.74.0
 
 - **With auto-accept on, `/watch-reports` holds fewer wishes for you.** It no longer stops because a wish was rated "talk first", or because a similar public app exists: it borrows what works from that app and builds the wisher their own. A wish sent with its spec is built from the spec, with no questions. It still holds a wish that needs something Orgiggly can't do, has no free app slot, or could put unsuitable words on the public page.

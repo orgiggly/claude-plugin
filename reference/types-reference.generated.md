@@ -1605,6 +1605,13 @@ type CallableButtonOptions = CommonOptions & {
    */
   busyMessage?: string;
   /**
+   * Greys the button and ignores taps while true; a formula in the button's scope. Older apps ignore it, so the callable must still refuse bad input.
+   * `true`: The button is greyed and does nothing
+   * `false`: The button can be tapped (default)
+   * Examples: @trim(wish) == ''
+   */
+  disabled?: boolean | string;
+  /**
    * Button style. Filled buttons span the full width; outlined and text buttons size to their label, so several can sit in a row; menu shows only a ⋮ icon that opens a menu holding the action; pill is a compact rounded button with its own backing, for sitting over an image. Menu and pill report errors in a snackbar.
    * `contained`: A filled button across the full width, for a page's main action
    * `outlined`: An outlined button sized to its label, for secondary actions like Follow

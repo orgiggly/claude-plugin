@@ -1,4 +1,4 @@
-> **Shared helpers may already exist as a function library** — a published set of `function`/`const` nodes several apps pin. `og reference libraries` lists them with each member's signature; pin one with `og library sync` rather than hand-rolling the same helper.
+> **Shared helpers may already exist as a function library** (`function`/`const` nodes several apps pin). `og reference libraries` lists them with signatures; pin one with `og library sync` instead of rewriting it.
 
 <!-- Auto-generated from formulaModel.json. Do not edit manually. -->
 
@@ -72,6 +72,7 @@ Arrow functions (`=>`) are first-class values: `(x) => x * 2` evaluates to a lam
 - `clamp(n, lo, hi)` - A number limited to the range lo..hi. A missing bound is no limit on that side; a missing number gives nothing.
 - `upper(string)` - Uppercase a string (non-strings are coerced to string first; null/undefined → empty string).
 - `lower(string)` - Lowercase a string (non-strings are coerced to string first; null/undefined → empty string).
+- `trim(string)` - Strip whitespace from both ends of a string (null/undefined gives an empty string). trim(wish) == '' is true for a blank box.
 - `floor(number: number)` - Largest integer ≤ the number (rounds toward -∞). Use for integer division: floor(a / b). Non-numbers are coerced.
 - `ceil(number: number)` - Smallest integer ≥ the number (rounds toward +∞).
 - `round(number: number)` - Round to the nearest integer (halves round toward +∞).
