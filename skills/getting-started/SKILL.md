@@ -245,20 +245,21 @@ Then stop. They have a working app; let them enjoy it.
 
 ### If they ask about plans, more apps, or custom domains
 
-The free plan includes **1 app**. The paid plan is **$10/month (or $100/year)
-for up to 5 apps**, and £8 / €9 / 99 kr a month where one of those is the
-user's currency: Stripe's checkout shows them their local price. If they want to upgrade, `og upgrade` (or
-`og upgrade --annual`) prints a Stripe checkout link. Pass it on and say they
+The free allowance is **1 app**. For more, an **app pass** lasts 30 days and is
+paid once, unless they ask it to renew: **Small $5 for 5 apps, Medium $10 for 20,
+Large $20 for unlimited**, each with more records and storage too. `og upgrade`
+lists the passes with today's prices; checkout charges pounds, euros or kronor
+where one of those is the user's currency. When they pick one, `og upgrade
+medium` (or `small`, `large`; add `--renew` only if they ask) prints a Stripe
+checkout link. Pass it on and say they
 pay on Stripe's page, since nothing is charged until then; never open it
-yourself. When they've paid, Stripe's page tells them to come back to this
-conversation; then re-run `og whoami`. Credits work the same way:
+yourself. Once they say they've paid, re-run `og whoami`: the pass shows
+there a few seconds after payment. Credits work the same way:
 `og buy-credits` lists the packs, and `og buy-credits --pack <n>` prints the
-link for one. The packs are priced in dollars while the plan is in pounds:
-quote each as it is listed, without converting. The Upgrade button on
-`orgiggly.com/admin` does the same. `og whoami`'s `apps:` line shows where they
-stand.
-There are no custom domains. For more than 5 apps, point them at
-**dave@orgiggly.com**.
+link for one. Quote packs and passes as they are listed, without converting.
+`orgiggly.com/passes` sells the same passes. `og whoami`'s `apps:` line shows
+where they stand.
+There are no custom domains.
 
 Don't pitch: raise this only if *they* bring it up, or when `develop-app` finds
 them at the limit before a new app. Never up front.

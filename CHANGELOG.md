@@ -3,6 +3,14 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.77.0
+
+- **`og upgrade` sells app passes instead of the monthly plan.** It lists three passes, each 30 days of more apps, records and storage, paid once: Small $5 for 5 apps, Medium $10 for 20, Large $20 for unlimited. `og upgrade small` (or `medium`, `large`) prints a Stripe checkout link; add `--renew` only if you want it to renew every 30 days. Already on a pass? Move to a bigger one the same way, with credit for the days left. orgiggly.com/passes sells the same passes.
+- **New host function `openUrl(url)`** sends people to another address in the same tab: a payment page, another site, or a path here such as `/passes`. It works in content actions and a `callableButton`'s `onSuccessScript`, since it needs a tap.
+- **`/watch-reports` handles an owner's review:** up to 20 short notes about an app, sent together as one report. `og report show` prints them numbered and saves each note's pictures. Claude does all the notes it can in one draft, and says what happened to each by its number.
+- **A guest who signs in keeps their records and seats in a live app.** Their records move to their account, so store a player's uid as its own field.
+- **Rule modules have a CPU budget:** all the calls one move makes share 1 second of CPU, on top of the 500 ms limit per call.
+
 ## 0.76.0
 
 - **A `selectInput` can take several answers.** Set `variant: "multiple"` and people can pick as many options as they like: a dropdown with ticks, a type-to-filter box, or a list of checkboxes with `idiom: "radio"`. The input's value is a list, empty once cleared. Before, it drew a pick-one dropdown whatever you set.

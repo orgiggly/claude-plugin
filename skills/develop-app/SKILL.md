@@ -72,18 +72,21 @@ config**, in the same message where you'd start the build:
 > few options:
 > • change your existing app, or add this as a new screen in it
 > • delete an app you no longer need, which frees its slot
-> • upgrade to the paid plan: $10/month (or $100/year) for up to 5 apps. I can
->   give you a checkout link if you'd like one
+> • get an app pass: 30 days with more apps (Small $5 for 5, Medium $10 for 20,
+>   Large $20 for unlimited), paid once. I can give you a checkout link if you'd
+>   like one
 
-Let them choose, and mention the upgrade once only. Run `og upgrade` (or
-`og upgrade --annual`) only after they say yes to it. It prints a Stripe
-checkout link: pass it on as it is, and say they pay on Stripe's page, since
-nothing has been charged yet. Never open the link yourself. Once they say
-they've paid, re-run `og whoami`, and the `apps:` line should read `paid plan`.
-The plan updates a few seconds after payment; if it still says `free plan`,
-wait a few seconds and re-run it once before suggesting anything else.
-For a paid plan or a raised limit, drop the upgrade option and offer "email
-dave@orgiggly.com to raise it" instead (`og upgrade` refuses both). If they say they have a
+Let them choose, and mention the pass once only. `og upgrade` lists the passes
+with today's prices and the user's current pass; quote them from there. Only
+after they pick one, run `og upgrade small`, `og upgrade medium` or
+`og upgrade large`, adding `--renew` only if they ask for it to renew every 30
+days. It prints a Stripe checkout link: pass it on as it is, and say they pay on
+Stripe's page, since nothing has been charged yet. Never open the link yourself.
+Once they say they've paid, re-run `og whoami`: the `apps:` line shows the pass
+and its higher limit a few seconds after payment. If it hasn't changed, wait a
+few seconds and re-run it once before suggesting anything else. Someone already
+on a pass can move to a bigger one the same way: `og upgrade` shows what it
+costs now, with credit for the days left. If they say they have a
 code (a launch post or an email offers some worth extra apps), `og redeem
 THEIR-CODE` applies it, then re-run `og whoami` to see the new limit. Never
 build a whole app the platform is going to refuse.
@@ -106,8 +109,8 @@ If `og whoami` marks an app `(offline: plan lapsed)`, the user's paid plan ended
 and that app went offline: visitors see an "offline" page, and nothing is lost.
 You can still change, check and publish it, but a published change stays offline
 too. Say so before working on it, and give the two ways back: choose which app
-stays live at orgiggly.com/admin, or renew the paid plan (`og upgrade` prints a
-checkout link; offer it once, as above).
+stays live at orgiggly.com/admin, or get an app pass (`og upgrade` lists them;
+offer it once, as above).
 
 ---
 

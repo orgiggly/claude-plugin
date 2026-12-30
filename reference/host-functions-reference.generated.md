@@ -468,6 +468,21 @@ signIn()
 signIn({ title: 'Where shall we send your app?', message: "We'll email you when it's ready to try." })
 ```
 
+### `openUrl` _(async)_
+
+```
+openUrl(url: string): void
+```
+
+Leaves the app for `url`, an `https://` address (a payment page, another site) or a path on this site (`/passes`), in the same tab. Content actions and a callableButton's `onSuccessScript` only, because it needs a tap; the button's script can open the address its call answered: `openUrl($result.url)`. Anything else (`http:`, `javascript:`) throws, so the action's error snackbar reports it. Does nothing in a design preview. Needs `minClientVersion` 12.
+
+**Examples:**
+
+```
+openUrl($result.url)
+openUrl('https://orgiggly.com/passes')
+```
+
 ### `enablePush` _(async)_
 
 ```
