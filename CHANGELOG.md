@@ -3,6 +3,11 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.78.0
+
+- **`/watch-reports` can run on a schedule.** Ask it to handle reports and wishes while you're away, and it shows you the prompt for a Claude Code scheduled task, filled in with your repo. You create the task yourself with `/schedule`. The prompt includes your standing approval for saving each app to `main`, so a run isn't stopped at that push waiting for you.
+- **In a cloud session, `/watch-reports` saves each app to `main`** before letting it go, as building an app already did. The next session starts from `main`, so it now has every app's latest work. If the save is refused, it opens a pull request when `main` is protected, and otherwise says which branch holds the work.
+
 ## 0.77.0
 
 - **`og upgrade` sells app passes instead of the monthly plan.** It lists three passes, each 30 days of more apps, records and storage, paid once: Small $5 for 5 apps, Medium $10 for 20, Large $20 for unlimited. `og upgrade small` (or `medium`, `large`) prints a Stripe checkout link; add `--renew` only if you want it to renew every 30 days. Already on a pass? Move to a bigger one the same way, with credit for the days left. orgiggly.com/passes sells the same passes.

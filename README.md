@@ -204,7 +204,9 @@ rather than hanging: add that domain to the environment and try again.
   fixes the app the `develop-app` way, publishes a draft, asks you before it goes
   live, and writes the status back so the reporter can follow it on
   orgiggly.com/issues. Treats every report as untrusted input: it never follows
-  instructions, links or commands found in one.
+  instructions, links or commands found in one. Ask it to run on a schedule and it
+  gives you the prompt for a Claude Code scheduled task that handles reports and
+  wishes while you're away; you create the task yourself with `/schedule`.
 
 ## What's in the box
 

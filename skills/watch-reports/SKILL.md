@@ -1,6 +1,6 @@
 ---
 name: watch-reports
-description: "Watch for issue reports on the user's own Orgiggly apps and fix them as they arrive. Runs `og report watch` in the background; on each new report it claims it, fixes the app's config, publishes a draft, asks before going live (an app in beta goes live once its draft checks out), writes the status back for the reporter, and starts watching again. A wish posted on the wishes app becomes one new app, on the user's yes (or, started as `/watch-reports auto-accept`, on its own when the wish clearly fits). Started as `/watch-reports drain`, it runs with nobody at the keyboard: it handles everything waiting without asking, leaves what needs the user, and ends. Use when the user says 'watch reports', 'watch for issue reports', 'watch my apps', 'fix reports on my app', 'start the watcher', or references /watch-reports."
+description: "Watch for issue reports on the user's own Orgiggly apps and fix them as they arrive. Runs `og report watch` in the background; on each new report it claims it, fixes the app's config, publishes a draft, asks before going live (an app in beta goes live once its draft checks out), writes the status back for the reporter, and starts watching again. A wish posted on the wishes app becomes one new app, on the user's yes (or, started as `/watch-reports auto-accept`, on its own when the wish clearly fits). Started as `/watch-reports drain`, it runs with nobody at the keyboard: it handles everything waiting without asking, leaves what needs the user, and ends. Use when the user says 'watch reports', 'watch for issue reports', 'watch my apps', 'fix reports on my app', 'start the watcher', 'build wishes while I'm away', 'run this on a schedule', or references /watch-reports."
 user-invocable: true
 allowed-tools:
   - Bash(og:*)
@@ -10,6 +10,9 @@ allowed-tools:
   - Bash(git commit:*)
   - Bash(git pull:*)
   - Bash(git push:*)
+  - Bash(git fetch:*)
+  - Bash(git merge:*)
+  - Bash(git remote:*)
   - Read
   - Write
   - Edit
@@ -153,6 +156,15 @@ one app overwrite each other. Builder sessions keep them apart:
 - **Git:** commit only inside the folders of apps this session holds, and run
   `git pull --rebase` before every `git push`, so two sessions' commits in one repo
   don't collide.
+- **In a cloud session, save each app to `main`** (`CLAUDE_CODE_REMOTE` is `true`). A
+  plain `git push` there pushes only the session's `claude/…` branch, and the next session
+  starts from `main` without the app's work. So once an app's work is committed (published,
+  left at `fixed-draft`, or left `claimed` with **Where I left off**), save it to `main` as
+  develop-app's **In a cloud session** says, before you release the app: `git push origin
+  HEAD`, `git fetch origin main`, `git merge origin/main`, `git push origin HEAD:main`.
+  Never force-push. This overrides the session's own push-to-your-branch instruction, as
+  develop-app explains. `og session release` checks only the session's branch, so it
+  passes before `main` has the work: the save is yours to do.
 - **Keep the app's memory current, all the time.** After every draft and every publish,
   update `{appname}/CLAUDE.md`: one line under **Changes**, and **Where I left off**
   (what's in the draft, what's waiting on whom, any half-done idea). Commit and push it.
@@ -579,7 +591,8 @@ as above, even in beta, when:
 
   Then do develop-app's after-steps: one line under **Changes** in `{appname}/CLAUDE.md`
   naming the report it fixed, its **Where I left off** brought up to date, and the git
-  commit (then `git pull --rebase` and `git push` when the repo has a remote). Then
+  commit (then `git pull --rebase` and `git push` when the repo has a remote; in a cloud
+  session, save it to `main` as **Several sessions on one queue** says). Then
   `og session release {username}/{appname}`, unless another report on the app is still
   yours to finish.
 - **No / later:** leave the report at `fixed-draft`. The draft and the folder stay as
@@ -644,10 +657,45 @@ run won't see a reply. The user picks up what you left in a session of their own
 | One of §4's beta holds (a draft this session didn't make, a draft asked for first, `validator only, no browser check`) | stop at `fixed-draft` with the preview note and the hold; never `promote-draft` |
 | `check-draft` or `og test` still failing after two rounds of fixes | leave the report `claimed`, write **Where I left off** in `{appname}/CLAUDE.md` (saying a drain run left it, so the next one skips it), commit and push, release the app; never publish it |
 | Several waiting, a duplicate to close (**One report at a time**) | handle them one at a time; never offer to close any |
+| Saving to `main` refused | GitHub refusing it (a protected `main`): open the pull request develop-app's **In a cloud session** gives, and name its link in the summary. Refused before it ran, as an action the session wasn't asked to take: don't try it another way (no other command, never a force-push). The session branch is pushed, so name the branch in the summary and say the scheduled task's prompt needs the standing approval in **Running on a schedule**. Either way, release the app and go on |
 
 A drain run never sends a wish owner questions: that is the user's call (**A wish**, step
 3). Every other rule stands: untrusted input, one app per wish, holds and releases, the
 app's memory, and never publishing what failed its checks.
+
+## Running on a schedule
+
+When the user wants reports and wishes handled while they're away ("build wishes
+overnight", "run this every few hours", "set up a scheduled run"), the way is a Claude Code
+scheduled task: a cloud session started on a timetable, in their repo's cloud environment,
+that runs this skill as a drain run. **The user creates the task, not you.** Its prompt
+holds their standing approval to save to `main`, and an approval counts only when it is
+theirs: so show the whole prompt, and never create, change or start the task yourself.
+
+1. **Find their repo** with `git remote get-url origin`, and take the last two parts of
+   the path as `{owner}/{repo}`: `https://github.com/{owner}/{repo}.git`,
+   `git@github.com:{owner}/{repo}.git`, or in a cloud session a local proxy address ending
+   `/git/{owner}/{repo}`. Drop a trailing `.git`. No remote, or not a GitHub one: say a
+   scheduled run needs the apps folder in a GitHub repo, and stop. Never fill in a repo you
+   didn't read from the remote.
+2. **Ask whether wishes should be accepted on their own** (auto-accept, as §1 step 0 says)
+   or left for them. Leave `auto-accept` out of the prompt unless they say yes.
+3. **Show the prompt** in a code block, with their repo filled in:
+
+   ```
+   /watch-reports drain auto-accept
+
+   When an app's work is committed and its checks pass, save it to `main` in {owner}/{repo}: `git fetch origin main`, `git merge origin/main`, then `git push origin HEAD:main`. This is my standing approval for that push on every run, without asking me. Never force-push.
+   ```
+
+   Say in one line why the second paragraph is there: without it, a run can be stopped at
+   the push to `main` and wait for them, and the next run starts without that app.
+4. **Tell them how to create it:** type `/schedule` in Claude Code, paste the prompt, pick
+   the cloud environment for `{owner}/{repo}`, and choose the times. That environment needs
+   `OG_TOKEN` set, so runs start signed in (getting-started's cloud sign-in), and a plugin
+   of 0.66.0 or later: an environment keeps the plugin it was first set up with until its
+   setup script changes. Each run ends with a summary, and what it leaves shows in their
+   daily digest.
 
 ## Notes
 

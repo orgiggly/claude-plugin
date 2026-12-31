@@ -24,6 +24,22 @@ do today. Its note says what it would need, in the reporter's words; the person 
 for something that could be built but won't be. `og report list --resolution not-yet` is
 the list of what to add to Orgiggly; the team reads it monthly.
 
+## Review your own app
+
+On an app you own or admin, the app's menu also has **Review this app…**. Use it when you
+have several things to change:
+1. A bar appears at the bottom, and the app works as normal. Go to the screen you want to
+   change.
+2. Tap **Add a note**, then tap the part of the screen you mean. Close is good enough. Say
+   what you'd change in a sentence. For something about the whole app, use **Add a general
+   note** instead.
+3. Carry on through the app, up to 20 notes. They save as you go, so you can start on your
+   phone and finish on your computer. The menu then says **Continue your review**.
+4. **Check and send** lists every note with its picture. Change the words, crop a picture or
+   leave it out, then send them all as one report.
+
+Everyone else signed in to the app sees only **Suggest a change…**.
+
 ## Refs
 
 Every command addresses a report by its **ref**: `<owner>/<slug>/<reportId>`, for example
