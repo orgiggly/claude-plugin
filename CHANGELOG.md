@@ -3,6 +3,12 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.80.0
+
+- **An image step can redraw someone's own photo.** Point `imageSource` at an uploaded image (`"imageSource": "@photo"`) and say in the prompt what to change and what to keep, so a redesigned garden is still that garden. There's no need to describe the photo with an `aiQuery` first. It always uses Nano Banana 2 and keeps the photo's proportions, and the photo is sent to Google.
+- **Forms keep a readable width on a wide window.** A screen that is just a form now sits in a 640px column, and inputs elsewhere stop at 640px, with nothing to set. For a different width, set `containerStyle: { "maxWidth": 760 }` on the screen, or `0` for the full window.
+- **There's a help page to send an app's owner:** orgiggly.com/help explains both ways of asking for a change, with pictures.
+
 ## 0.79.0
 
 - **The `realtime` reference says how to build a game's rules and its bots.** Write the rules as formulas, whatever the game's size. When nobody else can act between a bot's steps, play its whole turn in one write and let the page show the steps one at a time, which costs much less than a write per step. It has a worked example, and a way to keep the game going when a bot's turn fails.

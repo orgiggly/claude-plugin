@@ -30,7 +30,7 @@ On an app you own or admin, the app's menu also has **Review this app…**. Use 
 have several things to change:
 1. A bar appears at the bottom, and the app works as normal. Go to the screen you want to
    change.
-2. Tap **Add a note**, then tap the part of the screen you mean. Close is good enough. Say
+2. Tap **Add a note**, then tap the part of the screen you mean. It doesn't have to be exact. Say
    what you'd change in a sentence. For something about the whole app, use **Add a general
    note** instead.
 3. Carry on through the app, up to 20 notes. They save as you go, so you can start on your
@@ -41,6 +41,7 @@ have several things to change:
 The first time on a device, short steps show the way. To take someone there from a message,
 send the app's address with `?guide=review` on the end: it opens their app at the first step
 (signing them in on the way). Anyone who doesn't own or admin the app is told so instead.
+`orgiggly.com/help` explains both ways of asking for a change, with pictures.
 
 Everyone else signed in to the app sees only **Suggest a change…**.
 

@@ -201,7 +201,7 @@ interface ContainerStyle {
   /**
    * Widest this node may get, in px; centred when the space is wider. On a screen it overrides the app's contentMaxWidth, and 0 removes that inherited cap (full width).
    * Widest this node may get, in px. It is centred when the space is wider.
-   * Lines built-in inputs and widgets up with HTML that caps its own width. On a screen it overrides the app's `contentMaxWidth`; `0` removes that cap, for a screen that needs the full width (a calendar, a wide table).
+   * Lines built-in inputs and widgets up with HTML that caps its own width. On a screen it overrides the app's `contentMaxWidth` and the 640 px a form gets by default; `0` removes the cap, for a screen that needs the full width (a calendar, a wide table).
    * Examples: 640, 0
    */
   maxWidth?: number;
@@ -728,9 +728,9 @@ type AppOptions = CommonOptions & DataOptions & {
    */
   customCss?: string;
   /**
-   * Default maximum width in px of every screen's content column, centred on wider windows, so built-in inputs and widgets line up with the HTML instead of stretching across the window. A screen overrides it with containerStyle.maxWidth (0 = full width). Unset = full width.
+   * Default maximum width in px of every screen's content column, centred on wider windows, so built-in inputs and widgets line up with the HTML instead of stretching across the window. A screen overrides it with containerStyle.maxWidth (0 = full width). Unset: a screen that is a form (inputs, with no list, columns or widget) gets a 640 px column, and on any other screen each input alone stops at 640 px.
    * Widest every screen's content may get, in px. Centred on a wide window.
-   * Set it for a form or content org (640–760 suits most) so inputs and widgets share one column with the HTML. Leave it unset for a dashboard or grid that wants the whole window, or give one screen `containerStyle: { maxWidth: 0 }` to opt that screen out.
+   * Set it for a form or content org (640–760 suits most) so inputs and widgets share one column with the HTML. Unset, form screens already get a 640 px column, as a flow does, and a dashboard or grid keeps the whole window with each input capped at 640 px. Give a screen `containerStyle: { maxWidth: 0 }` to let both it and its inputs fill the window.
    * Examples: 720
    */
   contentMaxWidth?: number;
@@ -967,7 +967,7 @@ type TextInputOptions = InputOptions & {
   /**
    * Looks the text up as the user types and says so under the field. "username" says whether that Orgiggly username is free or taken. It only informs: the call that claims the name still decides.
    * `username`: Says under the field whether that Orgiggly username is free, as the user types
-   * For a field where someone picks their Orgiggly username. It never blocks the form, because the name can go between the check and the button; the call that claims it (`renameMyUsername`) refuses a taken one. An older copy of the app shows the field without the note.
+   * For a field where someone picks their Orgiggly username. It never blocks the form, because the name can go between the check and the button; the call that claims it refuses a taken one. An older copy of the app shows the field without the note.
    */
   check?: "username";
 };
@@ -1053,7 +1053,7 @@ type FileInputOptions = InputOptions & {
   type: "fileInput";
   /**
    * `image`: Image upload with preview, cropping and optional AI generation
-   * `file`: Any file type — no preview or editing
+   * `file`: Not ready for apps yet: documents (PDF, Word) are refused. Use image, video or audio.
    * `video`: Video upload, including in-app recording
    * `audio`: Audio upload, including in-app microphone recording
    */
@@ -1128,6 +1128,19 @@ type FileInputOptions = InputOptions & {
    * Defaults to 10 for images, 30 for video, and 10 for audio. Video/audio recorded in-app is not checked against it — that is bounded by bitrate x duration instead.
    */
   maxSizeMb?: number | string;
+  /**
+   * The most files this field may hold, when it takes several. Leave empty for no limit.
+   * A file over the limit is not added, and a message under the field names it: "You can add up to 10 files. holiday.jpg wasn't added."
+   * Examples: 10
+   */
+  maxFiles?: number | string;
+  /**
+   * With `multiple: true`, the name of a multiline textInput beside this field (same parent). The field is then drawn inside that text box, like attaching photos to a chat message. Needs the app's top-level minClientVersion to be at least 14.
+   * Name of a multiline text input beside this field. The files then show inside that text box, like attaching photos to a chat message.
+   * The files sit above the words, and a + button in the corner opens the camera or the device's photos. Files can also be dropped on the box or pasted into it. Each field still saves its own value. The text input must have the same parent as this field. If it is hidden, this field shows in its ordinary form.
+   * Examples: message
+   */
+  attachTo?: string;
 };
 
 // ── Special Nodes ──
@@ -1395,7 +1408,14 @@ type ImageGenerationStepOptions = FlowStepBaseOptions & {
    */
   prompt?: string;
   /**
-   * Image generation model ID. If unset, user sees two buttons (Flux Schnell / Nano Banana). If set, user sees a single 'Create Image' button using this model. Accepts a literal model id or an @formula.
+   * Formula resolving to one reference photo to redraw — typically a sibling fileInput's uploaded value. The prompt then says what to change. Always runs on nano-banana-2, the only model that reads a photo.
+   * A photo to work from. Point it at a sibling image fileInput, and say in the prompt what to change.
+   * Accepts a fileInput value (`@photo`), its url (`@photo.url`), or an earlier image step's picture (`@generated.result.url`). One photo per picture: from a multi-file value, the first image is used. The step waits until there is a photo, always uses `nano-banana-2` whatever `model` says, and keeps the photo's proportions. The photo is sent to Google and is readable by anyone with its Storage URL, so do not point this at private pictures.
+   * Examples: @photo, @photo.url, @generated.result.url
+   */
+  imageSource?: string;
+  /**
+   * Image generation model ID. Ignored when imageSource is set. If unset, user sees two buttons (Flux Schnell / Nano Banana). If set, user sees a single 'Create Image' button using this model. Accepts a literal model id or an @formula.
    * `flux-schnell`: Fast and cheap — the default choice for illustrations
    * `nano-banana-2`: Slower and stronger, for when quality matters more than cost
    * Leave it unset and the user picks, seeing a button per model. Set it (a literal id or an `@`formula) and they see one 'Create Image' button using your choice.
@@ -1554,10 +1574,9 @@ type CallableButtonOptions = CommonOptions & {
    * `socialUnfollow`: Stops following a person. Args: targetUid
    * `socialLike`: Likes an app. Args: orgId, the username/orgName pair
    * `socialUnlike`: Removes the caller's like from an app. Args: orgId
-   * `renameMyUsername`: House apps only: the signed-in person changes their username, or keeps it by asking for the one they have, and answers { username, changed }. Refused once they have an app. Args: to. Needs minClientVersion 13
    * A server-vetted allow-list, not a free-text name: adding a callable is a code change in both the web dispatcher and the admin picker. An app older than a callable can't run it, so a config naming one added since the client gate must set `minClientVersion` to at least that callable's CALLABLE_MIN_CLIENT_VERSION entry (the validator says which).
    */
-  functionName: "setUserProfile" | "triggerWorldcupSync" | "socialFollow" | "socialUnfollow" | "socialLike" | "socialUnlike" | "renameMyUsername";
+  functionName: "setUserProfile" | "triggerWorldcupSync" | "socialFollow" | "socialUnfollow" | "socialLike" | "socialUnlike";
   /**
    * Formula (prefix with @) producing the args object passed to the callable. Example: `@({ bio, avatarUrl: avatar.url })`.
    * Formula producing the arguments object passed to the callable.
