@@ -964,6 +964,12 @@ type TextInputOptions = InputOptions & {
    * Useful for codes a user reads off a screen or a card — forcing a room or booking code to uppercase means the entry always matches a case-insensitive lookup.
    */
   textTransform?: "none" | "uppercase" | "lowercase";
+  /**
+   * Looks the text up as the user types and says so under the field. "username" says whether that Orgiggly username is free or taken. It only informs: the call that claims the name still decides.
+   * `username`: Says under the field whether that Orgiggly username is free, as the user types
+   * For a field where someone picks their Orgiggly username. It never blocks the form, because the name can go between the check and the button; the call that claims it (`renameMyUsername`) refuses a taken one. An older copy of the app shows the field without the note.
+   */
+  check?: "username";
 };
 
 /** Numeric entry field. Variants: 'integer', 'slider', 'decimal', 'money', 'intArray'. */
@@ -1548,9 +1554,10 @@ type CallableButtonOptions = CommonOptions & {
    * `socialUnfollow`: Stops following a person. Args: targetUid
    * `socialLike`: Likes an app. Args: orgId, the username/orgName pair
    * `socialUnlike`: Removes the caller's like from an app. Args: orgId
+   * `renameMyUsername`: House apps only: the signed-in person changes their username, or keeps it by asking for the one they have, and answers { username, changed }. Refused once they have an app. Args: to. Needs minClientVersion 13
    * A server-vetted allow-list, not a free-text name: adding a callable is a code change in both the web dispatcher and the admin picker. An app older than a callable can't run it, so a config naming one added since the client gate must set `minClientVersion` to at least that callable's CALLABLE_MIN_CLIENT_VERSION entry (the validator says which).
    */
-  functionName: "setUserProfile" | "triggerWorldcupSync" | "socialFollow" | "socialUnfollow" | "socialLike" | "socialUnlike";
+  functionName: "setUserProfile" | "triggerWorldcupSync" | "socialFollow" | "socialUnfollow" | "socialLike" | "socialUnlike" | "renameMyUsername";
   /**
    * Formula (prefix with @) producing the args object passed to the callable. Example: `@({ bio, avatarUrl: avatar.url })`.
    * Formula producing the arguments object passed to the callable.

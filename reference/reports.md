@@ -38,6 +38,10 @@ have several things to change:
 4. **Check and send** lists every note with its picture. Change the words, crop a picture or
    leave it out, then send them all as one report.
 
+The first time on a device, short steps show the way. To take someone there from a message,
+send the app's address with `?guide=review` on the end: it opens their app at the first step
+(signing them in on the way). Anyone who doesn't own or admin the app is told so instead.
+
 Everyone else signed in to the app sees only **Suggest a change…**.
 
 ## Refs

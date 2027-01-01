@@ -3,6 +3,12 @@
 What changed for you in each release, newest first. After an update, Claude Code
 shows the items since the version you last had.
 
+## 0.79.0
+
+- **The `realtime` reference says how to build a game's rules and its bots.** Write the rules as formulas, whatever the game's size. When nobody else can act between a bot's steps, play its whole turn in one write and let the page show the steps one at a time, which costs much less than a write per step. It has a worked example, and a way to keep the game going when a bot's turn fails.
+- **You can show an app's owner how to review it.** Send them the app's address with `?guide=review` on the end, and short steps take them through their first note, signing them in on the way. It works only for the app's owner and admins.
+- **A text input can say whether an Orgiggly username is free.** Set `check: "username"` and a note under the field says free or taken as people type. It only informs, and never stops the form being sent.
+
 ## 0.78.0
 
 - **`/watch-reports` can run on a schedule.** Ask it to handle reports and wishes while you're away, and it shows you the prompt for a Claude Code scheduled task, filled in with your repo. You create the task yourself with `/schedule`. The prompt includes your standing approval for saving each app to `main`, so a run isn't stopped at that push waiting for you.
